@@ -378,6 +378,8 @@ h2 {
   line-height: 1.55;
   letter-spacing: -0.01em;
   color: #3F2F26;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .tags {
@@ -637,8 +639,7 @@ h2 {
 
 .excerpt .nar {
   margin: 0 0 1.1em;
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
 }
 
 .excerpt .bubble {
