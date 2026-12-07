@@ -37,5 +37,5 @@ favicon.svg  사이트 아이콘
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
 
-> 스타일을 고친 뒤에는 `index.html`의 `styles.css?v=7` 숫자를 올려 주세요.
+> 스타일을 고친 뒤에는 `index.html`의 `styles.css?v=8` 숫자를 올려 주세요.
 > (GitHub Pages가 CSS를 10분간 캐시하기 때문입니다.)

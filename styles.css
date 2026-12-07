@@ -860,7 +860,7 @@ a.badge-serial .arrow {
 .ost-range::-webkit-slider-runnable-track {
   height: 5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #E9A97F 0%, #DD8B67 var(--ost-pct), rgba(71, 55, 46, 0.14) var(--ost-pct), rgba(71, 55, 46, 0.14) 100%);
+  background: linear-gradient(90deg, #E9A97F 0%, #DD8B67 var(--ost-pct), rgba(146, 106, 80, 0.20) var(--ost-pct), rgba(146, 106, 80, 0.20) 100%);
 }
 .ost-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -876,7 +876,7 @@ a.badge-serial .arrow {
 .ost-range::-moz-range-track {
   height: 5px;
   border-radius: 999px;
-  background: rgba(71, 55, 46, 0.14);
+  background: rgba(146, 106, 80, 0.20);
 }
 .ost-range::-moz-range-progress {
   height: 5px;
@@ -901,9 +901,9 @@ a.badge-serial .arrow {
   flex: none;
   display: inline-flex;
   gap: 3px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.02em;
-  color: #8C7263;
+  color: #7E6555;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
