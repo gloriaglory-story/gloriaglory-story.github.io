@@ -18,8 +18,11 @@
     return '<span class="' + cls + '"><span aria-hidden="true">❤️</span><span class="pct">' + aff + '%</span></span>';
   }
 
+  var COUNT_WORD = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+
   function render() {
     var total = 0;
+    var max = window.TALK_CHARACTERS.length * 100;
     list.innerHTML = '';
 
     window.TALK_CHARACTERS.forEach(function (c) {
@@ -68,11 +71,11 @@
       list.appendChild(li);
     });
 
-    totalEl.textContent = total + ' / 400';
+    totalEl.textContent = total + ' / ' + max;
     if (total === 0) {
       titleEl.textContent = '아직 첫 인사 전이에요';
-    } else if (total >= 400) {
-      titleEl.textContent = '네 명 모두 100% · 완벽한 하루예요';
+    } else if (total >= max && max > 0) {
+      titleEl.textContent = (COUNT_WORD[window.TALK_CHARACTERS.length] || window.TALK_CHARACTERS.length) + ' 명 모두 100% · 완벽한 하루예요';
     } else {
       var doneCount = window.TALK_CHARACTERS.filter(function (c) {
         var s = Talk.read(c.id); return s && s.done;
