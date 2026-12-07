@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="글로리아">
+  <rect width="64" height="64" rx="18" fill="#FBEFE2"/>
+  <circle cx="32" cy="31" r="18.5" fill="#EFC0A1"/>
+  <path d="M32 49c0-9-5-13-11-15 6-1 10 1 11 5 1-6 5-9 11-8-5 3-8 7-9 18z" fill="#A9BCA1" opacity=".85"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-style="italic" fill="#FFFDFA">G</text>
+</svg>
