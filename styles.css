@@ -346,7 +346,7 @@ a.badge-serial .arrow {
   max-width: var(--maxw);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 2.6vw, 32px);
   align-items: stretch;
 }
@@ -795,6 +795,7 @@ a.badge-serial .arrow {
     text-align: left;
   }
   .about-mark { display: none; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
