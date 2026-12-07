@@ -231,7 +231,8 @@ h2 {
 }
 
 .btn-primary,
-.btn-ghost {
+.btn-ghost,
+.btn-talk {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -260,6 +261,27 @@ h2 {
 .btn-ghost:hover {
   background: rgba(255, 252, 248, 0.95);
   transform: translateY(-2px);
+}
+
+/* 남주 톡방 — 살구빛 수채화 톤의 세 번째 버튼 */
+.btn-talk {
+  position: relative;
+  gap: 7px;
+  color: #A9573C;
+  background: linear-gradient(135deg, rgba(255, 249, 243, 0.92) 0%, rgba(250, 231, 214, 0.86) 100%);
+  border: 1px solid rgba(201, 131, 96, 0.30);
+  box-shadow: 0 8px 22px rgba(197, 124, 89, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.btn-talk:hover {
+  transform: translateY(-2px);
+  color: #94492F;
+  background: linear-gradient(135deg, rgba(255, 252, 247, 0.98) 0%, rgba(249, 223, 202, 0.95) 100%);
+  box-shadow: 0 13px 28px rgba(197, 124, 89, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.btn-talk-ico {
+  font-size: 0.95em;
+  line-height: 1;
+  filter: saturate(0.9);
 }
 
 .wave {
@@ -716,7 +738,7 @@ h2 {
   .cover { aspect-ratio: 3 / 3.9; }
   .card-body { padding: 18px 18px 20px; }
   .hero-cta { width: 100%; }
-  .btn-primary, .btn-ghost { flex: 1 1 auto; padding: 12px 18px; }
+  .btn-primary, .btn-ghost, .btn-talk { flex: 1 1 auto; padding: 12px 18px; }
   .modal { width: calc(100vw - 20px); max-height: 90vh; border-radius: 18px; }
   .modal-inner { max-height: 90vh; }
   .excerpt { line-height: 2; }

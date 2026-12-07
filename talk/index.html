@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>남주 톡방 · 글로리아 월드</title>
+<meta name="description" content="글로리아의 웹소설 남주 네 명과 선택지로 대화하는 팬메이드 가상 톡방. 한도윤, 강현우, 도재현, 강민호.">
+<meta name="theme-color" content="#FBF3E9">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="남주 톡방">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="lobby">
+  <div class="shell">
+    <header class="lobby-top">
+      <div class="lobby-top-row">
+        <p class="eyebrow">Gloria's World</p>
+        <a class="home-link" href="../index.html">작가 홈 <span aria-hidden="true">→</span></a>
+      </div>
+      <h1 class="lobby-title">글로리아 월드<span class="dot"> · </span>남주 톡방</h1>
+      <p class="lobby-sub">오늘은 누구와 이야기할까요? 선택에 따라 호감도와 엔딩이 달라져요.</p>
+
+      <div class="aff-summary" id="affSummary" aria-live="polite">
+        <span class="hearts" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7.5-4.7-9.4-9.1C1.2 8.3 3.3 5 6.8 5c2 0 3.8 1.1 5.2 3 1.4-1.9 3.2-3 5.2-3 3.5 0 5.6 3.3 4.2 6.9C19.5 16.3 12 21 12 21z" fill="#D9736B"/></svg></span>
+        <div class="summary-text">
+          <strong id="summaryTitle">아직 아무와도 이야기하지 않았어요</strong>
+          <small>네 명의 남주 · 총 호감도</small>
+        </div>
+        <span class="total" id="summaryTotal">0 / 400</span>
+      </div>
+    </header>
+
+    <ul class="room-list" id="roomList" aria-label="톡방 목록"></ul>
+
+    <p class="lobby-note">
+      <strong>팬메이드 가상 톡방</strong>이에요. 《옆집 남자는 물을 매일 준다》, 《얼음장도 커피는 살 줄 압니다》,
+      《치즈 도둑을 찾습니다》, 《천 원만 깎아주세요, 아홉 번째입니다》의 남주 네 명이 원작의 말투 그대로 기다립니다.
+      대화는 이 기기에만 저장되고, 언제든 처음부터 다시 시작할 수 있어요.
+    </p>
+    <p class="lobby-foot">원작은 포스타입에서 연재 중 · <a href="../index.html">글로리아 작가 홈</a></p>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="data/doyoon.js"></script>
+<script src="data/hyunwoo.js"></script>
+<script src="data/jaehyun.js"></script>
+<script src="data/minho.js"></script>
+<script src="lobby.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>남주 톡방 · 글로리아 월드</title>
+<meta name="description" content="글로리아의 웹소설 남주와 선택지로 대화하는 팬메이드 가상 톡방.">
+<meta name="theme-color" content="#FBF3E9">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="남주 톡방">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-char="doyoon">
+<div class="app chat-app" id="chatApp">
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <header class="chat-top">
+    <a class="icon-btn back" href="index.html" aria-label="톡방 목록으로 돌아가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="peer">
+      <span class="avatar-wrap">
+        <img class="avatar" id="peerAvatar" src="avatars/doyoon.jpg" alt="" width="40" height="40">
+        <span class="online-dot" aria-hidden="true"></span>
+      </span>
+      <div class="peer-meta">
+        <strong class="peer-name" id="peerName">한도윤</strong>
+        <span class="peer-status" id="peerStatus">아침 여덟 시, 베란다 앞 🪴</span>
+      </div>
+    </div>
+    <button class="icon-btn reset" id="resetBtn" type="button" aria-label="대화를 처음부터 시작하기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4.5V9h4.5"/></svg>
+      <span class="reset-label">처음부터</span>
+    </button>
+  </header>
+
+  <div class="affection-bar" id="affBar" role="progressbar" aria-label="호감도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="heart" aria-hidden="true">❤️</span>
+    <div class="track"><div class="fill" id="affFill"></div></div>
+    <span class="pct" id="affPct">0%</span>
+  </div>
+
+  <main class="messages" id="messages" aria-live="polite" aria-label="대화 내용"></main>
+
+  <section class="composer" id="composer" aria-label="답장 고르기">
+    <p class="composer-hint" id="composerHint">어떻게 답할까요?</p>
+    <div class="choices" id="choices" role="group" aria-label="답장 선택지"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dialog-backdrop" id="resetDialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-hidden="true">
+  <div class="dialog">
+    <h3 id="resetTitle">처음부터 다시 시작할까요?</h3>
+    <p>지금까지의 대화와 호감도가 지워져요.<br>이 톡방만 초기화되고, 다른 남주와의 대화는 그대로 남아요.</p>
+    <div class="dialog-actions">
+      <button type="button" id="resetCancel">취소</button>
+      <button type="button" class="danger" id="resetConfirm">처음부터</button>
+    </div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="data/doyoon.js"></script>
+<script src="data/hyunwoo.js"></script>
+<script src="data/jaehyun.js"></script>
+<script src="data/minho.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

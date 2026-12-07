@@ -1,0 +1,18 @@
+{
+  "name": "글로리아 월드 · 남주 톡방",
+  "short_name": "남주 톡방",
+  "description": "글로리아의 웹소설 남주 네 명과 선택지로 대화하는 팬메이드 가상 톡방.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF3E9",
+  "theme_color": "#FBF3E9",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
