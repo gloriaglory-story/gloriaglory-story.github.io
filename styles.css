@@ -403,6 +403,29 @@ a.badge-serial .arrow {
   backdrop-filter: blur(6px);
 }
 
+/* 작품 카드의 OST 수록 배지 — 표지 위 오른쪽 */
+.cover-ost {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(58, 42, 32, 0.56);
+  border: 1px solid rgba(255, 252, 248, 0.34);
+  color: #FFF4E8;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 3px 10px rgba(40, 26, 18, 0.18);
+  transition: background 0.25s ease;
+}
+.cover:hover .cover-ost { background: rgba(58, 42, 32, 0.72); }
+
 .card-body {
   display: flex;
   flex-direction: column;
@@ -692,6 +715,208 @@ a.badge-serial .arrow {
   color: var(--ink-3);
 }
 
+/* ---------- 작품 공식 OST 플레이어 ---------- */
+
+.ost-player {
+  position: relative;
+  margin: 22px 0 0;
+  padding: 14px 16px 15px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 250, 244, 0.97) 0%, rgba(250, 233, 217, 0.94) 100%);
+  border: 1px solid rgba(227, 156, 114, 0.30);
+  box-shadow: 0 8px 22px rgba(197, 124, 89, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+.ost-player[hidden] { display: none; }
+
+.ost-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ost-disc {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.92rem;
+  line-height: 1;
+  background: radial-gradient(circle at 34% 28%, #FCE7D0 0%, #F3C9B4 58%, #EDC0BF 100%);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.55), 0 3px 9px rgba(197, 124, 89, 0.16);
+}
+.ost-player.is-playing .ost-disc {
+  animation: ost-glow 2.4s ease-in-out infinite;
+}
+@keyframes ost-glow {
+  0%, 100% { box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.55), 0 3px 9px rgba(197, 124, 89, 0.16); }
+  50% { box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.78), 0 3px 14px rgba(222, 139, 103, 0.34); }
+}
+
+.ost-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.ost-meta-top {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.ost-label {
+  flex: none;
+  margin: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: var(--apricot-ink);
+}
+
+.ost-genre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.66rem;
+  letter-spacing: 0.01em;
+  color: #AE9077;
+}
+.ost-genre:not(:empty)::before {
+  content: "·";
+  margin-right: 5px;
+  color: #CBB4A0;
+}
+.ost-genre:empty { display: none; }
+
+.ost-track {
+  margin: 3px 0 0;
+  font-family: var(--serif);
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: #4A3A31;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ost-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ost-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #FFF9F4;
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  box-shadow: 0 6px 16px rgba(197, 124, 89, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.ost-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(197, 124, 89, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: saturate(1.06);
+}
+.ost-btn:active { transform: none; }
+
+.ost-ico {
+  width: 18px;
+  height: 18px;
+  display: none;
+}
+.ost-btn:not(.is-playing) .ost-ico-play { display: block; margin-left: 1px; }
+.ost-btn.is-playing .ost-ico-pause { display: block; }
+
+.ost-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ost-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  --ost-pct: 0%;
+}
+.ost-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E9A97F 0%, #DD8B67 var(--ost-pct), rgba(71, 55, 46, 0.14) var(--ost-pct), rgba(71, 55, 46, 0.14) 100%);
+}
+.ost-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #FFFDFA;
+  border: 2px solid #DD8B67;
+  box-shadow: 0 1px 4px rgba(150, 90, 60, 0.35);
+}
+.ost-range::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(71, 55, 46, 0.14);
+}
+.ost-range::-moz-range-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E9A97F, #DD8B67);
+}
+.ost-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FFFDFA;
+  border: 2px solid #DD8B67;
+  box-shadow: 0 1px 4px rgba(150, 90, 60, 0.35);
+}
+.ost-range:focus-visible {
+  outline: 2px solid var(--apricot-deep);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.ost-time {
+  flex: none;
+  display: inline-flex;
+  gap: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: #8C7263;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ost-slash { color: #C0AA99; }
+
+.ost-note {
+  margin: 9px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: #A9573C;
+}
+.ost-note[hidden] { display: none; }
+
 .excerpt {
   margin-top: 26px;
   padding-top: 24px;
@@ -812,6 +1037,17 @@ a.badge-serial .arrow {
   .modal-inner { max-height: 90vh; }
   .excerpt { line-height: 2; }
   .excerpt .bubble { max-width: 100%; }
+  .ost-player { margin-top: 18px; padding: 12px 13px 13px; }
+  .ost-disc { width: 32px; height: 32px; font-size: 0.84rem; }
+  .ost-head { gap: 9px; }
+  .ost-track { font-size: 0.86rem; }
+  .ost-controls { gap: 10px; margin-top: 11px; }
+  .ost-btn { width: 38px; height: 38px; }
+  .ost-time { font-size: 0.66rem; }
+}
+
+@media (max-width: 420px) {
+  .ost-genre { display: none; }
 }
 
 @media (max-width: 380px) {
@@ -831,6 +1067,6 @@ a.badge-serial .arrow {
 
 /* 인쇄 */
 @media print {
-  .hero-wash, .sprig, .wave, .modal, .btn-taste, .hero-cta { display: none !important; }
+  .hero-wash, .sprig, .wave, .modal, .btn-taste, .hero-cta, .ost-player, .cover-ost { display: none !important; }
   body { background: #fff; }
 }
