@@ -185,7 +185,7 @@ img { max-width: 100%; display: block; }
 .lobby-foot {
   margin: 18px 0 0; text-align: center; font-size: 11px; color: var(--ink-faint);
 }
-.lobby-foot a { text-decoration: underline; text-underline-offset: 3px; }
+.lobby-foot a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 /* ================= CHAT ================= */
 .chat-app {
