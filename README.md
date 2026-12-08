@@ -13,6 +13,7 @@ https://gloriaglory-story.github.io
 | 《천 원만 깎아주세요, 아홉 번째입니다》 | #코믹 #로맨스 #일상 #병맛 | 5화 완결 |
 | 《저기, 그 곰돌이는 제 오른쪽 발입니다》 | #코믹 #로맨스 #빨래방 #짝짝이양말 | 5화 완결 |
 | 《회원님, 샤워는 운동 끝나고 하세요》 | #코믹 #로맨스 #헬스장 #PT쌤 | 5화 완결 |
+| 《계약서에는 사랑이 없습니다》 | #로맨스판타지 #계약약혼 #냉혈공작 #장갑 | 5화 완결 |
 
 각 작품 카드의 **1화 맛보기** 버튼은 1화 도입부만 팝업으로 보여 줍니다.
 팝업 안의 **작품 공식 OST 플레이어**에서 그 작품의 OST(1~3분 보컬곡)를 바로 들을 수 있어요.
@@ -24,8 +25,9 @@ https://gloriaglory-story.github.io
 index.html   페이지 본문 (1화 맛보기 발췌는 <template> 블록)
 styles.css   디자인 (크림·아이보리·살구빛 수채화 톤, 반응형)
 script.js    1화 맛보기 모달 + OST 플레이어 동작
-images/      작품 표지 6장 (웹용으로 압축)
-audio/       6편 공식 OST (ost-1.mp3 ~ ost-6.mp3, 총 약 20MB)
+images/      작품 표지 7장 (웹용으로 압축)
+audio/       7편 공식 OST (ost-1.mp3 ~ ost-7.mp3, 총 약 24MB)
+talk/        남주 톡방 7명 완전체 (카엘리온 포함)
 favicon.svg  사이트 아이콘
 ```
 
@@ -37,5 +39,5 @@ favicon.svg  사이트 아이콘
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
 
-> 스타일을 고친 뒤에는 `index.html`의 `styles.css?v=8` 숫자를 올려 주세요.
+> 스타일을 고친 뒤에는 `index.html`의 `styles.css?v=9` 숫자를 올려 주세요.
 > (GitHub Pages가 CSS를 10분간 캐시하기 때문입니다.)

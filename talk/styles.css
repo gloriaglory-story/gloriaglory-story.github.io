@@ -50,6 +50,7 @@ img { max-width: 100%; display: block; }
 [data-char="minho"]   { --them: #C37A56; --them-deep: #A4613F; --them-soft: #F8E7DD; --them-ink: #7A4327; }
 [data-char="woojin"]  { --them: #7C6A93; --them-deep: #665580; --them-soft: #EEEAF4; --them-ink: #4A3F60; }
 [data-char="dohyeon"] { --them: #4E7C8C; --them-deep: #3D6573; --them-soft: #E4EFF2; --them-ink: #2F5360; }
+[data-char="kaelion"] { --them: #3B4D6B; --them-deep: #2C3B55; --them-soft: #E4E8F1; --them-ink: #26334A; }
 
 /* ================= LOBBY ================= */
 .lobby {

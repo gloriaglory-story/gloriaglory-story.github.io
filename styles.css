@@ -351,6 +351,11 @@ a.badge-serial .arrow {
   align-items: stretch;
 }
 
+/* 작품이 홀수(7편)로 남을 때 마지막 카드를 가운데로 — 3열 기준 */
+@media (min-width: 901px) {
+  .grid > .card.card-tail { grid-column: 2; }
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -1021,6 +1026,12 @@ a.badge-serial .arrow {
   }
   .about-mark { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 2열에서 마지막 한 장은 한 칸 폭 그대로 가운데로 */
+  .grid > .card.card-tail {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - clamp(20px, 2.6vw, 32px) / 2);
+  }
 }
 
 @media (max-width: 640px) {
@@ -1028,6 +1039,7 @@ a.badge-serial .arrow {
   .hero { min-height: 88vh; padding-bottom: 110px; }
   .sprig { opacity: 0.4; width: 58px; }
   .grid { grid-template-columns: 1fr; gap: 20px; }
+  .grid > .card.card-tail { width: auto; justify-self: stretch; }
   .card { border-radius: 20px; }
   .cover { aspect-ratio: 3 / 3.9; }
   .card-body { padding: 18px 18px 20px; }
