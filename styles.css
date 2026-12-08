@@ -266,6 +266,36 @@ a.badge-serial.badge-yt:focus-visible {
   border-color: rgba(214, 143, 116, 0.95);
   box-shadow: 0 8px 20px rgba(214, 143, 116, 0.2);
 }
+
+/* 인스타그램 배지 — 같은 알약 모양에 라벤더빛 점, 깜빡임 없이 */
+.badge-ig {
+  border-color: rgba(186, 156, 199, 0.72);
+  color: #7C5F87;
+}
+.badge-ig .arrow {
+  color: #9E76AE;
+}
+.badge-ig .dot {
+  background: #B48CC4;
+  animation: none;
+  box-shadow: none;
+}
+a.badge-serial.badge-ig:hover,
+a.badge-serial.badge-ig:focus-visible {
+  color: #6B4E75;
+  border-color: rgba(186, 156, 199, 0.95);
+  box-shadow: 0 8px 20px rgba(186, 156, 199, 0.2);
+}
+
+/* 좁은 폰(360px)에서 배지 셋이 2+1로 가지런히 떨어지도록 살짝 좁힘 */
+@media (max-width: 400px) {
+  .hero-badges { gap: 7px; }
+  .hero-badges .badge-serial {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+}
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(144, 169, 126, 0.55); }
   70% { box-shadow: 0 0 0 7px rgba(144, 169, 126, 0); }
