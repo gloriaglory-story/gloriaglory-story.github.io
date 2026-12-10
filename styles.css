@@ -312,7 +312,8 @@ a.badge-serial.badge-ig:focus-visible {
 
 .btn-primary,
 .btn-ghost,
-.btn-talk {
+.btn-talk,
+.btn-ost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1112,7 +1113,7 @@ a.badge-serial.badge-ig:focus-visible {
   .cover { aspect-ratio: 3 / 3.9; }
   .card-body { padding: 18px 18px 20px; }
   .hero-cta { width: 100%; }
-  .btn-primary, .btn-ghost, .btn-talk { flex: 1 1 auto; padding: 12px 18px; }
+  .btn-primary, .btn-ghost, .btn-talk, .btn-ost { flex: 1 1 auto; padding: 12px 18px; }
   .modal { width: calc(100vw - 20px); max-height: 90vh; border-radius: 18px; }
   .modal-inner { max-height: 90vh; }
   .excerpt { line-height: 2; }
@@ -1237,7 +1238,6 @@ a.badge-serial.badge-ig:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .btn-ost { flex: 1 1 auto; padding: 12px 18px; }
   .ost-banner-in { grid-template-columns: auto 1fr; gap: 12px; }
   .ost-banner-arrow { display: none; }
   .ost-banner-disc { width: 44px; height: 44px; font-size: 1.2rem; }
