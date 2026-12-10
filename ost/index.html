@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OST 감상실 | 글로리아 Gloria</title>
+<meta name="description" content="글로리아의 일곱 편 시리즈 공식 OST를 한 곳에서. 《옆집 남자는 물을 매일 준다》부터 《계약서에는 사랑이 없습니다》까지 전곡 감상과 연속 듣기.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎧 전 시리즈 공식 OST 감상실 | 글로리아">
+<meta property="og:description" content="일곱 편의 시리즈, 예순여섯 곡의 공식 OST. 작품별로 골라 듣고 연속으로 이어 들으세요.">
+<meta property="og:image" content="https://gloriaglory-story.github.io/images/cover-veranda.jpg">
+<meta name="theme-color" content="#FBF3E9">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3E9; --cream-deep:#F6E6D5; --ivory:#FFFCF8;
+  --apricot:#F4C7A1; --apricot-deep:#E39C72; --apricot-ink:#B4694A;
+  --rose:#E2A8A8; --sage:#A9BCA1; --ink:#47372E; --ink-2:#6F5B4D; --ink-3:#947F6F;
+  --line:rgba(71,55,46,.12);
+  --serif:"Gowun Batang","Nanum Myeongjo","Batang","Apple SD Gothic Neo",serif;
+  --sans:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --shadow-sm:0 6px 18px rgba(120,88,62,.07);
+  --shadow-md:0 18px 40px rgba(120,88,62,.12);
+  --maxw:1000px;
+  --bar:96px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px));
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--apricot-deep);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:80;background:var(--ivory);padding:12px 18px;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}
+.eyebrow{margin:0;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--apricot-ink)}
+
+/* ---------- 상단 바 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,243,233,.88);
+  backdrop-filter:blur(12px) saturate(1.1);
+  border-bottom:1px solid rgba(71,55,46,.08);
+}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px clamp(16px,4vw,28px)}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:1.02rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.brand span{font-style:italic;font-size:.66rem;letter-spacing:.28em;color:var(--apricot-ink);text-transform:uppercase}
+.top-link{font-size:.8rem;color:var(--ink-2);text-decoration:none;border-bottom:1px solid rgba(71,55,46,.2);padding-bottom:1px;white-space:nowrap}
+.top-link:hover{color:var(--apricot-ink);border-color:var(--apricot-deep)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px;margin:0 -4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:7px 14px;border-radius:999px;font-size:.78rem;line-height:1.3;
+  color:var(--ink-2);background:rgba(255,252,248,.72);border:1px solid rgba(71,55,46,.12);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  white-space:nowrap;
+}
+.chip:hover{background:#fff;transform:translateY(-1px)}
+.chip[aria-pressed="true"]{
+  color:#7E4028;background:linear-gradient(135deg,#FBE7D6,#F7D6BE);
+  border-color:rgba(201,131,96,.42);box-shadow:0 4px 12px rgba(197,124,89,.16);font-weight:700;
+}
+.chip .chip-no{font-family:var(--serif);font-size:.72rem;opacity:.7;margin-right:5px}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(38px,7vw,68px) clamp(18px,5vw,40px) clamp(30px,5vw,48px);
+  background:linear-gradient(168deg,#FEF9F3 0%,#FCEFE2 48%,#F8E2D0 100%);text-align:center}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:-1;opacity:.55}
+.hero .b1{width:44vw;height:44vw;max-width:520px;max-height:520px;left:-10vw;top:-8vw;background:radial-gradient(circle at 40% 40%,#FBD9BE,rgba(251,217,190,0))}
+.hero .b2{width:38vw;height:38vw;max-width:460px;max-height:460px;right:-8vw;top:2vw;background:radial-gradient(circle at 50% 50%,#F3C9C6,rgba(243,201,198,0));opacity:.5}
+.hero .b3{width:48vw;height:30vw;max-width:600px;max-height:380px;left:22vw;bottom:-14vw;background:radial-gradient(circle at 50% 50%,#DCE6D4,rgba(220,230,212,0))}
+.hero-disc{
+  width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.65rem;
+  background:radial-gradient(circle at 34% 30%,#FFF6EC,#F6DDC6 62%,#EBC5A4);
+  box-shadow:0 12px 28px rgba(180,105,74,.22),inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.75rem,5.4vw,2.6rem);line-height:1.35;margin:8px 0 0;letter-spacing:-.01em}
+.hero-lead{margin:12px auto 0;max-width:32em;font-size:clamp(.92rem,2.4vw,.99rem);color:var(--ink-2)}
+.hero-lead b{color:var(--apricot-ink);font-weight:700}
+.hero-note{margin:14px auto 0;font-size:.76rem;color:var(--ink-3);letter-spacing:.02em}
+.hero-strip{display:flex;gap:9px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.hero-strip a{width:58px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .22s ease;display:block}
+.hero-strip a:hover,.hero-strip a:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.hero-strip img{width:100%;height:76px;object-fit:cover}
+.wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0;pointer-events:none}
+.wave svg{display:block;width:100%;height:clamp(40px,6vw,76px)}
+
+/* ---------- 시리즈 ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px,4vw,28px) 40px}
+.series{margin:0 0 clamp(30px,5vw,46px);scroll-margin-top:112px}
+.series[hidden]{display:none}
+.series-head{display:grid;grid-template-columns:96px 1fr;gap:clamp(14px,3vw,22px);align-items:center;
+  padding-bottom:16px;border-bottom:1px dashed rgba(71,55,46,.16)}
+.series-cover{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.series-cover img{width:96px;height:126px;object-fit:cover}
+.series-cover span{position:absolute;left:0;right:0;bottom:0;font-size:.62rem;letter-spacing:.16em;text-align:center;
+  padding:3px 0;background:rgba(71,55,46,.62);color:#FBEEDF}
+.series-no{margin:0;font-family:var(--serif);font-size:.74rem;letter-spacing:.24em;color:var(--apricot-ink)}
+.series-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.12rem,3.4vw,1.42rem);line-height:1.45;margin:2px 0 0;letter-spacing:-.01em}
+.series-meta{margin:4px 0 0;font-size:.78rem;color:var(--ink-3)}
+.series-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn-play{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-size:.79rem;
+  color:#FFF9F4;background:linear-gradient(135deg,#E9A97F,#DD8B67);box-shadow:0 8px 20px rgba(197,124,89,.26);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.btn-play:hover{transform:translateY(-1px);box-shadow:0 11px 24px rgba(197,124,89,.32)}
+.btn-soft{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.76rem;
+  color:var(--ink-2);background:rgba(255,252,248,.8);border:1px solid rgba(71,55,46,.14);
+  text-decoration:none;transition:background .2s ease,color .2s ease;
+}
+.btn-soft:hover{background:#fff;color:var(--apricot-ink)}
+.btn-soft[data-copied="1"]{color:#4E7A3F;border-color:rgba(78,122,63,.4);background:#F3F8EE}
+
+/* 트랙 리스트 */
+.tracks{list-style:none;margin:6px 0 0;padding:0}
+.track{border-bottom:1px solid rgba(71,55,46,.07)}
+.track:last-child{border-bottom:0}
+.tr-btn{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:13px;width:100%;
+  padding:11px 8px 11px 6px;text-align:left;border-radius:10px;transition:background .2s ease}
+.tr-btn:hover{background:rgba(255,252,248,.85)}
+.track.is-current{background:linear-gradient(90deg,rgba(250,231,214,.72),rgba(255,252,248,.4))}
+.track.is-current .tr-title{color:var(--apricot-ink)}
+.tr-art{position:relative;width:64px;height:64px;border-radius:9px;overflow:hidden;box-shadow:0 4px 12px rgba(120,88,62,.14);background:var(--cream-deep)}
+.tr-art img{width:100%;height:100%;object-fit:cover}
+.tr-art i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(60,42,32,.42);opacity:0;transition:opacity .2s ease}
+.tr-art i svg{width:20px;height:20px;fill:#FFF6EC}
+.tr-btn:hover .tr-art i,.track.is-current .tr-art i{opacity:1}
+.tr-body{min-width:0}
+.tr-badge{display:inline-block;font-size:.65rem;letter-spacing:.06em;color:#8A5B3F;background:rgba(244,199,161,.34);
+  border-radius:5px;padding:1px 7px;line-height:1.6;white-space:nowrap}
+.track.is-current .tr-badge{background:rgba(227,156,114,.42);color:#6E4329}
+.tr-title{display:block;font-family:var(--serif);font-size:.96rem;line-height:1.45;margin-top:3px;
+  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tr-sub{display:block;font-size:.72rem;color:var(--ink-3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-dur{font-size:.74rem;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.eq{display:none;gap:2px;align-items:flex-end;height:13px;margin-right:2px}
+.eq i{width:2px;background:var(--apricot-deep);border-radius:1px;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}
+@keyframes eq{0%,100%{height:3px}50%{height:13px}}
+.track.is-current.playing .eq{display:inline-flex}
+.track.is-current.playing .dur-num{display:none}
+
+.series-foot{margin:10px 0 0;font-size:.74rem;color:var(--ink-3)}
+.series-foot a{color:var(--apricot-ink)}
+
+/* ---------- 플레이어 ---------- */
+.player{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(255,250,244,.96);backdrop-filter:blur(14px) saturate(1.1);
+  border-top:1px solid rgba(71,55,46,.12);
+  box-shadow:0 -10px 30px rgba(120,88,62,.12);
+  padding:9px clamp(12px,3vw,22px) calc(9px + env(safe-area-inset-bottom,0px));
+  transform:translateY(112%);transition:transform .34s cubic-bezier(.22,.9,.3,1);
+}
+.player.is-on{transform:none}
+.pl-in{max-width:var(--maxw);margin:0 auto}
+.pl-main{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:11px}
+.pl-art{width:44px;height:44px;border-radius:8px;overflow:hidden;background:var(--cream-deep);box-shadow:0 4px 10px rgba(120,88,62,.16)}
+.pl-art img{width:100%;height:100%;object-fit:cover}
+.pl-meta{min-width:0}
+.pl-series{font-size:.64rem;letter-spacing:.05em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-title{font-family:var(--serif);font-size:.89rem;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-ctrl{display:flex;align-items:center;gap:2px}
+.pl-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);transition:background .18s ease,color .18s ease}
+.pl-btn:hover{background:rgba(244,199,161,.34);color:var(--apricot-ink)}
+.pl-btn svg{width:19px;height:19px;fill:currentColor}
+.pl-play{width:44px;height:44px;color:#FFF9F4;background:linear-gradient(135deg,#E9A97F,#DD8B67);box-shadow:0 6px 16px rgba(197,124,89,.3)}
+.pl-play:hover{background:linear-gradient(135deg,#E9A97F,#DD8B67);color:#FFF9F4;transform:scale(1.04)}
+.pl-play svg{width:20px;height:20px}
+.pl-barrow{display:flex;align-items:center;gap:9px;margin-top:4px}
+.pl-time{font-size:.68rem;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+.pl-range{-webkit-appearance:none;appearance:none;flex:1;height:14px;background:transparent;cursor:pointer}
+.pl-range::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,#E39C72 var(--p,0%),rgba(71,55,46,.16) var(--p,0%))}
+.pl-range::-moz-range-track{height:4px;border-radius:99px;background:rgba(71,55,46,.16)}
+.pl-range::-moz-range-progress{height:4px;border-radius:99px;background:#E39C72}
+.pl-range::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #E39C72;margin-top:-4px;box-shadow:0 2px 6px rgba(120,88,62,.28)}
+.pl-range::-moz-range-thumb{width:12px;height:12px;border:2px solid #E39C72;background:#fff;box-shadow:0 2px 6px rgba(120,88,62,.28)}
+.pl-extra{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:1px}
+.pl-next{font-size:.68rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pl-next b{color:var(--ink-2);font-weight:400}
+.pl-loop{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;color:var(--ink-3);white-space:nowrap;padding:3px 8px;border-radius:99px;border:1px solid rgba(71,55,46,.14)}
+.pl-loop[aria-pressed="true"]{color:#7E4028;background:rgba(250,231,214,.9);border-color:rgba(201,131,96,.4)}
+.pl-loop i{width:6px;height:6px;border-radius:50%;background:rgba(71,55,46,.24)}
+.pl-loop[aria-pressed="true"] i{background:#DD8B67}
+
+/* ---------- 푸터 ---------- */
+.site-foot{padding:clamp(34px,5vw,52px) 22px calc(30px + env(safe-area-inset-bottom,0px));text-align:center;background:#4A382E;color:#F4E7DB}
+.foot-name{margin:0;font-family:var(--serif);font-size:1.06rem;letter-spacing:.12em}
+.foot-name span{font-style:italic;font-size:.74rem;letter-spacing:.3em;color:#C7A88E;margin-left:4px;text-transform:uppercase}
+.foot-ai{margin:14px auto 0;max-width:36em;font-size:.76rem;line-height:1.75;color:#D8C3B1}
+.foot-ai em{font-style:normal;color:#EFD3B8}
+.foot-links{margin:12px 0 0;font-size:.78rem;color:#C9B3A1}
+.foot-links a{color:#E4C6AB;text-decoration:underline;text-decoration-color:rgba(228,198,171,.45);text-underline-offset:3px;white-space:nowrap}
+.foot-copy{margin:14px 0 0;font-size:.7rem;letter-spacing:.06em;color:#9E8571}
+
+.list-note{max-width:var(--maxw);margin:0 auto 18px;padding:0 clamp(16px,4vw,28px);font-size:.76rem;color:var(--ink-3)}
+.list-note b{color:var(--apricot-ink);font-weight:700}
+
+@media (max-width:640px){
+  :root{--bar:104px}
+  .series-head{grid-template-columns:74px 1fr}
+  .series-cover img{width:74px;height:98px}
+  .series-cover span{font-size:.56rem;letter-spacing:.1em}
+  .tr-btn{grid-template-columns:54px 1fr auto;gap:10px;padding:10px 4px}
+  .tr-art{width:54px;height:54px}
+  .tr-title{font-size:.9rem}
+  .pl-main{grid-template-columns:38px 1fr auto;gap:9px}
+  .pl-art{width:38px;height:38px}
+  .pl-btn{width:32px;height:32px}
+  .pl-play{width:40px;height:40px}
+  .hero-strip a{width:48px}
+  .hero-strip img{height:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#series-list">시리즈 목록으로 건너뛰기</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="topbar-row">
+      <a class="brand" href="../">글로리아 <span>Gloria</span></a>
+      <a class="top-link" href="../">← 작가 홈</a>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="시리즈 선택">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+<button class="chip" type="button" data-filter="1" aria-pressed="false"><span class="chip-no">01</span>옆집 남자는 물을 매일 준다</button>
+<button class="chip" type="button" data-filter="2" aria-pressed="false"><span class="chip-no">02</span>얼음장도 커피는 살 줄 압니다</button>
+<button class="chip" type="button" data-filter="3" aria-pressed="false"><span class="chip-no">03</span>치즈 도둑을 찾습니다</button>
+<button class="chip" type="button" data-filter="4" aria-pressed="false"><span class="chip-no">04</span>천 원만 깎아주세요, 아홉 번째입니다</button>
+<button class="chip" type="button" data-filter="5" aria-pressed="false"><span class="chip-no">05</span>저기, 그 곰돌이는 제 오른쪽 발입니다</button>
+<button class="chip" type="button" data-filter="6" aria-pressed="false"><span class="chip-no">06</span>회원님, 샤워는 운동 끝나고 하세요</button>
+<button class="chip" type="button" data-filter="7" aria-pressed="false"><span class="chip-no">07</span>계약서에는 사랑이 없습니다</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <span class="blob b3" aria-hidden="true"></span>
+  <div class="hero-disc" aria-hidden="true">🎧</div>
+  <p class="eyebrow">Official Soundtrack</p>
+  <h1>전 시리즈 OST 감상실</h1>
+  <p class="hero-lead">일곱 편의 시리즈, <b>예순여섯 곡</b>의 공식 OST.<br>작품을 골라 들으셔도, 이어서 쭉 들으셔도 좋습니다.</p>
+  <p class="hero-note">전곡 Suno AI로 만들었고, 기획·원작·가사는 글로리아입니다.</p>
+  <div class="hero-strip" aria-hidden="true">
+<a href="#series-1" tabindex="-1"><img src="../images/cover-veranda.jpg" alt=""></a>
+<a href="#series-2" tabindex="-1"><img src="../images/cover-chat.jpg" alt=""></a>
+<a href="#series-3" tabindex="-1"><img src="../images/cover-delivery.jpg" alt=""></a>
+<a href="#series-4" tabindex="-1"><img src="../images/cover-carrot.jpg" alt=""></a>
+<a href="#series-5" tabindex="-1"><img src="../images/cover-laundry.jpg" alt=""></a>
+<a href="#series-6" tabindex="-1"><img src="../images/cover-gym.jpg" alt=""></a>
+<a href="#series-7" tabindex="-1"><img src="../images/cover-duke.jpg" alt=""></a>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false">
+      <path d="M0,48 C220,12 430,78 720,50 C1010,22 1220,70 1440,36 L1440,90 L0,90 Z" fill="#FBF3E9"></path>
+    </svg>
+  </div>
+</header>
+
+<main id="series-list">
+  <p class="list-note" id="list-note">전체 <b id="count-all">66</b>곡 · 지금 듣는 곡이 끝나면 다음 곡이 자동으로 이어집니다.</p>
+<section class="series" id="series-1" data-sid="1" aria-labelledby="h-1"><div class="series-head"><div class="series-cover"><img src="../images/cover-veranda.jpg" alt="옆집 남자는 물을 매일 준다 표지"><span>01</span></div><div><p class="series-no">SERIES 01</p><h2 class="series-title" id="h-1">《옆집 남자는 물을 매일 준다》</h2><p class="series-meta">일상 로맨스 · 베란다 · 19곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="1">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-1">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="0"><button class="tr-btn" type="button" aria-label="옆집 남자는 물을 매일 준다 재생"><span class="tr-art"><img src="thumbs/t496b53f3f4.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">옆집 남자는 물을 매일 준다</span><span class="tr-sub">Acoustic Ver. · 메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:33</span></span></button></li>
+<li class="track" data-i="1"><button class="tr-btn" type="button" aria-label="옆집 남자는 물을 매일 준다 재생"><span class="tr-art"><img src="thumbs/t5d4e5673df.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">옆집 남자는 물을 매일 준다</span><span class="tr-sub">Title Ver. · 메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">5:02</span></span></button></li>
+<li class="track" data-i="2"><button class="tr-btn" type="button" aria-label="너와 나의 여덟 시 재생"><span class="tr-art"><img src="thumbs/t496b53f3f4.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화</span><span class="tr-title">너와 나의 여덟 시</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:18</span></span></button></li>
+<li class="track" data-i="3"><button class="tr-btn" type="button" aria-label="우리만의 작은 계절 재생"><span class="tr-art"><img src="thumbs/t0a489df437.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">2화</span><span class="tr-title">우리만의 작은 계절</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:57</span></span></button></li>
+<li class="track" data-i="4"><button class="tr-btn" type="button" aria-label="난간을 넘어 재생"><span class="tr-art"><img src="thumbs/t59790ae245.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">3화</span><span class="tr-title">난간을 넘어</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">4:13</span></span></button></li>
+<li class="track" data-i="5"><button class="tr-btn" type="button" aria-label="여덟 시가 비어버린 하루 재생"><span class="tr-art"><img src="thumbs/t8ae63d7eeb.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">4화</span><span class="tr-title">여덟 시가 비어버린 하루</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">4:14</span></span></button></li>
+<li class="track" data-i="6"><button class="tr-btn" type="button" aria-label="301호와 302호 재생"><span class="tr-art"><img src="thumbs/td070ff8c2d.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">5화 완결</span><span class="tr-title">301호와 302호</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:40</span></span></button></li>
+<li class="track" data-i="7"><button class="tr-btn" type="button" aria-label="너와 나의 베란다 재생"><span class="tr-art"><img src="thumbs/t5d4e5673df.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">스페셜</span><span class="tr-title">너와 나의 베란다</span><span class="tr-sub">스페셜 트랙</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">4:07</span></span></button></li>
+<li class="track" data-i="8"><button class="tr-btn" type="button" aria-label="주머니 속의 온기 재생"><span class="tr-art"><img src="thumbs/ta0c4b99369.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1편 · Part.1</span><span class="tr-title">주머니 속의 온기</span><span class="tr-sub">번외 1편 《이쪽으로 와, 바람이 불어》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:39</span></span></button></li>
+<li class="track" data-i="9"><button class="tr-btn" type="button" aria-label="이쪽으로 와 재생"><span class="tr-art"><img src="thumbs/ta0c4b99369.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1편 · Part.2</span><span class="tr-title">이쪽으로 와</span><span class="tr-sub">번외 1편 《이쪽으로 와, 바람이 불어》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:35</span></span></button></li>
+<li class="track" data-i="10"><button class="tr-btn" type="button" aria-label="한 채뿐인 우리 집 재생"><span class="tr-art"><img src="thumbs/t8f018ca2f5.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 2편 · Part.1</span><span class="tr-title">한 채뿐인 우리 집</span><span class="tr-sub">번외 2편 《이제 우리 집은 한 채뿐이다》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:22</span></span></button></li>
+<li class="track" data-i="11"><button class="tr-btn" type="button" aria-label="난간 없는 베란다 재생"><span class="tr-art"><img src="thumbs/t8f018ca2f5.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 2편 · Part.2</span><span class="tr-title">난간 없는 베란다</span><span class="tr-sub">번외 2편 《이제 우리 집은 한 채뿐이다》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:02</span></span></button></li>
+<li class="track" data-i="12"><button class="tr-btn" type="button" aria-label="낮아지는 목소리 재생"><span class="tr-art"><img src="thumbs/td1639c83e3.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3편 · Part.1</span><span class="tr-title">낮아지는 목소리</span><span class="tr-sub">번외 3편 《비 오는 밤에는 목소리가 낮아진다》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:48</span></span></button></li>
+<li class="track" data-i="13"><button class="tr-btn" type="button" aria-label="비 오는 밤의 온기 재생"><span class="tr-art"><img src="thumbs/td1639c83e3.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3편 · Part.2</span><span class="tr-title">비 오는 밤의 온기</span><span class="tr-sub">번외 3편 《비 오는 밤에는 목소리가 낮아진다》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:27</span></span></button></li>
+<li class="track" data-i="14"><button class="tr-btn" type="button" aria-label="그 웃음은 나만 보는 거야 재생"><span class="tr-art"><img src="thumbs/t58102fccee.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 4편 · Part.1</span><span class="tr-title">그 웃음은 나만 보는 거야</span><span class="tr-sub">번외 4편 《그 웃음은 나만 보는 거야》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">4:07</span></span></button></li>
+<li class="track" data-i="15"><button class="tr-btn" type="button" aria-label="나만 보는 웃음 재생"><span class="tr-art"><img src="thumbs/t58102fccee.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 4편 · Part.2</span><span class="tr-title">나만 보는 웃음</span><span class="tr-sub">번외 4편 《그 웃음은 나만 보는 거야》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:02</span></span></button></li>
+<li class="track" data-i="16"><button class="tr-btn" type="button" aria-label="일곱 시 오십오 분의 이유 재생"><span class="tr-art"><img src="thumbs/t238486591e.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 5편 · Part.1</span><span class="tr-title">일곱 시 오십오 분의 이유</span><span class="tr-sub">번외 5편 《일곱 시 오십오 분의 이유》 · 도윤 시점</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">4:02</span></span></button></li>
+<li class="track" data-i="17"><button class="tr-btn" type="button" aria-label="302번 집 재생"><span class="tr-art"><img src="thumbs/t238486591e.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 5편 · Part.2</span><span class="tr-title">302번 집</span><span class="tr-sub">번외 5편 《일곱 시 오십오 분의 이유》 · 도윤 시점</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:38</span></span></button></li>
+<li class="track" data-i="18"><button class="tr-btn" type="button" aria-label="열여덟 번째 화분이 꽃을 피운 봄 재생"><span class="tr-art"><img src="thumbs/tdc93d02c31.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 6편</span><span class="tr-title">열여덟 번째 화분이 꽃을 피운 봄</span><span class="tr-sub">번외 6편 《이번엔 제가 과습입니다》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:43</span></span></button></li></ol></section>
+<section class="series" id="series-2" data-sid="2" aria-labelledby="h-2"><div class="series-head"><div class="series-cover"><img src="../images/cover-chat.jpg" alt="얼음장도 커피는 살 줄 압니다 표지"><span>02</span></div><div><p class="series-no">SERIES 02</p><h2 class="series-title" id="h-2">《얼음장도 커피는 살 줄 압니다》</h2><p class="series-meta">사내연애 · 익명 채팅 착각물 · 9곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="2">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-2">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="19"><button class="tr-btn" type="button" aria-label="밤 11시 42분, 밤비 재생"><span class="tr-art"><img src="thumbs/tdbb70a0ff6.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">밤 11시 42분, 밤비</span><span class="tr-sub">메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:10</span></span></button></li>
+<li class="track" data-i="20"><button class="tr-btn" type="button" aria-label="밤 11시 42분, 그리고 8시 52분 재생"><span class="tr-art"><img src="thumbs/t14b6001390.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화</span><span class="tr-title">밤 11시 42분, 그리고 8시 52분</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:00</span></span></button></li>
+<li class="track" data-i="21"><button class="tr-btn" type="button" aria-label="책상 위 두 번째 커피 재생"><span class="tr-art"><img src="thumbs/t34b17467a7.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">2화</span><span class="tr-title">책상 위 두 번째 커피</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:52</span></span></button></li>
+<li class="track" data-i="22"><button class="tr-btn" type="button" aria-label="우산 하나, 그 아래서 재생"><span class="tr-art"><img src="thumbs/t42bb6efd82.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">3화</span><span class="tr-title">우산 하나, 그 아래서</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:20</span></span></button></li>
+<li class="track" data-i="23"><button class="tr-btn" type="button" aria-label="비 갠 다음 날, 유리벽 너머로 재생"><span class="tr-art"><img src="thumbs/t2c1bb1498d.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">4화</span><span class="tr-title">비 갠 다음 날, 유리벽 너머로</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:05</span></span></button></li>
+<li class="track" data-i="24"><button class="tr-btn" type="button" aria-label="오늘도 퇴근하는 사람 손 재생"><span class="tr-art"><img src="thumbs/te1d286dcb4.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">5화 완결</span><span class="tr-title">오늘도 퇴근하는 사람 손</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:08</span></span></button></li>
+<li class="track" data-i="25"><button class="tr-btn" type="button" aria-label="얼음장도 커피는 살 줄 압니다 재생"><span class="tr-art"><img src="thumbs/t3ace3ab983.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외편 OST</span><span class="tr-title">얼음장도 커피는 살 줄 압니다</span><span class="tr-sub">Duet Ver. · 번외편 합본 메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:56</span></span></button></li>
+<li class="track" data-i="26"><button class="tr-btn" type="button" aria-label="유리벽 너머의 고백 재생"><span class="tr-art"><img src="thumbs/t2d97783b86.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1화 · 시크릿 OST</span><span class="tr-title">유리벽 너머의 고백</span><span class="tr-sub">번외 1화 《얼음장이 먼저 기다린 석 달》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:54</span></span></button></li>
+<li class="track" data-i="27"><button class="tr-btn" type="button" aria-label="십오 도의 비밀 재생"><span class="tr-art"><img src="thumbs/t93f26536d3.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3화</span><span class="tr-title">십오 도의 비밀</span><span class="tr-sub">번외 3화 《막내 유진의 관찰 일기》</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:46</span></span></button></li></ol></section>
+<section class="series" id="series-3" data-sid="3" aria-labelledby="h-3"><div class="series-head"><div class="series-cover"><img src="../images/cover-delivery.jpg" alt="치즈 도둑을 찾습니다 표지"><span>03</span></div><div><p class="series-no">SERIES 03</p><h2 class="series-title" id="h-3">《치즈 도둑을 찾습니다》</h2><p class="series-meta">배달 리뷰 전쟁 코믹 로맨스 · 7곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="3">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-3">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="28"><button class="tr-btn" type="button" aria-label="별 하나, 별 다섯 개 재생"><span class="tr-art"><img src="thumbs/tde40bceb83.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">별 하나, 별 다섯 개</span><span class="tr-sub">메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:52</span></span></button></li>
+<li class="track" data-i="29"><button class="tr-btn" type="button" aria-label="그 치즈 제 겁니다 재생"><span class="tr-art"><img src="thumbs/t8d0f443100.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화 · 여주</span><span class="tr-title">그 치즈 제 겁니다</span><span class="tr-sub">1화 여주 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:07</span></span></button></li>
+<li class="track" data-i="30"><button class="tr-btn" type="button" aria-label="어머니가 그러셨어요 재생"><span class="tr-art"><img src="thumbs/t760226d92f.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화 · 남주</span><span class="tr-title">어머니가 그러셨어요</span><span class="tr-sub">1화 남주 답가</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:54</span></span></button></li>
+<li class="track" data-i="31"><button class="tr-btn" type="button" aria-label="문고리 위의 치즈볼 여섯 개 재생"><span class="tr-art"><img src="thumbs/t7dce521f4e.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">2화</span><span class="tr-title">문고리 위의 치즈볼 여섯 개</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:56</span></span></button></li>
+<li class="track" data-i="32"><button class="tr-btn" type="button" aria-label="사장님의 위대한 한 줄 재생"><span class="tr-art"><img src="thumbs/taa99c07e95.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">3화</span><span class="tr-title">사장님의 위대한 한 줄</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:36</span></span></button></li>
+<li class="track" data-i="33"><button class="tr-btn" type="button" aria-label="마지막 치즈볼 하나 재생"><span class="tr-art"><img src="thumbs/t20654b8c0a.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">4화</span><span class="tr-title">마지막 치즈볼 하나</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:08</span></span></button></li>
+<li class="track" data-i="34"><button class="tr-btn" type="button" aria-label="배달비 반반, 평생 반반 재생"><span class="tr-art"><img src="thumbs/t05d540bdd7.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">5화 완결</span><span class="tr-title">배달비 반반, 평생 반반</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:33</span></span></button></li></ol></section>
+<section class="series" id="series-4" data-sid="4" aria-labelledby="h-4"><div class="series-head"><div class="series-cover"><img src="../images/cover-carrot.jpg" alt="천 원만 깎아주세요, 아홉 번째입니다 표지"><span>04</span></div><div><p class="series-no">SERIES 04</p><h2 class="series-title" id="h-4">《천 원만 깎아주세요, 아홉 번째입니다》</h2><p class="series-meta">당근마켓 네고 코믹 로맨스 · 9곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="4">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-4">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="35"><button class="tr-btn" type="button" aria-label="천 원만 깎아주세요, 아홉 번째입니다 재생"><span class="tr-art"><img src="thumbs/t90c21c8446.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">천 원만 깎아주세요, 아홉 번째입니다</span><span class="tr-sub">메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:34</span></span></button></li>
+<li class="track" data-i="36"><button class="tr-btn" type="button" aria-label="구천오백 원에 귤 두 개 재생"><span class="tr-art"><img src="thumbs/t07f61a23a7.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화</span><span class="tr-title">구천오백 원에 귤 두 개</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">1:57</span></span></button></li>
+<li class="track" data-i="37"><button class="tr-btn" type="button" aria-label="우산은 두 개, 손은 하나 재생"><span class="tr-art"><img src="thumbs/t5643619ff3.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">2화</span><span class="tr-title">우산은 두 개, 손은 하나</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:36</span></span></button></li>
+<li class="track" data-i="38"><button class="tr-btn" type="button" aria-label="같은 건물, 다른 층 재생"><span class="tr-art"><img src="thumbs/tcbc8eb3e8f.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">3화</span><span class="tr-title">같은 건물, 다른 층</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:25</span></span></button></li>
+<li class="track" data-i="39"><button class="tr-btn" type="button" aria-label="매너온도 구십구 도의 비밀 재생"><span class="tr-art"><img src="thumbs/t5916f536df.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">4화</span><span class="tr-title">매너온도 구십구 도의 비밀</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:07</span></span></button></li>
+<li class="track" data-i="40"><button class="tr-btn" type="button" aria-label="이번엔 네고 안 됩니다, 평생 직거래 재생"><span class="tr-art"><img src="thumbs/tdda72e3a40.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">5화 완결</span><span class="tr-title">이번엔 네고 안 됩니다, 평생 직거래</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:10</span></span></button></li>
+<li class="track" data-i="41"><button class="tr-btn" type="button" aria-label="3초 만에 답장을 받는 법 재생"><span class="tr-art"><img src="thumbs/t8bc0011c07.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1화</span><span class="tr-title">3초 만에 답장을 받는 법</span><span class="tr-sub">번외 1화 · 남주 시점</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:32</span></span></button></li>
+<li class="track" data-i="42"><button class="tr-btn" type="button" aria-label="유리 화병이 있던 자리 재생"><span class="tr-art"><img src="thumbs/t0d0cefaf37.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 2화</span><span class="tr-title">유리 화병이 있던 자리</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:37</span></span></button></li>
+<li class="track" data-i="43"><button class="tr-btn" type="button" aria-label="출근 장부 한 줄에 나란히 재생"><span class="tr-art"><img src="thumbs/teb6de72d93.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3화</span><span class="tr-title">출근 장부 한 줄에 나란히</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:38</span></span></button></li></ol></section>
+<section class="series" id="series-5" data-sid="5" aria-labelledby="h-5"><div class="series-head"><div class="series-cover"><img src="../images/cover-laundry.jpg" alt="저기, 그 곰돌이는 제 오른쪽 발입니다 표지"><span>05</span></div><div><p class="series-no">SERIES 05</p><h2 class="series-title" id="h-5">《저기, 그 곰돌이는 제 오른쪽 발입니다》</h2><p class="series-meta">코인빨래방 · 짝짝이 양말 코믹 로맨스 · 9곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="5">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-5">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="44"><button class="tr-btn" type="button" aria-label="저기, 그 곰돌이는 제 오른쪽 발입니다 재생"><span class="tr-art"><img src="thumbs/t7a7ca610a9.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">저기, 그 곰돌이는 제 오른쪽 발입니다</span><span class="tr-sub">메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:11</span></span></button></li>
+<li class="track" data-i="45"><button class="tr-btn" type="button" aria-label="밤 열한 시 반, 건조기 사이에서 재생"><span class="tr-art"><img src="thumbs/tafe4bf6d91.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화</span><span class="tr-title">밤 열한 시 반, 건조기 사이에서</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:21</span></span></button></li>
+<li class="track" data-i="46"><button class="tr-btn" type="button" aria-label="컵라면 두 개, 우산 하나 재생"><span class="tr-art"><img src="thumbs/tc35e7fd4b1.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">2화</span><span class="tr-title">컵라면 두 개, 우산 하나</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:40</span></span></button></li>
+<li class="track" data-i="47"><button class="tr-btn" type="button" aria-label="유자차는 뜨겁고, 수건은 짝짝이 재생"><span class="tr-art"><img src="thumbs/t5379b75a95.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">3화</span><span class="tr-title">유자차는 뜨겁고, 수건은 짝짝이</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:12</span></span></button></li>
+<li class="track" data-i="48"><button class="tr-btn" type="button" aria-label="아직은 예비입니다 재생"><span class="tr-art"><img src="thumbs/t74b06aaf5e.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">4화</span><span class="tr-title">아직은 예비입니다</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:13</span></span></button></li>
+<li class="track" data-i="49"><button class="tr-btn" type="button" aria-label="빨래는 같이 돌리는 겁니다 재생"><span class="tr-art"><img src="thumbs/ta64bd1fe9f.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">5화 완결</span><span class="tr-title">빨래는 같이 돌리는 겁니다</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:04</span></span></button></li>
+<li class="track" data-i="50"><button class="tr-btn" type="button" aria-label="4번 건조기에서 보낸 730일 재생"><span class="tr-art"><img src="thumbs/tf0f5662d7c.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1화</span><span class="tr-title">4번 건조기에서 보낸 730일</span><span class="tr-sub">번외 1화 · 차우진의 기록</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:50</span></span></button></li>
+<li class="track" data-i="51"><button class="tr-btn" type="button" aria-label="세탁기는 믿지 않지만, 당신은 믿습니다 재생"><span class="tr-art"><img src="thumbs/t6a80c15b24.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 2화</span><span class="tr-title">세탁기는 믿지 않지만, 당신은 믿습니다</span><span class="tr-sub">번외 2화 · 송하은의 밤</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:14</span></span></button></li>
+<li class="track" data-i="52"><button class="tr-btn" type="button" aria-label="양말의 법칙 재생"><span class="tr-art"><img src="thumbs/t3acd9cc935.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3화</span><span class="tr-title">양말의 법칙</span><span class="tr-sub">번외 3화 · 20년 단골 할머니의 일기</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:30</span></span></button></li></ol></section>
+<section class="series" id="series-6" data-sid="6" aria-labelledby="h-6"><div class="series-head"><div class="series-cover"><img src="../images/cover-gym.jpg" alt="회원님, 샤워는 운동 끝나고 하세요 표지"><span>06</span></div><div><p class="series-no">SERIES 06</p><h2 class="series-title" id="h-6">《회원님, 샤워는 운동 끝나고 하세요》</h2><p class="series-meta">헬스장 유령회원 코믹 로맨스 · 4곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="6">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-6">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="53"><button class="tr-btn" type="button" aria-label="회원님, 샤워는 운동 끝나고 하세요 재생"><span class="tr-art"><img src="thumbs/t038712ef4f.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">회원님, 샤워는 운동 끝나고 하세요</span><span class="tr-sub">메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:43</span></span></button></li>
+<li class="track" data-i="54"><button class="tr-btn" type="button" aria-label="137번의 샤워와 수정액 한 통 재생"><span class="tr-art"><img src="thumbs/t6022537da2.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1화</span><span class="tr-title">137번의 샤워와 수정액 한 통</span><span class="tr-sub">번외 1화 · 권도현의 기록</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:49</span></span></button></li>
+<li class="track" data-i="55"><button class="tr-btn" type="button" aria-label="드라이기 필터를 고쳐 주는 밤 재생"><span class="tr-art"><img src="thumbs/t8bfec21e75.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 2화</span><span class="tr-title">드라이기 필터를 고쳐 주는 밤</span><span class="tr-sub">번외 2화 · 배주아의 밤</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:19</span></span></button></li>
+<li class="track" data-i="56"><button class="tr-btn" type="button" aria-label="도현 쌤의 귀는 방열판 재생"><span class="tr-art"><img src="thumbs/t6634f7b782.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3화</span><span class="tr-title">도현 쌤의 귀는 방열판</span><span class="tr-sub">번외 3화 · 3년 차 최고참 회원의 일기</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:56</span></span></button></li></ol></section>
+<section class="series" id="series-7" data-sid="7" aria-labelledby="h-7"><div class="series-head"><div class="series-cover"><img src="../images/cover-duke.jpg" alt="계약서에는 사랑이 없습니다 표지"><span>07</span></div><div><p class="series-no">SERIES 07</p><h2 class="series-title" id="h-7">《계약서에는 사랑이 없습니다》</h2><p class="series-meta">로맨스 판타지 · 계약 약혼 · 9곡</p><div class="series-acts"><button class="btn-play" type="button" data-playall="7">▶ 이 시리즈 전체 듣기</button><button class="btn-soft" type="button" data-copy="#series-7">🔗 이 시리즈 링크 복사</button><a class="btn-soft" href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입에서 읽기 ↗</a></div></div></div><ol class="tracks"><li class="track" data-i="57"><button class="tr-btn" type="button" aria-label="계약서에는 사랑이 없습니다 재생"><span class="tr-art"><img src="thumbs/te0aca871f8.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">메인 OST</span><span class="tr-title">계약서에는 사랑이 없습니다</span><span class="tr-sub">메인 테마</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:11</span></span></button></li>
+<li class="track" data-i="58"><button class="tr-btn" type="button" aria-label="첫눈, 그리고 일 년짜리 거래 재생"><span class="tr-art"><img src="thumbs/t154633a467.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">1화</span><span class="tr-title">첫눈, 그리고 일 년짜리 거래</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:47</span></span></button></li>
+<li class="track" data-i="59"><button class="tr-btn" type="button" aria-label="계약서에 없는 것들 재생"><span class="tr-art"><img src="thumbs/tb1e97adffd.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">2화</span><span class="tr-title">계약서에 없는 것들</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:25</span></span></button></li>
+<li class="track" data-i="60"><button class="tr-btn" type="button" aria-label="얼음 아래의 손등 재생"><span class="tr-art"><img src="thumbs/t647db70a00.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">3화</span><span class="tr-title">얼음 아래의 손등</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:23</span></span></button></li>
+<li class="track" data-i="61"><button class="tr-btn" type="button" aria-label="계약이 끝나기 전에 재생"><span class="tr-art"><img src="thumbs/td638370d0f.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">4화</span><span class="tr-title">계약이 끝나기 전에</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:00</span></span></button></li>
+<li class="track" data-i="62"><button class="tr-btn" type="button" aria-label="계약서에 없는 한 줄 재생"><span class="tr-art"><img src="thumbs/tfe0def7926.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">5화 완결</span><span class="tr-title">계약서에 없는 한 줄</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:12</span></span></button></li>
+<li class="track" data-i="63"><button class="tr-btn" type="button" aria-label="각설탕 두 개와, 지워진 이름 셋 재생"><span class="tr-art"><img src="thumbs/tdedaed1dc8.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 1화</span><span class="tr-title">각설탕 두 개와, 지워진 이름 셋</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:13</span></span></button></li>
+<li class="track" data-i="64"><button class="tr-btn" type="button" aria-label="계약서에 없던 마지막 조항 재생"><span class="tr-art"><img src="thumbs/t75cfffb3bd.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 2화</span><span class="tr-title">계약서에 없던 마지막 조항</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">2:36</span></span></button></li>
+<li class="track" data-i="65"><button class="tr-btn" type="button" aria-label="대공성에 온도가 생긴 날 재생"><span class="tr-art"><img src="thumbs/te8a0b0524c.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg></i></span><span class="tr-body"><span class="tr-badge">번외 3화</span><span class="tr-title">대공성에 온도가 생긴 날</span></span><span class="tr-dur"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="dur-num">3:20</span></span></button></li></ol></section>
+</main>
+
+<div class="player" id="player" role="region" aria-label="OST 플레이어">
+  <div class="pl-in">
+    <div class="pl-main">
+      <div class="pl-art"><img id="pl-art" src="../images/cover-veranda.jpg" alt=""></div>
+      <div class="pl-meta">
+        <p class="pl-series" id="pl-series">—</p>
+        <p class="pl-title" id="pl-title">듣고 싶은 곡을 눌러 주세요</p>
+      </div>
+      <div class="pl-ctrl">
+        <button class="pl-btn" id="pl-prev" type="button" aria-label="이전 곡">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.4h2.2v13.2H7zM18.6 5 10 12l8.6 7z"/></svg>
+        </button>
+        <button class="pl-btn pl-play" id="pl-toggle" type="button" aria-label="재생">
+          <svg id="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.4 19 12 8.4 18.6z"/></svg>
+          <svg id="ico-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="7.4" y="5.4" width="3.4" height="13.2" rx="1.1"/><rect x="13.2" y="5.4" width="3.4" height="13.2" rx="1.1"/></svg>
+        </button>
+        <button class="pl-btn" id="pl-next" type="button" aria-label="다음 곡">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.4H17v13.2h-2.2zM5.4 5 14 12l-8.6 7z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pl-barrow">
+      <span class="pl-time" id="pl-cur">0:00</span>
+      <input class="pl-range" id="pl-range" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+      <span class="pl-time" id="pl-dur">--:--</span>
+    </div>
+    <div class="pl-extra">
+      <span class="pl-next" id="pl-nextlabel">다음 곡 —</span>
+      <button class="pl-loop" id="pl-loop" type="button" aria-pressed="true"><i aria-hidden="true"></i>연속 듣기</button>
+    </div>
+  </div>
+  <audio id="audio" preload="none"></audio>
+</div>
+
+<footer class="site-foot">
+  <p class="foot-name">글로리아 <span>Gloria</span></p>
+  <p class="foot-ai">기획·원작: 글로리아 / 음악(Suno AI)·삽화는 AI 도구의 도움을 받아 제작했습니다.<br><em>Music generated with Suno AI / Lyrics &amp; Concept by 글로리아</em></p>
+  <p class="foot-links">
+    <a href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입</a> ·
+    <a href="https://www.instagram.com/gloriaglory.story/" target="_blank" rel="noopener noreferrer">인스타그램</a> ·
+    <a href="https://www.youtube.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">유튜브</a> ·
+    <a href="../">작가 홈</a>
+  </p>
+  <p class="foot-copy">© 2026 Gloria. All rights reserved.</p>
+</footer>
+
+<script>
+const TRACKS = [{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"메인 OST","title":"옆집 남자는 물을 매일 준다","sub":"Acoustic Ver. · 메인 테마","audio":"audio/s1-01.mp3","thumb":"thumbs/t496b53f3f4.jpg","dur":"3:33"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"메인 OST","title":"옆집 남자는 물을 매일 준다","sub":"Title Ver. · 메인 테마","audio":"audio/s1-02.mp3","thumb":"thumbs/t5d4e5673df.jpg","dur":"5:02"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"1화","title":"너와 나의 여덟 시","sub":"","audio":"audio/s1-03.mp3","thumb":"thumbs/t496b53f3f4.jpg","dur":"3:18"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"2화","title":"우리만의 작은 계절","sub":"","audio":"audio/s1-04.mp3","thumb":"thumbs/t0a489df437.jpg","dur":"3:57"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"3화","title":"난간을 넘어","sub":"","audio":"audio/s1-05.mp3","thumb":"thumbs/t59790ae245.jpg","dur":"4:13"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"4화","title":"여덟 시가 비어버린 하루","sub":"","audio":"audio/s1-06.mp3","thumb":"thumbs/t8ae63d7eeb.jpg","dur":"4:14"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"5화 완결","title":"301호와 302호","sub":"","audio":"audio/s1-07.mp3","thumb":"thumbs/td070ff8c2d.jpg","dur":"2:40"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"스페셜","title":"너와 나의 베란다","sub":"스페셜 트랙","audio":"audio/s1-08.mp3","thumb":"thumbs/t5d4e5673df.jpg","dur":"4:07"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 1편 · Part.1","title":"주머니 속의 온기","sub":"번외 1편 《이쪽으로 와, 바람이 불어》","audio":"audio/s1-09.mp3","thumb":"thumbs/ta0c4b99369.jpg","dur":"3:39"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 1편 · Part.2","title":"이쪽으로 와","sub":"번외 1편 《이쪽으로 와, 바람이 불어》","audio":"audio/s1-10.mp3","thumb":"thumbs/ta0c4b99369.jpg","dur":"2:35"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 2편 · Part.1","title":"한 채뿐인 우리 집","sub":"번외 2편 《이제 우리 집은 한 채뿐이다》","audio":"audio/s1-11.mp3","thumb":"thumbs/t8f018ca2f5.jpg","dur":"3:22"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 2편 · Part.2","title":"난간 없는 베란다","sub":"번외 2편 《이제 우리 집은 한 채뿐이다》","audio":"audio/s1-12.mp3","thumb":"thumbs/t8f018ca2f5.jpg","dur":"3:02"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 3편 · Part.1","title":"낮아지는 목소리","sub":"번외 3편 《비 오는 밤에는 목소리가 낮아진다》","audio":"audio/s1-13.mp3","thumb":"thumbs/td1639c83e3.jpg","dur":"3:48"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 3편 · Part.2","title":"비 오는 밤의 온기","sub":"번외 3편 《비 오는 밤에는 목소리가 낮아진다》","audio":"audio/s1-14.mp3","thumb":"thumbs/td1639c83e3.jpg","dur":"3:27"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 4편 · Part.1","title":"그 웃음은 나만 보는 거야","sub":"번외 4편 《그 웃음은 나만 보는 거야》","audio":"audio/s1-15.mp3","thumb":"thumbs/t58102fccee.jpg","dur":"4:07"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 4편 · Part.2","title":"나만 보는 웃음","sub":"번외 4편 《그 웃음은 나만 보는 거야》","audio":"audio/s1-16.mp3","thumb":"thumbs/t58102fccee.jpg","dur":"3:02"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 5편 · Part.1","title":"일곱 시 오십오 분의 이유","sub":"번외 5편 《일곱 시 오십오 분의 이유》 · 도윤 시점","audio":"audio/s1-17.mp3","thumb":"thumbs/t238486591e.jpg","dur":"4:02"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 5편 · Part.2","title":"302번 집","sub":"번외 5편 《일곱 시 오십오 분의 이유》 · 도윤 시점","audio":"audio/s1-18.mp3","thumb":"thumbs/t238486591e.jpg","dur":"3:38"},{"sid":"1","seriesLabel":"옆집 남자는 물을 매일 준다","badge":"번외 6편","title":"열여덟 번째 화분이 꽃을 피운 봄","sub":"번외 6편 《이번엔 제가 과습입니다》","audio":"audio/s1-19.mp3","thumb":"thumbs/tdc93d02c31.jpg","dur":"2:43"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"메인 OST","title":"밤 11시 42분, 밤비","sub":"메인 테마","audio":"audio/s2-01.mp3","thumb":"thumbs/tdbb70a0ff6.jpg","dur":"3:10"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"1화","title":"밤 11시 42분, 그리고 8시 52분","sub":"","audio":"audio/s2-02.mp3","thumb":"thumbs/t14b6001390.jpg","dur":"3:00"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"2화","title":"책상 위 두 번째 커피","sub":"","audio":"audio/s2-03.mp3","thumb":"thumbs/t34b17467a7.jpg","dur":"2:52"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"3화","title":"우산 하나, 그 아래서","sub":"","audio":"audio/s2-04.mp3","thumb":"thumbs/t42bb6efd82.jpg","dur":"3:20"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"4화","title":"비 갠 다음 날, 유리벽 너머로","sub":"","audio":"audio/s2-05.mp3","thumb":"thumbs/t2c1bb1498d.jpg","dur":"3:05"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"5화 완결","title":"오늘도 퇴근하는 사람 손","sub":"","audio":"audio/s2-06.mp3","thumb":"thumbs/te1d286dcb4.jpg","dur":"3:08"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"번외편 OST","title":"얼음장도 커피는 살 줄 압니다","sub":"Duet Ver. · 번외편 합본 메인 테마","audio":"audio/s2-07.mp3","thumb":"thumbs/t3ace3ab983.jpg","dur":"2:56"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"번외 1화 · 시크릿 OST","title":"유리벽 너머의 고백","sub":"번외 1화 《얼음장이 먼저 기다린 석 달》","audio":"audio/s2-08.mp3","thumb":"thumbs/t2d97783b86.jpg","dur":"3:54"},{"sid":"2","seriesLabel":"얼음장도 커피는 살 줄 압니다","badge":"번외 3화","title":"십오 도의 비밀","sub":"번외 3화 《막내 유진의 관찰 일기》","audio":"audio/s2-09.mp3","thumb":"thumbs/t93f26536d3.jpg","dur":"2:46"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"메인 OST","title":"별 하나, 별 다섯 개","sub":"메인 테마","audio":"audio/s3-01.mp3","thumb":"thumbs/tde40bceb83.jpg","dur":"2:52"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"1화 · 여주","title":"그 치즈 제 겁니다","sub":"1화 여주 테마","audio":"audio/s3-02.mp3","thumb":"thumbs/t8d0f443100.jpg","dur":"3:07"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"1화 · 남주","title":"어머니가 그러셨어요","sub":"1화 남주 답가","audio":"audio/s3-03.mp3","thumb":"thumbs/t760226d92f.jpg","dur":"2:54"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"2화","title":"문고리 위의 치즈볼 여섯 개","sub":"","audio":"audio/s3-04.mp3","thumb":"thumbs/t7dce521f4e.jpg","dur":"2:56"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"3화","title":"사장님의 위대한 한 줄","sub":"","audio":"audio/s3-05.mp3","thumb":"thumbs/taa99c07e95.jpg","dur":"3:36"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"4화","title":"마지막 치즈볼 하나","sub":"","audio":"audio/s3-06.mp3","thumb":"thumbs/t20654b8c0a.jpg","dur":"3:08"},{"sid":"3","seriesLabel":"치즈 도둑을 찾습니다","badge":"5화 완결","title":"배달비 반반, 평생 반반","sub":"","audio":"audio/s3-07.mp3","thumb":"thumbs/t05d540bdd7.jpg","dur":"3:33"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"메인 OST","title":"천 원만 깎아주세요, 아홉 번째입니다","sub":"메인 테마","audio":"audio/s4-01.mp3","thumb":"thumbs/t90c21c8446.jpg","dur":"2:34"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"1화","title":"구천오백 원에 귤 두 개","sub":"","audio":"audio/s4-02.mp3","thumb":"thumbs/t07f61a23a7.jpg","dur":"1:57"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"2화","title":"우산은 두 개, 손은 하나","sub":"","audio":"audio/s4-03.mp3","thumb":"thumbs/t5643619ff3.jpg","dur":"3:36"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"3화","title":"같은 건물, 다른 층","sub":"","audio":"audio/s4-04.mp3","thumb":"thumbs/tcbc8eb3e8f.jpg","dur":"2:25"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"4화","title":"매너온도 구십구 도의 비밀","sub":"","audio":"audio/s4-05.mp3","thumb":"thumbs/t5916f536df.jpg","dur":"3:07"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"5화 완결","title":"이번엔 네고 안 됩니다, 평생 직거래","sub":"","audio":"audio/s4-06.mp3","thumb":"thumbs/tdda72e3a40.jpg","dur":"3:10"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"번외 1화","title":"3초 만에 답장을 받는 법","sub":"번외 1화 · 남주 시점","audio":"audio/s4-07.mp3","thumb":"thumbs/t8bc0011c07.jpg","dur":"3:32"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"번외 2화","title":"유리 화병이 있던 자리","sub":"","audio":"audio/s4-08.mp3","thumb":"thumbs/t0d0cefaf37.jpg","dur":"2:37"},{"sid":"4","seriesLabel":"천 원만 깎아주세요, 아홉 번째입니다","badge":"번외 3화","title":"출근 장부 한 줄에 나란히","sub":"","audio":"audio/s4-09.mp3","thumb":"thumbs/teb6de72d93.jpg","dur":"3:38"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"메인 OST","title":"저기, 그 곰돌이는 제 오른쪽 발입니다","sub":"메인 테마","audio":"audio/s5-01.mp3","thumb":"thumbs/t7a7ca610a9.jpg","dur":"3:11"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"1화","title":"밤 열한 시 반, 건조기 사이에서","sub":"","audio":"audio/s5-02.mp3","thumb":"thumbs/tafe4bf6d91.jpg","dur":"2:21"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"2화","title":"컵라면 두 개, 우산 하나","sub":"","audio":"audio/s5-03.mp3","thumb":"thumbs/tc35e7fd4b1.jpg","dur":"2:40"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"3화","title":"유자차는 뜨겁고, 수건은 짝짝이","sub":"","audio":"audio/s5-04.mp3","thumb":"thumbs/t5379b75a95.jpg","dur":"3:12"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"4화","title":"아직은 예비입니다","sub":"","audio":"audio/s5-05.mp3","thumb":"thumbs/t74b06aaf5e.jpg","dur":"2:13"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"5화 완결","title":"빨래는 같이 돌리는 겁니다","sub":"","audio":"audio/s5-06.mp3","thumb":"thumbs/ta64bd1fe9f.jpg","dur":"3:04"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"번외 1화","title":"4번 건조기에서 보낸 730일","sub":"번외 1화 · 차우진의 기록","audio":"audio/s5-07.mp3","thumb":"thumbs/tf0f5662d7c.jpg","dur":"3:50"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"번외 2화","title":"세탁기는 믿지 않지만, 당신은 믿습니다","sub":"번외 2화 · 송하은의 밤","audio":"audio/s5-08.mp3","thumb":"thumbs/t6a80c15b24.jpg","dur":"3:14"},{"sid":"5","seriesLabel":"저기, 그 곰돌이는 제 오른쪽 발입니다","badge":"번외 3화","title":"양말의 법칙","sub":"번외 3화 · 20년 단골 할머니의 일기","audio":"audio/s5-09.mp3","thumb":"thumbs/t3acd9cc935.jpg","dur":"3:30"},{"sid":"6","seriesLabel":"회원님, 샤워는 운동 끝나고 하세요","badge":"메인 OST","title":"회원님, 샤워는 운동 끝나고 하세요","sub":"메인 테마","audio":"audio/s6-01.mp3","thumb":"thumbs/t038712ef4f.jpg","dur":"2:43"},{"sid":"6","seriesLabel":"회원님, 샤워는 운동 끝나고 하세요","badge":"번외 1화","title":"137번의 샤워와 수정액 한 통","sub":"번외 1화 · 권도현의 기록","audio":"audio/s6-02.mp3","thumb":"thumbs/t6022537da2.jpg","dur":"3:49"},{"sid":"6","seriesLabel":"회원님, 샤워는 운동 끝나고 하세요","badge":"번외 2화","title":"드라이기 필터를 고쳐 주는 밤","sub":"번외 2화 · 배주아의 밤","audio":"audio/s6-03.mp3","thumb":"thumbs/t8bfec21e75.jpg","dur":"3:19"},{"sid":"6","seriesLabel":"회원님, 샤워는 운동 끝나고 하세요","badge":"번외 3화","title":"도현 쌤의 귀는 방열판","sub":"번외 3화 · 3년 차 최고참 회원의 일기","audio":"audio/s6-04.mp3","thumb":"thumbs/t6634f7b782.jpg","dur":"2:56"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"메인 OST","title":"계약서에는 사랑이 없습니다","sub":"메인 테마","audio":"audio/s7-01.mp3","thumb":"thumbs/te0aca871f8.jpg","dur":"3:11"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"1화","title":"첫눈, 그리고 일 년짜리 거래","sub":"","audio":"audio/s7-02.mp3","thumb":"thumbs/t154633a467.jpg","dur":"2:47"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"2화","title":"계약서에 없는 것들","sub":"","audio":"audio/s7-03.mp3","thumb":"thumbs/tb1e97adffd.jpg","dur":"3:25"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"3화","title":"얼음 아래의 손등","sub":"","audio":"audio/s7-04.mp3","thumb":"thumbs/t647db70a00.jpg","dur":"3:23"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"4화","title":"계약이 끝나기 전에","sub":"","audio":"audio/s7-05.mp3","thumb":"thumbs/td638370d0f.jpg","dur":"3:00"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"5화 완결","title":"계약서에 없는 한 줄","sub":"","audio":"audio/s7-06.mp3","thumb":"thumbs/tfe0def7926.jpg","dur":"3:12"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"번외 1화","title":"각설탕 두 개와, 지워진 이름 셋","sub":"","audio":"audio/s7-07.mp3","thumb":"thumbs/tdedaed1dc8.jpg","dur":"3:13"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"번외 2화","title":"계약서에 없던 마지막 조항","sub":"","audio":"audio/s7-08.mp3","thumb":"thumbs/t75cfffb3bd.jpg","dur":"2:36"},{"sid":"7","seriesLabel":"계약서에는 사랑이 없습니다","badge":"번외 3화","title":"대공성에 온도가 생긴 날","sub":"","audio":"audio/s7-09.mp3","thumb":"thumbs/te8a0b0524c.jpg","dur":"3:20"}];
+const SERIES = [{"sid":"1","no":"01","title":"옆집 남자는 물을 매일 준다","meta":"일상 로맨스 · 베란다","cover":"images/cover-veranda.jpg","count":19},{"sid":"2","no":"02","title":"얼음장도 커피는 살 줄 압니다","meta":"사내연애 · 익명 채팅 착각물","cover":"images/cover-chat.jpg","count":9},{"sid":"3","no":"03","title":"치즈 도둑을 찾습니다","meta":"배달 리뷰 전쟁 코믹 로맨스","cover":"images/cover-delivery.jpg","count":7},{"sid":"4","no":"04","title":"천 원만 깎아주세요, 아홉 번째입니다","meta":"당근마켓 네고 코믹 로맨스","cover":"images/cover-carrot.jpg","count":9},{"sid":"5","no":"05","title":"저기, 그 곰돌이는 제 오른쪽 발입니다","meta":"코인빨래방 · 짝짝이 양말 코믹 로맨스","cover":"images/cover-laundry.jpg","count":9},{"sid":"6","no":"06","title":"회원님, 샤워는 운동 끝나고 하세요","meta":"헬스장 유령회원 코믹 로맨스","cover":"images/cover-gym.jpg","count":4},{"sid":"7","no":"07","title":"계약서에는 사랑이 없습니다","meta":"로맨스 판타지 · 계약 약혼","cover":"images/cover-duke.jpg","count":9}];
+</script>
+<script>
+(function(){
+  const audio = document.getElementById('audio');
+  const player = document.getElementById('player');
+  const elArt = document.getElementById('pl-art');
+  const elSeries = document.getElementById('pl-series');
+  const elTitle = document.getElementById('pl-title');
+  const elCur = document.getElementById('pl-cur');
+  const elDur = document.getElementById('pl-dur');
+  const range = document.getElementById('pl-range');
+  const btnToggle = document.getElementById('pl-toggle');
+  const icoPlay = document.getElementById('ico-play');
+  const icoPause = document.getElementById('ico-pause');
+  const btnPrev = document.getElementById('pl-prev');
+  const btnNext = document.getElementById('pl-next');
+  const elNextLabel = document.getElementById('pl-nextlabel');
+  const btnLoop = document.getElementById('pl-loop');
+  const chips = document.getElementById('chips');
+  const listNote = document.getElementById('list-note');
+
+  let current = -1;
+  let continuous = true;
+  let filter = 'all';
+  let seeking = false;
+
+  const fmt = s => {
+    if (!isFinite(s) || s < 0) return '--:--';
+    const m = Math.floor(s / 60), ss = Math.floor(s % 60);
+    return m + ':' + String(ss).padStart(2, '0');
+  };
+
+  function visibleIdx() {
+    if (filter === 'all') return TRACKS.map((_, i) => i);
+    return TRACKS.map((_, i) => i).filter(i => TRACKS[i].sid === filter);
+  }
+
+  function updateNextLabel() {
+    if (current < 0) { elNextLabel.textContent = '다음 곡 —'; return; }
+    const list = visibleIdx();
+    const pos = list.indexOf(current);
+    const nxt = pos >= 0 ? list[pos + 1] : undefined;
+    elNextLabel.innerHTML = nxt === undefined
+      ? (continuous ? '이 시리즈의 마지막 곡입니다' : '연속 듣기 꺼짐')
+      : '다음 곡 · <b>' + TRACKS[nxt].title + '</b>';
+  }
+
+  function markPlaying(on) {
+    document.querySelectorAll('.track.is-current').forEach(li => li.classList.toggle('playing', on));
+    icoPlay.style.display = on ? 'none' : '';
+    icoPause.style.display = on ? '' : 'none';
+    btnToggle.setAttribute('aria-label', on ? '일시정지' : '재생');
+  }
+
+  function playAt(i, autoplay) {
+    if (i < 0 || i >= TRACKS.length) return;
+    current = i;
+    const t = TRACKS[i];
+    player.classList.add('is-on');
+    audio.src = t.audio;
+    audio.load();
+    elArt.src = t.thumb;
+    elArt.alt = t.title + ' 삽화';
+    elSeries.textContent = t.seriesLabel + ' · ' + t.badge;
+    elTitle.textContent = t.title;
+    document.title = t.title + ' · OST 감상실 | 글로리아';
+    elCur.textContent = '0:00';
+    elDur.textContent = t.dur || '--:--';
+    range.value = 0;
+    range.style.setProperty('--p', '0%');
+    document.querySelectorAll('.track').forEach(li => li.classList.remove('is-current', 'playing'));
+    const li = document.querySelector('.track[data-i="' + i + '"]');
+    if (li) {
+      li.classList.add('is-current');
+      li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    updateNextLabel();
+    if (autoplay !== false) {
+      audio.play().then(() => markPlaying(true)).catch(() => markPlaying(false));
+    } else {
+      markPlaying(false);
+    }
+  }
+
+  function toggle() {
+    if (current < 0) { playAt(visibleIdx()[0] ?? 0); return; }
+    if (audio.paused) audio.play().then(() => markPlaying(true)).catch(() => {});
+    else { audio.pause(); markPlaying(false); }
+  }
+
+  function step(dir) {
+    const list = visibleIdx();
+    if (!list.length) return;
+    if (current < 0) { playAt(list[0]); return; }
+    const pos = list.indexOf(current);
+    let target;
+    if (pos < 0) target = list[0];
+    else target = list[(pos + dir + list.length) % list.length];
+    playAt(target);
+  }
+
+  // 트랙 클릭
+  document.querySelectorAll('.tr-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.closest('.track').dataset.i);
+      if (i === current) { toggle(); return; }
+      playAt(i);
+    });
+  });
+
+  // 시리즈 전체 듣기
+  document.querySelectorAll('[data-playall]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sid = btn.dataset.playall;
+      const first = TRACKS.findIndex(t => t.sid === sid);
+      if (first >= 0) playAt(first);
+    });
+  });
+
+  btnToggle.addEventListener('click', toggle);
+  btnPrev.addEventListener('click', () => step(-1));
+  btnNext.addEventListener('click', () => step(1));
+
+  btnLoop.addEventListener('click', () => {
+    continuous = !continuous;
+    btnLoop.setAttribute('aria-pressed', String(continuous));
+    updateNextLabel();
+  });
+
+  range.addEventListener('input', () => {
+    seeking = true;
+    const d = audio.duration || 0;
+    if (d) {
+      audio.currentTime = (Number(range.value) / 1000) * d;
+      elCur.textContent = fmt(audio.currentTime);
+      range.style.setProperty('--p', (Number(range.value) / 10) + '%');
+    }
+  });
+  range.addEventListener('change', () => { seeking = false; });
+
+  audio.addEventListener('loadedmetadata', () => {
+    elDur.textContent = fmt(audio.duration);
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (seeking || !audio.duration) return;
+    const p = (audio.currentTime / audio.duration) * 100;
+    range.value = Math.round(p * 10);
+    range.style.setProperty('--p', p.toFixed(2) + '%');
+    elCur.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('play', () => markPlaying(true));
+  audio.addEventListener('pause', () => markPlaying(false));
+  audio.addEventListener('ended', () => {
+    const list = visibleIdx();
+    const pos = list.indexOf(current);
+    if (continuous && pos >= 0 && pos + 1 < list.length) {
+      playAt(list[pos + 1]);
+    } else {
+      markPlaying(false);
+      updateNextLabel();
+    }
+  });
+  audio.addEventListener('error', () => {
+    elTitle.textContent = '이 곡을 불러오지 못했어요';
+    markPlaying(false);
+  });
+
+  // 시리즈 필터
+  function setFilter(f, scroll) {
+    filter = f;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === f)));
+    document.querySelectorAll('.series').forEach(s => { s.hidden = !(f === 'all' || s.dataset.sid === f); });
+    const n = visibleIdx().length;
+    listNote.innerHTML = f === 'all'
+      ? '전체 <b>' + n + '</b>곡 · 지금 듣는 곡이 끝나면 다음 곡이 자동으로 이어집니다.'
+      : '이 시리즈 <b>' + n + '</b>곡 · 연속 듣기를 켜 두면 이 시리즈 안에서 이어집니다.';
+    updateNextLabel();
+    if (scroll) {
+      const target = f === 'all' ? document.getElementById('series-list') : document.getElementById('series-' + f);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 106;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+  }
+
+  chips.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    const f = chip.dataset.filter;
+    setFilter(f, true);
+    if (history.replaceState) {
+      history.replaceState(null, '', f === 'all' ? location.pathname : '#series-' + f);
+    }
+  });
+
+  // 앵커(#series-1 ~ #series-7)로 들어오면 그 시리즈만 보여 주고 스크롤
+  function fromHash() {
+    const m = (location.hash || '').match(/^#series-([1-7])$/);
+    if (m) {
+      setFilter(m[1], false);
+      const el = document.getElementById('series-' + m[1]);
+      if (el) {
+        setTimeout(() => {
+          const y = el.getBoundingClientRect().top + window.scrollY - 106;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+        }, 60);
+      }
+      return true;
+    }
+    return false;
+  }
+  window.addEventListener('hashchange', () => { if (!fromHash()) setFilter('all', false); });
+
+  // 링크 복사
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.dataset.copied = '1';
+        const old = btn.textContent;
+        btn.textContent = '링크 복사됨 ✓';
+        setTimeout(() => { btn.textContent = old; delete btn.dataset.copied; }, 1600);
+      } catch (err) {
+        window.prompt('이 주소를 복사해 주세요', url);
+      }
+    });
+  });
+
+  // 키보드: 스페이스 재생/일시정지 (입력 중 제외)
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && current >= 0 && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      if (document.activeElement.tagName === 'BUTTON') return;
+      e.preventDefault();
+      toggle();
+    }
+  });
+
+  fromHash();
+  updateNextLabel();
+})();
+</script>
+</body>
+</html>

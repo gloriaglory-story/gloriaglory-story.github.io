@@ -1147,6 +1147,98 @@ a.badge-serial.badge-ig:focus-visible {
 
 /* 인쇄 */
 @media print {
-  .hero-wash, .sprig, .wave, .modal, .btn-taste, .hero-cta, .ost-player, .cover-ost { display: none !important; }
+  .hero-wash, .sprig, .wave, .modal, .btn-taste, .hero-cta, .ost-player, .cover-ost, .ost-banner { display: none !important; }
   body { background: #fff; }
+}
+
+/* ============================================================
+   OST 감상실 (ost/) — 히어로 버튼과 안내 배너
+   ============================================================ */
+
+.btn-ost {
+  position: relative;
+  gap: 7px;
+  color: #6B4A7A;
+  background: linear-gradient(135deg, rgba(255, 249, 243, 0.92) 0%, rgba(240, 231, 240, 0.86) 100%);
+  border: 1px solid rgba(150, 116, 160, 0.30);
+  box-shadow: 0 8px 22px rgba(140, 108, 150, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.btn-ost:hover {
+  transform: translateY(-2px);
+  color: #573A66;
+  background: linear-gradient(135deg, rgba(255, 252, 247, 0.98) 0%, rgba(237, 224, 238, 0.95) 100%);
+  box-shadow: 0 13px 28px rgba(140, 108, 150, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.btn-ost-ico { font-size: 0.95em; line-height: 1; filter: saturate(0.9); }
+
+.ost-banner {
+  padding: clamp(10px, 2vw, 20px) clamp(20px, 5vw, 48px) clamp(56px, 9vw, 90px);
+  background: #FBF3E9;
+}
+.ost-banner-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 2.6vw, 22px);
+  padding: clamp(18px, 3vw, 26px) clamp(18px, 3.4vw, 30px);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(251, 217, 190, 0.75), rgba(251, 217, 190, 0) 60%),
+    radial-gradient(circle at 88% 80%, rgba(226, 216, 232, 0.7), rgba(226, 216, 232, 0) 62%),
+    linear-gradient(135deg, #FFFCF8 0%, #FCEFE2 100%);
+  border: 1px solid rgba(71, 55, 46, 0.10);
+  box-shadow: 0 14px 34px rgba(120, 88, 62, 0.10);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ost-banner-in:hover,
+.ost-banner-in:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(120, 88, 62, 0.16);
+}
+.ost-banner-disc {
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  background: radial-gradient(circle at 34% 30%, #FFF6EC, #F6DDC6 62%, #EBC5A4);
+  box-shadow: 0 8px 20px rgba(180, 105, 74, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.ost-banner-text { display: block; min-width: 0; }
+.ost-banner-text small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--apricot-ink);
+}
+.ost-banner-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.02rem, 2.6vw, 1.24rem);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.ost-banner-text em {
+  display: block;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+.ost-banner-arrow {
+  font-size: 1.1rem;
+  color: var(--apricot-ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .btn-ost { flex: 1 1 auto; padding: 12px 18px; }
+  .ost-banner-in { grid-template-columns: auto 1fr; gap: 12px; }
+  .ost-banner-arrow { display: none; }
+  .ost-banner-disc { width: 44px; height: 44px; font-size: 1.2rem; }
 }
