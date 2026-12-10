@@ -56,6 +56,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .top-link{font-size:.8rem;color:var(--ink-2);text-decoration:none;border-bottom:1px solid rgba(71,55,46,.2);padding-bottom:1px;white-space:nowrap}
 .top-link:hover{color:var(--apricot-ink);border-color:var(--apricot-deep)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px;margin:0 -4px}
+@media (min-width:700px){.chips{flex-wrap:wrap;overflow:visible}}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   flex:0 0 auto;padding:7px 14px;border-radius:999px;font-size:.78rem;line-height:1.3;
@@ -219,8 +220,11 @@ main{max-width:var(--maxw);margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px
   .pl-art{width:38px;height:38px}
   .pl-btn{width:32px;height:32px}
   .pl-play{width:40px;height:40px}
-  .hero-strip a{width:48px}
-  .hero-strip img{height:62px}
+  .series-acts{gap:6px}
+  .btn-play,.btn-soft{padding:7px 12px;font-size:.74rem}
+  .hero-strip{gap:6px;margin-top:18px}
+  .hero-strip a{width:calc((100vw - 64px) / 7);max-width:48px}
+  .hero-strip img{height:auto;aspect-ratio:3/4}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
@@ -435,7 +439,8 @@ const SERIES = [{"sid":"1","no":"01","title":"옆집 남자는 물을 매일 준
     if (current < 0) { elNextLabel.textContent = '다음 곡 —'; return; }
     const list = visibleIdx();
     const pos = list.indexOf(current);
-    const nxt = pos >= 0 ? list[pos + 1] : undefined;
+    if (pos < 0) { elNextLabel.textContent = '지금 듣는 곡은 이 시리즈 밖의 곡입니다'; return; }
+    const nxt = list[pos + 1];
     elNextLabel.innerHTML = nxt === undefined
       ? (continuous ? '이 시리즈의 마지막 곡입니다' : '연속 듣기 꺼짐')
       : '다음 곡 · <b>' + TRACKS[nxt].title + '</b>';
