@@ -26,7 +26,7 @@ index.html   페이지 본문 (1화 맛보기 발췌는 <template> 블록)
 styles.css   디자인 (크림·아이보리·살구빛 수채화 톤, 반응형)
 script.js    1화 맛보기 모달 + OST 플레이어 동작
 images/      작품 표지 7장 (웹용으로 압축)
-audio/       7편 공식 OST (ost-1.mp3 ~ ost-7.mp3, 총 약 24MB)
+audio/       7편 공식 OST 유료(Premier) 버전 (ost-1.mp3 ~ ost-7.mp3, 총 약 33MB)
 talk/        남주 톡방 7명 완전체 (카엘리온 포함)
 favicon.svg  사이트 아이콘
 ```
