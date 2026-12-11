@@ -27,6 +27,8 @@ styles.css   디자인 (크림·아이보리·살구빛 수채화 톤, 반응형
 script.js    1화 맛보기 모달 + OST 플레이어 동작
 images/      작품 표지 7장 (웹용으로 압축)
 audio/       7편 공식 OST 유료(Premier) 버전 (ost-1.mp3 ~ ost-7.mp3, 총 약 33MB)
+             + 영문 글로벌 리믹스 앨범 7곡 (remix-en-1.mp3 ~ remix-en-7.mp3, 총 약 13MB)
+en/          영문 사이트 — 영문 소개·7작품 카드·Global Remix Album 플레이어·완역 리더 2편
 talk/        남주 톡방 7명 완전체 (카엘리온 포함)
 favicon.svg  사이트 아이콘
 ```
@@ -34,6 +36,10 @@ favicon.svg  사이트 아이콘
 > OST는 모달을 열 때 플레이어가 뜨고, 실제 음원은 재생을 누른 순간부터 받습니다
 > (`preload="metadata"` — 처음엔 곡 길이만큼의 헤더만 받아 옵니다).
 > 모달을 닫거나 다른 작품으로 넘어가면 재생이 멈추고 처음으로 돌아갑니다.
+
+영문 홈의 **Global Remix Album**(`/en/#remix`)은 곡마다 재생·일시정지·구간 이동을 갖고 있고,
+`Play all 7 tracks`를 누르면 1번부터 7번까지 이어서 재생됩니다. 리믹스 음원은 `preload="none"`이라
+재생을 누른 곡만 내려받습니다.
 
 ## 배포
 

@@ -333,3 +333,206 @@
     }
   })();
 })();
+
+/* ============================================================
+   3) HOME — Global Remix Album
+      One player per track line: play/pause, seek, time.
+      "Play all 7 tracks" plays the album straight through;
+      a track started on its own stops when it ends.
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  var list = document.getElementById("remix-tracklist");
+  if (!list) return;
+
+  var sleeve = document.querySelector(".remix-sleeve");
+  var allBtn = document.getElementById("remix-all");
+  var allTxt = allBtn ? allBtn.querySelector(".remix-all-txt") : null;
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" + s : String(s));
+  }
+
+  var tracks = [];
+  var current = -1;
+  var chain = false;
+
+  function anyPlaying() {
+    for (var i = 0; i < tracks.length; i++) {
+      if (!tracks[i].audio.paused) return true;
+    }
+    return false;
+  }
+
+  function syncChrome() {
+    var playing = anyPlaying();
+    if (sleeve) sleeve.classList.toggle("is-playing", playing);
+    if (allBtn) {
+      var on = playing && chain;
+      allBtn.classList.toggle("is-playing", on);
+      allBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (allTxt) allTxt.textContent = on ? "Pause the album" : "Play all 7 tracks";
+    }
+  }
+
+  function makeTrack(li, index) {
+    var audio = li.querySelector("audio");
+    var btn = li.querySelector(".track-btn");
+    var range = li.querySelector(".track-range");
+    var cur = li.querySelector(".track-cur");
+    var dur = li.querySelector(".track-dur");
+    var note = li.querySelector(".track-note");
+    var title = li.getAttribute("data-title") || ("Track " + (index + 1));
+    var seeking = false;
+    var pending = null;
+    var state = { index: index, li: li, audio: audio };
+
+    function paint(playing) {
+      li.classList.toggle("is-playing", playing);
+      if (btn) {
+        btn.classList.toggle("is-playing", playing);
+        btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + title);
+      }
+    }
+
+    function setPct(pct) {
+      if (!range) return;
+      if (pct < 0) pct = 0;
+      if (pct > 100) pct = 100;
+      range.value = String(pct);
+      range.style.setProperty("--trk-pct", pct + "%");
+    }
+
+    function showNote(text) {
+      if (!note) return;
+      note.textContent = text;
+      note.hidden = false;
+    }
+
+    function clearNote() {
+      if (!note) return;
+      note.textContent = "";
+      note.hidden = true;
+    }
+
+    function commitSeek() {
+      var pct = parseFloat(range ? range.value : "0") || 0;
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        try { audio.currentTime = (pct / 100) * audio.duration; } catch (e) {}
+        if (cur) cur.textContent = fmtTime(audio.currentTime);
+        pending = null;
+      } else {
+        pending = pct;
+        if (cur) cur.textContent = "0:00";
+      }
+      seeking = false;
+    }
+
+    state.stop = function () {
+      try { audio.pause(); } catch (e) {}
+      try { audio.currentTime = 0; } catch (e) {}
+      pending = null;
+      paint(false);
+      setPct(0);
+      if (cur) cur.textContent = "0:00";
+    };
+
+    state.play = function () {
+      for (var i = 0; i < tracks.length; i++) {
+        if (tracks[i] !== state) tracks[i].stop();
+      }
+      current = index;
+      clearNote();
+      var promise = audio.play();
+      if (promise && typeof promise.then === "function") {
+        promise.then(function () { paint(true); }).catch(function () {
+          paint(false);
+          showNote("This track could not be played. Please try again in a moment.");
+        });
+      } else {
+        paint(true);
+      }
+    };
+
+    state.toggle = function () {
+      if (audio.paused) state.play();
+      else audio.pause();
+    };
+
+    if (btn) btn.addEventListener("click", state.toggle);
+
+    audio.addEventListener("play", function () { paint(true); syncChrome(); });
+    audio.addEventListener("pause", function () { paint(false); syncChrome(); });
+    audio.addEventListener("ended", function () {
+      paint(false);
+      setPct(0);
+      if (cur) cur.textContent = "0:00";
+      try { audio.currentTime = 0; } catch (e) {}
+      if (chain && index < tracks.length - 1) {
+        tracks[index + 1].play();
+      } else {
+        chain = false;
+        syncChrome();
+      }
+    });
+    audio.addEventListener("loadedmetadata", function () {
+      if (dur && isFinite(audio.duration)) dur.textContent = fmtTime(audio.duration);
+      if (pending !== null && isFinite(audio.duration) && audio.duration > 0) {
+        try { audio.currentTime = (pending / 100) * audio.duration; } catch (e) {}
+        if (cur) cur.textContent = fmtTime(audio.currentTime);
+        pending = null;
+      }
+    });
+    audio.addEventListener("timeupdate", function () {
+      if (seeking || !isFinite(audio.duration) || audio.duration <= 0) return;
+      setPct((audio.currentTime / audio.duration) * 100);
+      if (cur) cur.textContent = fmtTime(audio.currentTime);
+    });
+    audio.addEventListener("error", function () {
+      paint(false);
+      chain = false;
+      syncChrome();
+      showNote("This track could not be loaded. Please try again in a moment.");
+    });
+
+    if (range) {
+      range.addEventListener("input", function () {
+        seeking = true;
+        var pct = parseFloat(range.value) || 0;
+        range.style.setProperty("--trk-pct", pct + "%");
+        if (cur && isFinite(audio.duration) && audio.duration > 0) {
+          cur.textContent = fmtTime((pct / 100) * audio.duration);
+        }
+      });
+      range.addEventListener("change", commitSeek);
+      range.addEventListener("pointerup", function () { if (seeking) commitSeek(); });
+      range.addEventListener("keyup", function () { if (seeking) commitSeek(); });
+      range.addEventListener("blur", function () { if (seeking) commitSeek(); });
+    }
+
+    return state;
+  }
+
+  Array.prototype.forEach.call(list.querySelectorAll(".track"), function (li, i) {
+    tracks.push(makeTrack(li, i));
+  });
+
+  if (allBtn) {
+    allBtn.addEventListener("click", function () {
+      if (anyPlaying() && chain) {
+        chain = false;
+        for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+        syncChrome();
+        return;
+      }
+      chain = true;
+      tracks[0].play();
+      syncChrome();
+    });
+  }
+})();

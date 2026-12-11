@@ -860,3 +860,456 @@ body.reader { background: var(--cream); }
 @media (prefers-reduced-motion: reduce) {
   .chapter { animation: none; }
 }
+
+/* ============================================================
+   GLOBAL REMIX ALBUM — /en/#remix
+   A dark album sleeve set into the warm cream page, so the
+   seven English remixes read as one record rather than seven
+   more cards.
+   ============================================================ */
+
+/* 히어로의 네 번째 버튼 — 앨범 슬리브와 같은 짙은 갈색 */
+.btn-remix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: #FBEBDC;
+  background: linear-gradient(135deg, #5B4133 0%, #3E2C23 100%);
+  border: 1px solid rgba(58, 42, 32, 0.9);
+  box-shadow: 0 10px 24px rgba(58, 42, 32, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-remix:hover,
+.btn-remix:focus-visible {
+  transform: translateY(-2px);
+  filter: saturate(1.06);
+  box-shadow: 0 14px 30px rgba(58, 42, 32, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-remix-ico { font-size: 0.95em; line-height: 1; }
+
+.remix {
+  background: var(--cream);
+  padding: clamp(22px, 4vw, 42px) clamp(13px, 4vw, 40px) clamp(4px, 1.4vw, 12px);
+}
+
+.remix-sleeve {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(26px, 5vw, 54px) clamp(20px, 4.4vw, 52px) clamp(24px, 4vw, 42px);
+  border-radius: clamp(20px, 2.6vw, 30px);
+  color: #F6E8DA;
+  background:
+    radial-gradient(circle at 84% -6%, rgba(233, 169, 127, 0.26), rgba(233, 169, 127, 0) 56%),
+    radial-gradient(circle at 4% 104%, rgba(226, 168, 168, 0.16), rgba(226, 168, 168, 0) 58%),
+    linear-gradient(158deg, #4E382C 0%, #3B2A21 54%, #523A2C 100%);
+  border: 1px solid rgba(255, 236, 216, 0.14);
+  box-shadow:
+    0 26px 60px rgba(74, 56, 46, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.remix-glow {
+  position: absolute;
+  inset: auto -12% -40% 40%;
+  height: 70%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(246, 211, 180, 0.14), rgba(246, 211, 180, 0) 68%);
+}
+
+/* 판 — 재생 중에만 천천히 돈다 */
+.remix-disc {
+  position: absolute;
+  top: clamp(-58px, -4vw, -30px);
+  right: clamp(-52px, -3vw, -24px);
+  width: clamp(160px, 21vw, 250px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 4px),
+    radial-gradient(circle at 50% 50%, #6E4C37 0 16%, #2E211A 16.6% 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 18px 40px rgba(0, 0, 0, 0.32);
+  opacity: 0.9;
+  animation: remix-spin 14s linear infinite;
+  animation-play-state: paused;
+}
+.remix-sleeve.is-playing .remix-disc { animation-play-state: running; }
+.remix-disc-label {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 33%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--en-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+  color: #4A362B;
+  background: radial-gradient(circle at 36% 30%, #FCE0C5 0%, #EFB891 62%, #E09E77 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+@keyframes remix-spin {
+  to { transform: rotate(360deg); }
+}
+
+.remix-head { position: relative; max-width: 800px; }
+
+.remix-eyebrow {
+  margin: 0;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #EFB891;
+}
+
+.remix-title {
+  margin: 13px 0 0;
+  font-family: var(--en-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4.6vw, 2.65rem);
+  line-height: 1.14;
+  letter-spacing: 0.005em;
+  color: #FFF3E6;
+}
+
+.remix-sub {
+  margin: 11px 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #C7A992;
+}
+
+.remix-lead {
+  margin: 18px 0 0;
+  font-family: var(--en-serif);
+  font-size: clamp(0.875rem, 2vw, 0.95rem);
+  line-height: 1.88;
+  color: #DDC9B9;
+}
+
+.remix-listen {
+  margin: 11px 0 0;
+  font-size: 0.82rem;
+  color: #C9AF9C;
+}
+
+.remix-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 10px 22px 10px 15px;
+  border: 1px solid rgba(255, 236, 216, 0.5);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--en-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #3B2A21;
+  background: linear-gradient(135deg, #F6D3B4 0%, #EBAC84 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.remix-all:hover,
+.remix-all:focus-visible {
+  transform: translateY(-1px);
+  filter: saturate(1.05);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.remix-all-ico {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(59, 42, 33, 0.13);
+}
+.remix-all-ico svg { width: 13px; height: 13px; display: none; }
+.remix-all .remix-all-play { display: block; margin-left: 1px; }
+.remix-all.is-playing .remix-all-play { display: none; }
+.remix-all.is-playing .remix-all-pause { display: block; }
+
+/* ---------- 트랙리스트 ---------- */
+
+.tracklist {
+  position: relative;
+  margin: clamp(24px, 4vw, 38px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(246, 232, 218, 0.14);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 20px);
+  padding: clamp(17px, 2.5vw, 25px) 2px;
+  border-bottom: 1px solid rgba(246, 232, 218, 0.10);
+  transition: background 0.25s ease;
+}
+.track:hover { background: rgba(255, 248, 240, 0.035); }
+.track.is-playing { background: rgba(255, 248, 240, 0.065); }
+
+.track-no {
+  padding-top: 5px;
+  font-family: var(--en-display);
+  font-size: 1.02rem;
+  letter-spacing: 0.1em;
+  color: rgba(246, 232, 218, 0.42);
+  font-variant-numeric: tabular-nums;
+}
+.track.is-playing .track-no { color: #F0B183; }
+
+.track-main { min-width: 0; }
+
+.track-title {
+  margin: 0;
+  font-family: var(--en-serif);
+  font-weight: 600;
+  font-size: clamp(1rem, 2.4vw, 1.12rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #FFF1E3;
+}
+.track-title em {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.86em;
+  color: #D9BCA6;
+}
+.track-emoji { margin-right: 7px; font-size: 0.95em; }
+
+.track-based {
+  margin: 8px 0 0;
+  font-family: var(--en-kr), var(--en-serif);
+  font-size: 0.78rem;
+  line-height: 1.72;
+  color: #C9AE99;
+  word-break: keep-all;
+}
+.track-based b {
+  font-family: var(--en-sans);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #E7B392;
+}
+
+.track-genre {
+  display: inline-block;
+  margin: 9px 0 0;
+  padding: 2px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 184, 145, 0.32);
+  background: rgba(239, 184, 145, 0.09);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: #EFC7A9;
+}
+.track-genre b { font-weight: 600; color: #F3D6C0; }
+
+.track-syn {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  font-size: 0.855rem;
+  line-height: 1.72;
+  color: #D3BFB0;
+}
+
+.track-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.track-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #FFF7EF;
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.track-btn:hover,
+.track-btn:focus-visible { transform: scale(1.06); filter: saturate(1.06); }
+.track-btn:active { transform: none; }
+
+.track-ico { width: 16px; height: 16px; display: none; }
+.track-btn .track-ico-play { display: block; margin-left: 1px; }
+.track-btn.is-playing .track-ico-play { display: none; }
+.track-btn.is-playing .track-ico-pause { display: block; }
+
+.track-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  --trk-pct: 0%;
+}
+.track-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F0BE99 0%, #E9A97F var(--trk-pct), rgba(246, 232, 218, 0.22) var(--trk-pct), rgba(246, 232, 218, 0.22) 100%);
+}
+.track-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #FFF6EC;
+  border: 2px solid #E9A97F;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+}
+.track-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(246, 232, 218, 0.22);
+}
+.track-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F0BE99, #E9A97F);
+}
+.track-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFF6EC;
+  border: 2px solid #E9A97F;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+}
+.track-range:focus-visible {
+  outline: 2px solid #F0BE99;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.track-time {
+  flex: none;
+  display: inline-flex;
+  gap: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: #BB9F8C;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.track-slash { color: rgba(246, 232, 218, 0.3); }
+
+.track-note {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: #F0B49A;
+}
+.track-note[hidden] { display: none; }
+
+/* ---------- 크레딧 ---------- */
+
+.remix-foot {
+  margin-top: clamp(20px, 3vw, 32px);
+  padding-top: clamp(18px, 3vw, 26px);
+  border-top: 1px solid rgba(246, 232, 218, 0.14);
+}
+
+.remix-explore {
+  margin: 0;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #D9B79F;
+}
+
+.remix-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.remix-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 232, 218, 0.22);
+  background: rgba(255, 248, 240, 0.06);
+  color: #F0D9C6;
+  font-size: 0.74rem;
+  text-decoration: none;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+.remix-links a:hover,
+.remix-links a:focus-visible {
+  background: rgba(255, 248, 240, 0.14);
+  border-color: rgba(239, 184, 145, 0.55);
+}
+
+.remix-credit {
+  margin: 20px 0 0;
+  font-size: 0.71rem;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  color: #B99C88;
+}
+.remix-credit span { color: #A98D7A; }
+
+@media (max-width: 760px) {
+  .remix-disc { display: none; }
+  .remix { padding-left: 10px; padding-right: 10px; }
+  .remix-sleeve { border-radius: 22px; padding: 24px 18px 22px; }
+  .track { grid-template-columns: 2rem minmax(0, 1fr); gap: 9px; }
+  .track-no { font-size: 0.9rem; padding-top: 3px; }
+  .track-title em { display: block; margin-top: 2px; font-size: 0.84em; }
+  .track-btn { width: 36px; height: 36px; }
+  .track-line { gap: 10px; }
+}
+
+@media (max-width: 420px) {
+  .track-time { font-size: 0.66rem; }
+  .remix-links a { font-size: 0.7rem; padding: 5px 11px; }
+  .remix-all { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remix-disc { animation: none; }
+}
+
+/* 모바일에서는 히어로 버튼 네 개가 같은 규칙으로 늘어나도록 */
+@media (max-width: 640px) {
+  .btn-remix { flex: 1 1 auto; padding: 12px 18px; }
+}
