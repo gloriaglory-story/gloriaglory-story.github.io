@@ -1279,3 +1279,34 @@ a.badge-serial.badge-ig:focus-visible {
   .ost-banner-arrow { display: none; }
   .ost-banner-disc { width: 44px; height: 44px; font-size: 1.2rem; }
 }
+
+/* ============================================================
+   조연 스핀오프 앨범 — 히어로 버튼과 안내 배너 (ost/#spinoff)
+   ============================================================ */
+
+.btn-spinoff-kr {
+  color: #7E3F52;
+  background: linear-gradient(135deg, rgba(255, 249, 246, 0.94) 0%, rgba(250, 231, 235, 0.88) 100%);
+  border-color: rgba(180, 116, 134, 0.32);
+  box-shadow: 0 8px 22px rgba(160, 100, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.btn-spinoff-kr:hover {
+  color: #66303F;
+  background: linear-gradient(135deg, rgba(255, 252, 249, 0.98) 0%, rgba(247, 222, 228, 0.95) 100%);
+  box-shadow: 0 13px 28px rgba(160, 100, 120, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.spinoff-banner { padding-top: 0; }
+.spinoff-banner .ost-banner-in {
+  background:
+    radial-gradient(circle at 10% 18%, rgba(226, 168, 168, 0.42), rgba(226, 168, 168, 0) 62%),
+    radial-gradient(circle at 90% 84%, rgba(244, 199, 161, 0.5), rgba(244, 199, 161, 0) 64%),
+    linear-gradient(135deg, #FFF9F6 0%, #FBE8E4 100%);
+  border-color: rgba(180, 116, 134, 0.18);
+}
+.spinoff-banner .ost-banner-disc {
+  background: radial-gradient(circle at 34% 30%, #FFF0F2, #F3C9CE 62%, #E3A3AC);
+  box-shadow: 0 8px 20px rgba(170, 100, 120, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.spinoff-banner .ost-banner-text small { color: #A8556E; }
+.spinoff-banner .ost-banner-arrow { color: #A8556E; }

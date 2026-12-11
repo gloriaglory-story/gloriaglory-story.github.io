@@ -1313,3 +1313,60 @@ body.reader { background: var(--cream); }
 @media (max-width: 640px) {
   .btn-remix { flex: 1 1 auto; padding: 12px 18px; }
 }
+
+/* ============================================================
+   SPIN-OFF ALBUM — /en/#spinoff
+   Same sleeve as the Global Remix Album, retuned to rose so the
+   side-character record reads as a companion, not a repeat.
+   ============================================================ */
+
+.btn-spinoff {
+  background: linear-gradient(135deg, #6B4550 0%, #472B33 100%);
+  border-color: rgba(90, 55, 63, 0.9);
+  box-shadow: 0 10px 24px rgba(90, 55, 63, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn-spinoff:hover,
+.btn-spinoff:focus-visible {
+  box-shadow: 0 14px 30px rgba(90, 55, 63, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.spinoff-album .remix-sleeve {
+  background:
+    radial-gradient(circle at 86% -6%, rgba(226, 168, 168, 0.30), rgba(226, 168, 168, 0) 56%),
+    radial-gradient(circle at 3% 104%, rgba(233, 169, 127, 0.18), rgba(233, 169, 127, 0) 58%),
+    linear-gradient(158deg, #4E3630 0%, #3A2726 54%, #4C3234 100%);
+}
+.spinoff-album .remix-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(240, 200, 200, 0.15), rgba(240, 200, 200, 0) 68%);
+}
+.spinoff-album .remix-disc-label {
+  background: radial-gradient(circle at 36% 30%, #FBDDE0 0%, #EAB0B6 62%, #D9949C 100%);
+}
+.spinoff-album .remix-eyebrow { color: #EDB3B8; }
+.spinoff-album .remix-all {
+  background: linear-gradient(135deg, #F6D9DA 0%, #E7B0B4 100%);
+  color: #4A2E31;
+}
+.spinoff-album .track-line .track-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #E7B0B4 var(--trk-pct, 0%), rgba(246, 232, 218, 0.16) var(--trk-pct, 0%));
+}
+.spinoff-album .track.is-playing .track-no { color: #E7B0B4; }
+
+.track-tagline { margin: 0 0 6px; }
+.track-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 5px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F2C6A3;
+  background: rgba(239, 184, 145, 0.16);
+  border: 1px solid rgba(239, 184, 145, 0.32);
+}
+.track-tag.is-en {
+  color: #F0C4CC;
+  background: rgba(226, 168, 168, 0.16);
+  border-color: rgba(226, 168, 168, 0.38);
+}

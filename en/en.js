@@ -341,14 +341,19 @@
       a track started on its own stops when it ends.
    ============================================================ */
 
-(function () {
-  "use strict";
+var ALBUMS = [];
 
-  var list = document.getElementById("remix-tracklist");
+function stopOtherAlbums(self) {
+  for (var a = 0; a < ALBUMS.length; a++) {
+    if (ALBUMS[a] !== self) ALBUMS[a].stop();
+  }
+}
+
+function initAlbum(sleeve) {
+  var list = sleeve.querySelector("ol.tracklist");
   if (!list) return;
 
-  var sleeve = document.querySelector(".remix-sleeve");
-  var allBtn = document.getElementById("remix-all");
+  var allBtn = sleeve.querySelector(".remix-all");
   var allTxt = allBtn ? allBtn.querySelector(".remix-all-txt") : null;
 
   function fmtTime(sec) {
@@ -446,6 +451,7 @@
       for (var i = 0; i < tracks.length; i++) {
         if (tracks[i] !== state) tracks[i].stop();
       }
+      stopOtherAlbums(api);
       current = index;
       clearNote();
       var promise = audio.play();
@@ -518,16 +524,23 @@
     return state;
   }
 
+  var api = {
+    stop: function () {
+      chain = false;
+      for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+      syncChrome();
+    }
+  };
+
   Array.prototype.forEach.call(list.querySelectorAll(".track"), function (li, i) {
     tracks.push(makeTrack(li, i));
   });
+  ALBUMS.push(api);
 
   if (allBtn) {
     allBtn.addEventListener("click", function () {
       if (anyPlaying() && chain) {
-        chain = false;
-        for (var i = 0; i < tracks.length; i++) tracks[i].stop();
-        syncChrome();
+        api.stop();
         return;
       }
       chain = true;
@@ -535,4 +548,8 @@
       syncChrome();
     });
   }
-})();
+}
+
+Array.prototype.forEach.call(document.querySelectorAll(".remix-sleeve"), function (sleeve) {
+  if (sleeve.querySelector("ol.tracklist")) initAlbum(sleeve);
+});
