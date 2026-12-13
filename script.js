@@ -9,6 +9,8 @@
   var subEl = document.getElementById("modal-sub");
   var closeBtn = modal.querySelector(".modal-close");
   var inner = modal.querySelector(".modal-inner");
+  var linkEl = modal.querySelector(".modal-link a");
+  var DEFAULT_LINK = "https://www.postype.com/@gloriaglory-story";
   var opener = null;
 
   /* ---------- 작품 공식 OST 플레이어 ---------- */
@@ -212,6 +214,9 @@
     while (bodyEl.firstChild) bodyEl.removeChild(bodyEl.firstChild);
     bodyEl.appendChild(tpl.content.cloneNode(true));
     if (inner) inner.scrollTop = 0;
+
+    // 작품별 바로가기 (없으면 포스타입 채널로)
+    if (linkEl) linkEl.setAttribute("href", tpl.dataset.url || DEFAULT_LINK);
 
     // 다른 작품으로 넘어올 때도 이전 곡은 확실히 멈춘다
     setupTrack(tpl.dataset.ost, tpl.dataset.title, tpl.dataset.ostGenre);
