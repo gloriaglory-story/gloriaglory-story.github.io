@@ -83,3 +83,12 @@ GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
 - 곡 목록·표지·설명은 그대로 두었습니다(발매 예정 카탈로그).
 - 되살리기: `bash work/gloria-site-audio-backup/restore-audio.sh` (자세한 절차는 같은 폴더의 RESTORE.md).
 - 30~60초 미리듣기만 열고 싶으면 mp3를 잘라 preview 파일로 넣고 `audio-hold.js` 줄만 지우면 됩니다.
+
+## 방문자 통계 (Google Analytics 4, 2026-12-14)
+
+14개 HTML 페이지 모두 `<head>` 맨 위에 gtag.js 스니펫이 들어 있고, 측정 ID는 **`G-0PP29PP5Z4`** 입니다.
+
+- GA 계정 `GloriaGlory Story` · 속성 `gloriaglory-story.github.io`(보고 시간대 GMT+09:00, 통화 KRW) · 웹 스트림 `글로리아 작가 홈`(스트림 ID `16546851809`)
+- 보는 곳: https://analytics.google.com/ → **보고서 > 실시간** (지금 접속) 또는 **참여도 > 개요** (일별 방문자·조회수). 무료.
+- 새 페이지를 추가할 때도 같은 스니펫을 `<head>` 맨 위에 넣어 주세요.
+- 약관상 사이트에 쿠키·애널리틱스 사용을 알리는 개인정보 안내가 필요합니다(아직 없음).
