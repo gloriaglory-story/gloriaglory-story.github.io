@@ -70,3 +70,16 @@ GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
 
 > 스타일을 고친 뒤에는 `index.html`(그리고 `en/*.html`)의 `styles.css?v=14`, `en/*.html`의 `en.css?v=4` 숫자를 올려 주세요.
 > (GitHub Pages가 CSS를 10분간 캐시하기 때문입니다.)
+
+## 음원 임시 중지 (2026-12-14 ~ 정식 발매 전)
+
+사운드프레스 정식 음원 발매 심사(발매 예정 2027-01-22) 기간 동안 사이트에서 OST가 재생되지 않습니다.
+
+- `audio/*.mp3`, `ost/audio/*.mp3`(93개)는 저장소에서 빼 두었습니다 → 직접 URL 재생 불가(404).
+  원본은 워크스페이스의 `work/gloria-site-audio-backup/`(MANIFEST.md에 sha256)에 있고 git 이력에도 남아 있습니다.
+- 12개 페이지(`index.html`, `ost/index.html`, `ost/vip-*.html`, `en/index.html`, `en/cheese-thief.html`, `en/gym-shower.html`)가
+  `audio-hold.js`를 불러옵니다. 이 스크립트가 재생 버튼·진행바를 잠그고, 페이지 맨 위에
+  "정식 음원 발매 준비 중 (2027년 1월 공개 예정)" 띠를 띄우며, 플레이어 문구를 발매 안내로 바꿉니다.
+- 곡 목록·표지·설명은 그대로 두었습니다(발매 예정 카탈로그).
+- 되살리기: `bash work/gloria-site-audio-backup/restore-audio.sh` (자세한 절차는 같은 폴더의 RESTORE.md).
+- 30~60초 미리듣기만 열고 싶으면 mp3를 잘라 preview 파일로 넣고 `audio-hold.js` 줄만 지우면 됩니다.
