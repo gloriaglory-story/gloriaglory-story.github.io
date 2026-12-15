@@ -167,10 +167,10 @@
   function relabel() {
     var plTitle = document.getElementById("pl-title");
     if (plTitle) plTitle.textContent = tr(
-      "정식 발매 — Spotify · Apple Music에서 감상하세요",
-      "Out now — listen on Spotify & Apple Music",
-      "配信中 — Spotify · Apple Music で聴けます",
-      "已正式发行 — 可在 Spotify · Apple Music 收听");
+      "정식 발매 — Spotify · Apple Music · YouTube Music에서 감상하세요",
+      "Out now — listen on Spotify, Apple Music & YouTube Music",
+      "配信中 — Spotify · Apple Music · YouTube Music で聴けます",
+      "已正式发行 — 可在 Spotify · Apple Music · YouTube Music 收听");
 
     var labels = document.querySelectorAll(".ost-label");
     for (var i = 0; i < labels.length; i++) {
