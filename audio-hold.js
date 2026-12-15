@@ -1,7 +1,9 @@
 /* ============================================================================
-   audio-hold.js — 작가 홈 음원 임시 중지 (2026-12-14 ~ 2027년 1월 정식 발매 전)
+   audio-hold.js — 작가 홈 음원 임시 중지 (2026-12-14 ~ 정규 1집 보호 기간)
    ----------------------------------------------------------------------------
-   사운드프레스 정식 음원 발매 심사 기간 동안 사이트에서 음원이 재생되지 않게 막는다.
+   《치즈도둑을 찾습니다》 정규 1집이 2026-12-15 디스트로키드(DistroKid)로 정식 발매됐다.
+   사이트 안의 무료 mp3 재생은 정식 음원 보호를 위해 계속 닫아 두고,
+   대신 상단 띠배너와 플레이어 안내를 공식 음원(HyperFollow)으로 보낸다.
    · mp3 원본은 저장소에서 빠져 있고 work/gloria-site-audio-backup/ 에 보관돼 있다.
    · 이 파일 한 줄을 지우고 mp3를 되돌리면 예전 그대로 재생된다. (RESTORE.md 참고)
    · 잠금을 풀 때는 아래 HOLD 를 false 로 바꾸기만 해도 화면 잠금은 해제된다.
@@ -22,18 +24,25 @@
     "[data-playall]", "#sp-all", "#remix-all", "#spinoff-all"
   ].join(",");
 
+  var OFFICIAL_URL = "https://distrokid.com/hyperfollow/gloriaglory/-";
+
   var BANNER_HTML =
     '<div class="audio-hold" role="status" aria-live="polite">' +
       '<div class="audio-hold-in">' +
         '<span class="audio-hold-ico" aria-hidden="true">🎧</span>' +
         '<p class="audio-hold-txt">' +
-          "<b>" + (isEn ? "Official OST release coming January 2027" : "정식 음원 발매 준비 중입니다") + "</b>" +
+          "<b>" + (isEn
+            ? "Our 1st full-length album &ldquo;The Cheese Thief&rdquo; is out now!"
+            : "정규 1집 《치즈도둑을 찾습니다》 정식 발매!") + "</b>" +
           '<span class="audio-hold-sub">' +
             (isEn
-              ? "Audio playback is paused while the official release is prepared — the tracklist below is just a preview."
-              : "2027년 1월 공개 예정 · 지금은 곡 목록과 표지만 미리 보실 수 있어요") +
+              ? "Listen on Spotify · Apple Music · YouTube Music"
+              : "Spotify · Apple Music · YouTube Music에서 감상하세요") +
           "</span>" +
         "</p>" +
+        '<a class="audio-hold-link" href="' + OFFICIAL_URL + '" target="_blank" rel="noopener">' +
+          (isEn ? "Official release page ↗" : "공식 음원 페이지 ↗") +
+        "</a>" +
       "</div>" +
     "</div>";
 
@@ -47,6 +56,11 @@
     ".audio-hold-txt{margin:0;font-size:13.5px;line-height:1.5;letter-spacing:-.01em}",
     ".audio-hold-txt b{font-weight:700;color:#9C6B45}",
     ".audio-hold-sub{display:block;font-size:12.5px;color:#8B7863;margin-top:2px}",
+    ".audio-hold-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 14px;",
+    "border-radius:999px;background:#fff;border:1px solid rgba(180,105,74,.34);color:#9C6B45;",
+    "font-size:12.5px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;",
+    "box-shadow:0 1px 2px rgba(120,86,55,.08);transition:background .2s ease,border-color .2s ease,color .2s ease}",
+    ".audio-hold-link:hover,.audio-hold-link:focus-visible{background:#FFF7EF;border-color:rgba(180,105,74,.62);color:#8A4C31}",
     /* 목록 한 줄 전체가 버튼인 경우(.tr-btn/.track-btn)는 글자를 살리고 재생 아이콘만 흐리게 */
     "html.audio-hold-on .tr-btn,html.audio-hold-on .track-btn{cursor:default;pointer-events:none}",
     "html.audio-hold-on .tr-btn i,html.audio-hold-on .track-btn i{opacity:.28;filter:grayscale(1)}",
@@ -59,6 +73,7 @@
     "html.audio-hold-on .eq,html.audio-hold-on .is-playing .eq{display:none}",
     "@media(max-width:480px){.audio-hold-in{padding:10px 14px;gap:8px}",
     ".audio-hold-ico{width:24px;height:24px;font-size:12px}",
+    ".audio-hold-link{font-size:11.5px;padding:5px 11px}",
     ".audio-hold-txt{font-size:12.5px}.audio-hold-sub{font-size:11.5px}}"
   ].join("");
 
@@ -104,8 +119,8 @@
         b.setAttribute("aria-disabled", "true");
         if (!b.title) {
           b.title = isEn
-            ? "Official OST release coming January 2027"
-            : "정식 음원 발매 준비 중입니다 (2027년 1월 공개 예정)";
+            ? "“The Cheese Thief” is out now — listen on Spotify, Apple Music & YouTube Music"
+            : "정규 1집 《치즈도둑을 찾습니다》 정식 발매 — Spotify · Apple Music · YouTube Music에서 감상하세요";
         }
       }
     }
@@ -117,12 +132,12 @@
   function relabel() {
     var plTitle = document.getElementById("pl-title");
     if (plTitle) plTitle.textContent = isEn
-      ? "Audio starts with the official release (Jan 2027)"
-      : "정식 음원 발매 후 재생됩니다 (2027년 1월)";
+      ? "Out now — listen on Spotify & Apple Music"
+      : "정식 발매 — Spotify · Apple Music에서 감상하세요";
 
     var labels = document.querySelectorAll(".ost-label");
     for (var i = 0; i < labels.length; i++) {
-      labels[i].textContent = isEn ? "Official OST · coming Jan 2027" : "작품 공식 OST · 발매 준비 중";
+      labels[i].textContent = isEn ? "Official OST · out now" : "작품 공식 OST · 정규 1집 정식 발매";
     }
 
     var note = document.getElementById("list-note");
@@ -130,8 +145,8 @@
       var b = note.querySelector("b");
       var count = b ? b.textContent : "";
       note.textContent = isEn
-        ? "All " + count + " tracks are listed below. Playback opens with the official release (January 2027)."
-        : "아래 " + count + "곡 전곡은 정식 음원 발매(2027년 1월) 후 들으실 수 있습니다.";
+        ? "All " + count + " tracks are listed below; playback on this site is paused for now. The 10-track album “The Cheese Thief” is out now on Spotify, Apple Music and YouTube Music."
+        : "아래 " + count + "곡은 이 사이트에서 한동안 재생을 닫아 두었습니다. 《치즈도둑을 찾습니다》 정규 1집은 Spotify · Apple Music · YouTube Music에서 감상하세요.";
     }
   }
 

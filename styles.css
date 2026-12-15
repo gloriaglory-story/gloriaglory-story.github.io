@@ -1220,7 +1220,7 @@ a.btn-taste { text-decoration: none; }
 
 /* 인쇄 */
 @media print {
-  .hero-wash, .sprig, .wave, .modal, .btn-taste, .hero-cta, .ost-player, .cover-ost, .ost-banner { display: none !important; }
+  .hero-wash, .sprig, .wave, .modal, .btn-taste, .hero-cta, .ost-player, .cover-ost, .ost-banner, .release { display: none !important; }
   body { background: #fff; }
 }
 
@@ -1345,3 +1345,170 @@ a.btn-taste { text-decoration: none; }
 }
 .spinoff-banner .ost-banner-text small { color: #A8556E; }
 .spinoff-banner .ost-banner-arrow { color: #A8556E; }
+
+/* ============================================================
+   정규 1집 《치즈도둑을 찾습니다》 정식 발매 쇼케이스 (히어로 아래)
+   ============================================================ */
+
+.release {
+  position: relative;
+  padding: clamp(38px, 6vw, 70px) clamp(20px, 5vw, 48px) clamp(34px, 5vw, 58px);
+  background:
+    radial-gradient(ellipse at 14% 26%, rgba(251, 217, 190, 0.78), rgba(251, 217, 190, 0) 62%),
+    radial-gradient(ellipse at 86% 78%, rgba(226, 168, 168, 0.42), rgba(226, 168, 168, 0) 60%),
+    linear-gradient(180deg, #FFFCF8 0%, #FBEEE1 48%, #FFFCF8 100%);
+  overflow: hidden;
+}
+
+.release-in {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 3.6vw, 46px);
+}
+
+/* 앨범 자켓 + 뒤로 살짝 비치는 LP */
+.release-art {
+  position: relative;
+  width: clamp(150px, 23vw, 236px);
+  isolation: isolate;
+}
+.release-art img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(120, 88, 62, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+}
+.release-art::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -19%;
+  width: 76%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 250, 243, 0.16) 0 1px, rgba(60, 44, 34, 0) 1px 4px),
+    radial-gradient(circle at 36% 30%, #7A6252 0%, #4A382C 58%, #33251C 100%);
+  box-shadow: 0 12px 26px rgba(80, 56, 40, 0.26);
+}
+
+.release-body { min-width: 0; }
+
+.release-label {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--apricot-ink);
+}
+
+.release-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.24rem, 3.05vw, 1.9rem);
+  line-height: 1.44;
+  letter-spacing: -0.01em;
+  color: #3F2F26;
+  margin: 13px 0 0;
+}
+
+.release-sub {
+  margin: 12px 0 0;
+  font-size: clamp(0.86rem, 1.9vw, 0.95rem);
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.release-date {
+  margin: 14px 0 0;
+  font-size: clamp(0.8rem, 1.8vw, 0.87rem);
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.release-date b {
+  font-weight: 700;
+  color: var(--apricot-ink);
+  letter-spacing: 0.02em;
+}
+
+.release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(18px, 2.4vw, 24px);
+}
+
+.release-read,
+.release-listen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 23px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.release-read {
+  color: #9A5B3E;
+  background: rgba(255, 252, 248, 0.92);
+  border: 1px solid rgba(201, 131, 96, 0.32);
+  box-shadow: 0 6px 16px rgba(197, 124, 89, 0.12);
+}
+.release-read:hover,
+.release-read:focus-visible {
+  transform: translateY(-2px);
+  color: #8A4C31;
+  background: #FFFDFA;
+  box-shadow: 0 11px 24px rgba(197, 124, 89, 0.2);
+}
+
+.release-listen {
+  color: #FFF9F4;
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  box-shadow: 0 10px 26px rgba(197, 124, 89, 0.28);
+}
+.release-listen:hover,
+.release-listen:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(197, 124, 89, 0.34);
+}
+.release-ico {
+  font-size: 0.95em;
+  line-height: 1;
+  filter: saturate(0.9);
+}
+
+@media (max-width: 760px) {
+  .release-in {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .release-art { width: clamp(140px, 44vw, 196px); }
+  .release-title { margin-top: 11px; }
+  .release-actions { justify-content: center; width: 100%; }
+  .release-read,
+  .release-listen { flex: 1 1 auto; min-width: 0; padding: 12px 18px; font-size: 0.85rem; }
+}
+
+@media (max-width: 400px) {
+  .release-read,
+  .release-listen { flex: 1 1 100%; }
+}

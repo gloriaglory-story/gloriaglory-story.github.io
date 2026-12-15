@@ -1370,3 +1370,35 @@ body.reader { background: var(--cream); }
   background: rgba(226, 168, 168, 0.16);
   border-color: rgba(226, 168, 168, 0.38);
 }
+
+/* ---------- 정규 1집 발매 쇼케이스 (영문 홈) ---------- */
+
+body.en .release-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+body.en .release-title {
+  font-family: var(--en-display);
+  font-weight: 600;
+  font-size: clamp(1.32rem, 3.15vw, 1.86rem);
+  line-height: 1.4;
+  letter-spacing: 0.004em;
+}
+
+body.en .release-sub {
+  font-family: var(--en-sans);
+  font-size: clamp(0.84rem, 1.85vw, 0.94rem);
+  line-height: 1.7;
+}
+
+body.en .release-date { font-family: var(--en-sans); }
+body.en .release-date b { letter-spacing: 0.06em; }
+
+body.en .release-read,
+body.en .release-listen {
+  font-family: var(--en-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
