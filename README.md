@@ -32,6 +32,9 @@ audio/       7편 공식 OST 유료(Premier) 버전 (ost-1.mp3 ~ ost-7.mp3, 총 
 ost/         전 시리즈 OST 감상실 — 조연 스핀오프 앨범 섹션(#spinoff) + 시리즈별 69곡 감상실
 talk/        남주 톡방 7명 완전체 (카엘리온 포함)
 en/          영문 사이트 — 영문 소개·7작품 카드·Global Remix Album·Spin-Off Album 플레이어·완역 리더 2편
+ja/          일본어 리더 — 《チーズ泥棒を探しています》 第1話 試し読み (cheese-thief.html)
+zh/          중국어(간체) 리더 — 《寻找芝士小偷》 第1话 试读 (cheese-thief.html)
+intl.css     일본어·중국어 리더 타이포그래피 + KR/EN/JP/中文 언어 전환 + 카드 언어 바로가기
 favicon.svg  사이트 아이콘
 ```
 
@@ -64,6 +67,17 @@ favicon.svg  사이트 아이콘
 `Play all 7 tracks`를 누르면 1번부터 7번까지 이어서 재생됩니다. 리믹스 음원은 `preload="none"`이라
 재생을 누른 곡만 내려받습니다.
 
+## 일본어 · 중국어 리더 (2026-12-16)
+
+《치즈도둑을 찾습니다》 1화를 일본어·중국어(간체)로 완역해 리더 페이지로 올렸습니다.
+
+- 일본어: **`/ja/cheese-thief.html`** — 《チーズ泥棒を探しています》 / 第1話 試し読み (Noto Serif JP · Noto Sans JP)
+- 중국어: **`/zh/cheese-thief.html`** — 《寻找芝士小偷》 / 第1话 试读 (Noto Serif SC · Noto Sans SC)
+- 상단 바에 **KR / EN / JP / 中文** 언어 전환이 있고, 문의 홈·영문 홈의 《치즈도둑》 카드에도 JP·中文 1화 바로가기가 있습니다.
+- 1화 끝에는 정식 발매 OST(HyperFollow) · 한국어 원작(Postype) · 영어 완역판 1~5화 링크를 두었습니다.
+- 두 페이지 모두 `audio-hold.js`의 발매 띠와 GA4 스니펫이 들어 있고, `sitemap.xml`에 `hreflang` 대체 링크와 함께 등록했습니다.
+- 두 언어의 리더 타이포그래피와 언어 전환 스타일은 `intl.css` 하나로 관리합니다.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
@@ -77,16 +91,17 @@ GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
 
 - `audio/*.mp3`, `ost/audio/*.mp3`(93개)는 저장소에서 빼 두었습니다 → 직접 URL 재생 불가(404).
   원본은 워크스페이스의 `work/gloria-site-audio-backup/`(MANIFEST.md에 sha256)에 있고 git 이력에도 남아 있습니다.
-- 12개 페이지(`index.html`, `ost/index.html`, `ost/vip-*.html`, `en/index.html`, `en/cheese-thief.html`, `en/gym-shower.html`)가
+- 14개 페이지(`index.html`, `ost/index.html`, `ost/vip-*.html`, `en/index.html`, `en/cheese-thief.html`, `en/gym-shower.html`, `ja/cheese-thief.html`, `zh/cheese-thief.html`)가
   `audio-hold.js`를 불러옵니다. 이 스크립트가 재생 버튼·진행바를 잠그고, 페이지 맨 위에
-  "정식 음원 발매 준비 중 (2027년 1월 공개 예정)" 띠를 띄우며, 플레이어 문구를 발매 안내로 바꿉니다.
+  "정규 1집 정식 발매" 띠를 띄우며, 플레이어 문구를 발매 안내로 바꿉니다.
+  띠 문구는 페이지 언어(`html lang`)에 따라 한국어·영어·일본어·중국어로 나옵니다.
 - 곡 목록·표지·설명은 그대로 두었습니다(발매 예정 카탈로그).
 - 되살리기: `bash work/gloria-site-audio-backup/restore-audio.sh` (자세한 절차는 같은 폴더의 RESTORE.md).
 - 30~60초 미리듣기만 열고 싶으면 mp3를 잘라 preview 파일로 넣고 `audio-hold.js` 줄만 지우면 됩니다.
 
 ## 방문자 통계 (Google Analytics 4, 2026-12-14)
 
-14개 HTML 페이지 모두 `<head>` 맨 위에 gtag.js 스니펫이 들어 있고, 측정 ID는 **`G-0PP29PP5Z4`** 입니다.
+16개 HTML 페이지 모두 `<head>` 맨 위에 gtag.js 스니펫이 들어 있고, 측정 ID는 **`G-0PP29PP5Z4`** 입니다.
 
 - GA 계정 `GloriaGlory Story` · 속성 `gloriaglory-story.github.io`(보고 시간대 GMT+09:00, 통화 KRW) · 웹 스트림 `글로리아 작가 홈`(스트림 ID `16546851809`)
 - 보는 곳: https://analytics.google.com/ → **보고서 > 실시간** (지금 접속) 또는 **참여도 > 개요** (일별 방문자·조회수). 무료.
