@@ -1600,6 +1600,11 @@ a.btn-taste { text-decoration: none; }
   margin-top: 0;
 }
 
+@media (min-width: 761px) {
+  /* 넓은 화면에서는 '원작 읽기' 버튼 옆에 세 플랫폼 버튼을 한 줄로 */
+  .release-actions .listen-row { flex: 0 1 auto; justify-content: flex-start; }
+}
+
 @media (max-width: 760px) {
   .release-actions .listen-row { justify-content: center; }
 }
