@@ -345,6 +345,12 @@ main{max-width:var(--maxw);margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px
   .hero-strip a{width:calc((100vw - 64px) / 7);max-width:48px}
   .hero-strip img{height:auto;aspect-ratio:3/4}
 }
+@media (max-width:400px){
+  .topbar-row{gap:8px}
+  .brand{font-size:.94rem;letter-spacing:.05em}
+  .brand span{font-size:.58rem;letter-spacing:.16em}
+  .top-link{font-size:.74rem}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
   html{scroll-behavior:auto}

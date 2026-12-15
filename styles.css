@@ -162,7 +162,7 @@ h2 {
 .hero-name {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(2.55rem, 9.4vw, 5.6rem);
+  font-size: clamp(2rem, 11.4vw, 5.6rem);
   line-height: 1.1;
   letter-spacing: 0.04em;
   margin: 18px 0 0;
@@ -1201,10 +1201,6 @@ a.btn-taste { text-decoration: none; }
 
 @media (max-width: 420px) {
   .ost-genre { display: none; }
-}
-
-@media (max-width: 380px) {
-  .hero-name { font-size: 2.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
