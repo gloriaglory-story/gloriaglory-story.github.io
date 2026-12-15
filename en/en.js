@@ -1,5 +1,5 @@
 /* ============================================================
-   Gloria · English site (/en/) — one script for both page kinds
+   GloriaGlory · English site (/en/) — one script for both page kinds
    1) Home: series preview modal + official OST player
    2) Reader: chapter tabs (Ep. 1–5) + official OST player
    ============================================================ */

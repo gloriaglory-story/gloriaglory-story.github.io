@@ -1,5 +1,5 @@
 /* ============================================================
-   글로리아 · Gloria — 작가 홈
+   글로리아글로리 · GloriaGlory — 작가 홈
    따뜻한 수채화 · 순정만화 감성의 크림/아이보리/살구빛 팔레트
    ============================================================ */
 
@@ -162,7 +162,7 @@ h2 {
 .hero-name {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(3.1rem, 11vw, 5.6rem);
+  font-size: clamp(2.55rem, 9.4vw, 5.6rem);
   line-height: 1.1;
   letter-spacing: 0.04em;
   margin: 18px 0 0;
