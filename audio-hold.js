@@ -15,7 +15,15 @@
   if (!HOLD) return;
 
   var path1 = location.pathname.split("/")[1] || "";
-  var isEn = path1 === "en" || document.documentElement.lang === "en";
+  var pageLang = (document.documentElement.lang || "").toLowerCase();
+  var isEn = path1 === "en" || pageLang === "en";
+  var isJa = pageLang === "ja";
+  var isZh = pageLang.indexOf("zh") === 0;
+
+  /* 한국어 · 영어 · 일본어 · 중국어(간체) 문구 선택 */
+  function tr(ko, en, ja, zh) {
+    return isJa ? ja : isZh ? zh : isEn ? en : ko;
+  }
 
   var BTN_SEL = [
     ".ost-btn", "#ost-toggle", "#rd-toggle",
@@ -31,17 +39,21 @@
       '<div class="audio-hold-in">' +
         '<span class="audio-hold-ico" aria-hidden="true">🎧</span>' +
         '<p class="audio-hold-txt">' +
-          "<b>" + (isEn
-            ? "Our 1st full-length album &ldquo;The Cheese Thief&rdquo; is out now!"
-            : "정규 1집 《치즈도둑을 찾습니다》 정식 발매!") + "</b>" +
+          "<b>" + tr(
+            "정규 1집 《치즈도둑을 찾습니다》 정식 발매!",
+            "Our 1st full-length album &ldquo;The Cheese Thief&rdquo; is out now!",
+            "1stアルバム『チーズ泥棒を探しています』配信中！",
+            "首张正规专辑《寻找芝士小偷》已正式发行！") + "</b>" +
           '<span class="audio-hold-sub">' +
-            (isEn
-              ? "Listen on Spotify · Apple Music · YouTube Music"
-              : "Spotify · Apple Music · YouTube Music에서 감상하세요") +
+            tr(
+              "Spotify · Apple Music · YouTube Music에서 감상하세요",
+              "Listen on Spotify · Apple Music · YouTube Music",
+              "Spotify · Apple Music · YouTube Music で配信中",
+              "可在 Spotify · Apple Music · YouTube Music 收听") +
           "</span>" +
         "</p>" +
         '<a class="audio-hold-link" href="' + OFFICIAL_URL + '" target="_blank" rel="noopener">' +
-          (isEn ? "Official release page ↗" : "공식 음원 페이지 ↗") +
+          tr("공식 음원 페이지 ↗", "Official release page ↗", "公式配信ページ ↗", "官方发行页面 ↗") +
         "</a>" +
       "</div>" +
     "</div>";
@@ -118,9 +130,11 @@
         b.disabled = true;
         b.setAttribute("aria-disabled", "true");
         if (!b.title) {
-          b.title = isEn
-            ? "“The Cheese Thief” is out now — listen on Spotify, Apple Music & YouTube Music"
-            : "정규 1집 《치즈도둑을 찾습니다》 정식 발매 — Spotify · Apple Music · YouTube Music에서 감상하세요";
+          b.title = tr(
+            "정규 1집 《치즈도둑을 찾습니다》 정식 발매 — Spotify · Apple Music · YouTube Music에서 감상하세요",
+            "“The Cheese Thief” is out now — listen on Spotify, Apple Music & YouTube Music",
+            "『チーズ泥棒を探しています』配信中 — Spotify · Apple Music · YouTube Music で聴けます",
+            "《寻找芝士小偷》已正式发行 — 可在 Spotify · Apple Music · YouTube Music 收听");
         }
       }
     }
@@ -131,13 +145,19 @@
   /* 4) 플레이어 문구를 발매 안내로 바꾼다 */
   function relabel() {
     var plTitle = document.getElementById("pl-title");
-    if (plTitle) plTitle.textContent = isEn
-      ? "Out now — listen on Spotify & Apple Music"
-      : "정식 발매 — Spotify · Apple Music에서 감상하세요";
+    if (plTitle) plTitle.textContent = tr(
+      "정식 발매 — Spotify · Apple Music에서 감상하세요",
+      "Out now — listen on Spotify & Apple Music",
+      "配信中 — Spotify · Apple Music で聴けます",
+      "已正式发行 — 可在 Spotify · Apple Music 收听");
 
     var labels = document.querySelectorAll(".ost-label");
     for (var i = 0; i < labels.length; i++) {
-      labels[i].textContent = isEn ? "Official OST · out now" : "작품 공식 OST · 정규 1집 정식 발매";
+      labels[i].textContent = tr(
+        "작품 공식 OST · 정규 1집 정식 발매",
+        "Official OST · out now",
+        "作品公式OST · 配信中",
+        "作品官方OST · 已正式发行");
     }
 
     var note = document.getElementById("list-note");
@@ -146,7 +166,11 @@
       var count = b ? b.textContent : "";
       note.textContent = isEn
         ? "All " + count + " tracks are listed below; playback on this site is paused for now. The 10-track album “The Cheese Thief” is out now on Spotify, Apple Music and YouTube Music."
-        : "아래 " + count + "곡은 이 사이트에서 한동안 재생을 닫아 두었습니다. 《치즈도둑을 찾습니다》 정규 1집은 Spotify · Apple Music · YouTube Music에서 감상하세요.";
+        : isJa
+          ? "下の" + count + "曲は、このサイトではしばらく再生をお休みしています。1stアルバム『チーズ泥棒を探しています』は Spotify · Apple Music · YouTube Music で配信中です。"
+          : isZh
+            ? "下方 " + count + " 首歌曲在本站暂停播放。首张正规专辑《寻找芝士小偷》已在 Spotify · Apple Music · YouTube Music 正式发行。"
+            : "아래 " + count + "곡은 이 사이트에서 한동안 재생을 닫아 두었습니다. 《치즈도둑을 찾습니다》 정규 1집은 Spotify · Apple Music · YouTube Music에서 감상하세요.";
     }
   }
 

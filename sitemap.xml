@@ -47,5 +47,26 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://gloriaglory-story.github.io/ja/cheese-thief.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gloriaglory-story.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gloriaglory-story.github.io/en/cheese-thief.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gloriaglory-story.github.io/ja/cheese-thief.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gloriaglory-story.github.io/zh/cheese-thief.html"/>
+  </url>
+
+  <url>
+    <loc>https://gloriaglory-story.github.io/zh/cheese-thief.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gloriaglory-story.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gloriaglory-story.github.io/en/cheese-thief.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gloriaglory-story.github.io/ja/cheese-thief.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gloriaglory-story.github.io/zh/cheese-thief.html"/>
+  </url>
 
 </urlset>

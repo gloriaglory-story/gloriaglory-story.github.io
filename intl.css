@@ -1,0 +1,371 @@
+/* ============================================================
+   Gloria · 多言語リーダー共通 / 语言版共通 (/ja/, /zh/)
+   Loaded after ../styles.css and ../en/en.css.
+   - 언어 전환 스위치 (KR / EN / JP / 中文)
+   - 작품 카드의 JP · 中文 바로가기 버튼
+   - 일본어 · 중국어 리더 타이포그래피
+   - 1화 끝 정식 음원 · 원작 · 영역판 안내 블록
+   ============================================================ */
+
+/* ---------- 언어 전환 (topbar) ---------- */
+
+.langswitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(71, 55, 46, 0.14);
+  background: rgba(255, 252, 248, 0.78);
+  box-shadow: 0 1px 2px rgba(120, 86, 55, 0.05);
+}
+.langswitch a {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  color: #8A5B47;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.langswitch a:hover,
+.langswitch a:focus-visible {
+  background: #FFFCF8;
+  color: #94492F;
+}
+.langswitch a[aria-current="page"] {
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  color: #FFF9F4;
+  box-shadow: 0 4px 12px rgba(197, 124, 89, 0.26);
+}
+
+/* ---------- 작품 카드의 언어 바로가기 ---------- */
+
+.card-lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 11px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(71, 55, 46, 0.12);
+  font-size: 0.78rem;
+}
+.card-lang > span {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.btn-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 105, 74, 0.26);
+  background: rgba(255, 252, 248, 0.9);
+  color: #9A5B3E;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn-lang:hover,
+.btn-lang:focus-visible {
+  background: #FFF7EF;
+  border-color: rgba(180, 105, 74, 0.6);
+  color: #8A4C31;
+  transform: translateY(-1px);
+}
+body.en .btn-lang { font-family: var(--en-sans); letter-spacing: 0.01em; }
+
+/* ============================================================
+   일본어 · 중국어 리더
+   ============================================================ */
+
+html[lang="ja"] {
+  --rl-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "MS PMincho", serif;
+  --rl-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", system-ui, sans-serif;
+}
+html[lang="zh-Hans"] {
+  --rl-serif: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
+  --rl-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+
+html[lang="ja"] body.reader,
+html[lang="zh-Hans"] body.reader {
+  font-family: var(--rl-sans);
+  line-height: 1.85;
+  letter-spacing: 0.006em;
+  overflow-wrap: break-word;
+}
+
+html[lang="ja"] .reader-title,
+html[lang="zh-Hans"] .reader-title {
+  font-family: var(--rl-serif);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 5.6vw, 2.6rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+html[lang="zh-Hans"] .reader-title { letter-spacing: 0.01em; }
+
+html[lang="ja"] .reader-sub,
+html[lang="zh-Hans"] .reader-sub {
+  font-family: var(--rl-serif);
+  font-style: normal;
+  font-size: clamp(0.92rem, 2.3vw, 1rem);
+  letter-spacing: 0.02em;
+  color: #7C6555;
+}
+
+html[lang="ja"] .reader-eyebrow,
+html[lang="zh-Hans"] .reader-eyebrow,
+html[lang="ja"] .ch-num,
+html[lang="zh-Hans"] .ch-num {
+  letter-spacing: 0.2em;
+  text-transform: none;
+  font-size: 0.7rem;
+}
+
+html[lang="ja"] .reader-kr,
+html[lang="zh-Hans"] .reader-kr {
+  font-family: var(--rl-sans), "Gowun Batang", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+html[lang="ja"] .reader-meta li,
+html[lang="zh-Hans"] .reader-meta li {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+}
+
+html[lang="ja"] .ch-title,
+html[lang="zh-Hans"] .ch-title {
+  font-family: var(--rl-serif);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3.9vw, 1.7rem);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+html[lang="ja"] .ch-illus figcaption,
+html[lang="zh-Hans"] .ch-illus figcaption {
+  letter-spacing: 0.02em;
+  font-size: 0.68rem;
+}
+
+/* ---------- 본문 ---------- */
+
+html[lang="ja"] .prose,
+html[lang="zh-Hans"] .prose {
+  font-family: var(--rl-serif);
+  font-size: clamp(1rem, 2.45vw, 1.06rem);
+  line-height: 2.05;
+  letter-spacing: 0.012em;
+  color: #4A3A31;
+}
+html[lang="zh-Hans"] .prose { line-height: 1.98; letter-spacing: 0.008em; }
+html[lang="ja"] .prose p,
+html[lang="zh-Hans"] .prose p { margin: 0 0 1.2em; }
+
+html[lang="ja"] .dlg p,
+html[lang="zh-Hans"] .dlg p,
+html[lang="ja"] .review > p,
+html[lang="zh-Hans"] .review > p,
+html[lang="ja"] .note,
+html[lang="zh-Hans"] .note {
+  font-family: var(--rl-serif);
+}
+
+html[lang="ja"] .dlg .who,
+html[lang="zh-Hans"] .dlg .who,
+html[lang="ja"] .review .who,
+html[lang="zh-Hans"] .review .who {
+  font-family: var(--rl-sans);
+  text-transform: none;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+html[lang="ja"] .review .stars,
+html[lang="zh-Hans"] .review .stars { letter-spacing: 0.06em; }
+
+html[lang="ja"] .ch-end,
+html[lang="zh-Hans"] .ch-end {
+  font-family: var(--rl-serif);
+  font-style: normal;
+  font-size: 0.84rem;
+  letter-spacing: 0.16em;
+}
+
+html[lang="ja"] .authornote,
+html[lang="zh-Hans"] .authornote {
+  font-family: var(--rl-sans);
+  font-size: 0.86rem;
+  line-height: 1.9;
+}
+html[lang="ja"] .authornote h3,
+html[lang="zh-Hans"] .authornote h3 {
+  font-family: var(--rl-sans);
+  text-transform: none;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+}
+
+html[lang="ja"] .ch-tags,
+html[lang="zh-Hans"] .ch-tags { letter-spacing: 0.04em; }
+
+html[lang="ja"] .reader-foot .credit,
+html[lang="zh-Hans"] .reader-foot .credit { line-height: 1.9; letter-spacing: 0.01em; }
+
+/* ============================================================
+   정식 음원 안내 카드 (플레이어 자리)
+   ============================================================ */
+
+.rel-card { margin-top: 22px; }
+.rel-card .ost-track { white-space: normal; }
+.rel-note {
+  margin: 11px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: #7E6555;
+}
+.rel-note b { color: #9C6B45; }
+.rel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  color: #FFF9F4;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 9px 22px rgba(197, 124, 89, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rel-cta:hover,
+.rel-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px rgba(197, 124, 89, 0.34);
+}
+html[lang="ja"] .rel-note,
+html[lang="zh-Hans"] .rel-note,
+html[lang="ja"] .rel-cta,
+html[lang="zh-Hans"] .rel-cta { font-family: var(--rl-sans); }
+
+/* ============================================================
+   1화 끝 — 다음 안내 (OST · 원작 · 영역판)
+   ============================================================ */
+
+.ep-end {
+  margin: 26px 0 0;
+  padding: clamp(20px, 4vw, 26px) clamp(16px, 4vw, 24px) clamp(18px, 3.6vw, 24px);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 60% 120% at 4% 6%, rgba(251, 217, 190, 0.75), rgba(251, 217, 190, 0) 70%),
+    linear-gradient(150deg, #FFF9F3 0%, #FCEEE1 58%, #FBE7DB 100%);
+  border: 1px solid rgba(201, 131, 96, 0.18);
+  box-shadow: 0 16px 38px rgba(120, 88, 62, 0.09);
+  text-align: center;
+}
+.ep-end-label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--apricot-ink);
+}
+.ep-end-title {
+  margin: 10px 0 0;
+  font-family: var(--rl-serif);
+  font-size: clamp(0.98rem, 2.5vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.65;
+  color: #3F2F26;
+}
+.ep-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 16px;
+}
+.ep-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 131, 96, 0.32);
+  background: rgba(255, 252, 248, 0.94);
+  color: #9A5B3E;
+  font-family: var(--rl-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 5px 14px rgba(197, 124, 89, 0.1);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.ep-btn:hover,
+.ep-btn:focus-visible {
+  transform: translateY(-2px);
+  background: #FFFDFA;
+  color: #8A4C31;
+  box-shadow: 0 10px 22px rgba(197, 124, 89, 0.18);
+}
+.ep-btn.primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  color: #FFF9F4;
+  box-shadow: 0 10px 24px rgba(197, 124, 89, 0.28);
+}
+.ep-btn.primary:hover,
+.ep-btn.primary:focus-visible {
+  color: #FFF9F4;
+  box-shadow: 0 14px 30px rgba(197, 124, 89, 0.34);
+}
+.ep-btn small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.ep-end-note {
+  margin: 14px 0 0;
+  font-family: var(--rl-sans);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: #A0887A;
+}
+
+@media (min-width: 620px) {
+  .ep-actions { flex-direction: row; align-items: stretch; }
+  .ep-btn { flex: 1 1 0; min-width: 0; }
+}
+
+/* ---------- 좁은 폰 ---------- */
+
+@media (max-width: 600px) {
+  .topbar { gap: 6px; }
+  .top-back .lbl { display: none; }
+  .top-brand { font-size: 1rem; letter-spacing: 0.06em; }
+  .langswitch { gap: 1px; padding: 2px; }
+  .langswitch a { padding: 4px 6px; font-size: 0.6rem; letter-spacing: 0.01em; }
+  .card-lang { gap: 6px; }
+  .btn-lang { padding: 5px 9px; font-size: 0.72rem; }
+}
