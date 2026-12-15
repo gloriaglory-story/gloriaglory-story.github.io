@@ -67,6 +67,16 @@ favicon.svg  사이트 아이콘
 `Play all 7 tracks`를 누르면 1번부터 7번까지 이어서 재생됩니다. 리믹스 음원은 `preload="none"`이라
 재생을 누른 곡만 내려받습니다.
 
+## 정식 음원 직통 링크 (2026-12-16)
+
+정규 1집 《치즈도둑을 찾습니다》가 세 플랫폼에 모두 공개되어, 사전 저장용 DistroKid HyperFollow 링크를 실제 앨범 직통 링크로 바꿨습니다.
+
+- Spotify — `https://open.spotify.com/album/4rc7vZyZGjtYl3q9cOFrGh`
+- Apple Music — 한국어 페이지는 `/kr/album/치즈도둑을-찾습니다/6847511684`, 그 밖의 언어 페이지는 `https://music.apple.com/album/6847511684`(스토어 자동 이동)
+- YouTube Music — `https://music.youtube.com/playlist?list=OLAK5uy_ko9ufkk5opPuJcc432eeHNSFqglKBeToU`
+
+세 버튼은 `.listen-row` / `.listen-btn`(styles.css, ost는 자체 인라인 스타일) 하나로 그리고, 420px 이하에서는 3열 그리드로 한 줄에 들어갑니다. 홈 쇼케이스 · 영문 홈 · OST 감상실 · JP/中文 리더 상단과 1화 끝 · EN 리더 플레이어 · `audio-hold.js` 상단 띠배너가 모두 이 링크를 씁니다.
+
 ## 일본어 · 중국어 리더 (2026-12-16)
 
 《치즈도둑을 찾습니다》 1화를 일본어·중국어(간체)로 완역해 리더 페이지로 올렸습니다.
@@ -74,7 +84,7 @@ favicon.svg  사이트 아이콘
 - 일본어: **`/ja/cheese-thief.html`** — 《チーズ泥棒を探しています》 / 第1話 試し読み (Noto Serif JP · Noto Sans JP)
 - 중국어: **`/zh/cheese-thief.html`** — 《寻找芝士小偷》 / 第1话 试读 (Noto Serif SC · Noto Sans SC)
 - 상단 바에 **KR / EN / JP / 中文** 언어 전환이 있고, 문의 홈·영문 홈의 《치즈도둑》 카드에도 JP·中文 1화 바로가기가 있습니다.
-- 1화 끝에는 정식 발매 OST(HyperFollow) · 한국어 원작(Postype) · 영어 완역판 1~5화 링크를 두었습니다.
+- 1화 끝에는 정식 발매 OST(Spotify · Apple Music · YouTube Music 직통 링크) · 한국어 원작(Postype) · 영어 완역판 1~5화 링크를 두었습니다.
 - 두 페이지 모두 `audio-hold.js`의 발매 띠와 GA4 스니펫이 들어 있고, `sitemap.xml`에 `hreflang` 대체 링크와 함께 등록했습니다.
 - 두 언어의 리더 타이포그래피와 언어 전환 스타일은 `intl.css` 하나로 관리합니다.
 

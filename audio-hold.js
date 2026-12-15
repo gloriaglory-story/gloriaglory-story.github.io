@@ -3,7 +3,8 @@
    ----------------------------------------------------------------------------
    《치즈도둑을 찾습니다》 정규 1집이 2026-12-15 디스트로키드(DistroKid)로 정식 발매됐다.
    사이트 안의 무료 mp3 재생은 정식 음원 보호를 위해 계속 닫아 두고,
-   대신 상단 띠배너와 플레이어 안내를 공식 음원(HyperFollow)으로 보낸다.
+   대신 상단 띠배너와 플레이어 안내를 정식 음원 직통 링크
+   (Spotify · Apple Music · YouTube Music)로 보낸다.
    · mp3 원본은 저장소에서 빠져 있고 work/gloria-site-audio-backup/ 에 보관돼 있다.
    · 이 파일 한 줄을 지우고 mp3를 되돌리면 예전 그대로 재생된다. (RESTORE.md 참고)
    · 잠금을 풀 때는 아래 HOLD 를 false 로 바꾸기만 해도 화면 잠금은 해제된다.
@@ -32,7 +33,20 @@
     "[data-playall]", "#sp-all", "#remix-all", "#spinoff-all"
   ].join(",");
 
-  var OFFICIAL_URL = "https://distrokid.com/hyperfollow/gloriaglory/-";
+  /* 정식 공개된 3대 플랫폼 직통 링크 (2026-12-16 공개 확인) */
+  var STREAM_LINKS = [
+    { key: "spotify", name: "Spotify", url: "https://open.spotify.com/album/4rc7vZyZGjtYl3q9cOFrGh" },
+    { key: "apple", name: "Apple Music", url: "https://music.apple.com/album/6847511684" },
+    { key: "youtube", name: "YouTube Music", url: "https://music.youtube.com/playlist?list=OLAK5uy_ko9ufkk5opPuJcc432eeHNSFqglKBeToU" }
+  ];
+
+  var STREAM_HTML = "";
+  for (var s = 0; s < STREAM_LINKS.length; s++) {
+    STREAM_HTML +=
+      '<a class="audio-hold-link is-' + STREAM_LINKS[s].key + '" href="' + STREAM_LINKS[s].url +
+      '" target="_blank" rel="noopener"><i class="audio-hold-dot" aria-hidden="true"></i>' +
+      STREAM_LINKS[s].name + "</a>";
+  }
 
   var BANNER_HTML =
     '<div class="audio-hold" role="status" aria-live="polite">' +
@@ -46,15 +60,13 @@
             "首张正规专辑《寻找芝士小偷》已正式发行！") + "</b>" +
           '<span class="audio-hold-sub">' +
             tr(
-              "Spotify · Apple Music · YouTube Music에서 감상하세요",
-              "Listen on Spotify · Apple Music · YouTube Music",
-              "Spotify · Apple Music · YouTube Music で配信中",
-              "可在 Spotify · Apple Music · YouTube Music 收听") +
+              "정식 음원 세 곳에서 바로 들으세요",
+              "Listen now on all three",
+              "3つの配信サービスで今すぐ聴けます",
+              "可在三个平台立即收听") +
           "</span>" +
         "</p>" +
-        '<a class="audio-hold-link" href="' + OFFICIAL_URL + '" target="_blank" rel="noopener">' +
-          tr("공식 음원 페이지 ↗", "Official release page ↗", "公式配信ページ ↗", "官方发行页面 ↗") +
-        "</a>" +
+        '<span class="audio-hold-links">' + STREAM_HTML + "</span>" +
       "</div>" +
     "</div>";
 
@@ -68,11 +80,19 @@
     ".audio-hold-txt{margin:0;font-size:13.5px;line-height:1.5;letter-spacing:-.01em}",
     ".audio-hold-txt b{font-weight:700;color:#9C6B45}",
     ".audio-hold-sub{display:block;font-size:12.5px;color:#8B7863;margin-top:2px}",
-    ".audio-hold-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:6px 14px;",
-    "border-radius:999px;background:#fff;border:1px solid rgba(180,105,74,.34);color:#9C6B45;",
-    "font-size:12.5px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;",
+    ".audio-hold-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}",
+    ".audio-hold-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;",
+    "border-radius:999px;background:#fff;border:1px solid rgba(180,105,74,.3);color:#9C6B45;",
+    "font-size:12px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;",
     "box-shadow:0 1px 2px rgba(120,86,55,.08);transition:background .2s ease,border-color .2s ease,color .2s ease}",
-    ".audio-hold-link:hover,.audio-hold-link:focus-visible{background:#FFF7EF;border-color:rgba(180,105,74,.62);color:#8A4C31}",
+    ".audio-hold-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%}",
+    ".audio-hold-link.is-spotify{color:#0E6B3A;background:#E9F8EF;border-color:rgba(29,185,84,.38)}",
+    ".audio-hold-link.is-spotify .audio-hold-dot{background:#1DB954}",
+    ".audio-hold-link.is-apple{color:#B3123A;background:#FDEBEF;border-color:rgba(250,36,60,.26)}",
+    ".audio-hold-link.is-apple .audio-hold-dot{background:#FA243C}",
+    ".audio-hold-link.is-youtube{color:#B3261E;background:#FDEDEC;border-color:rgba(255,0,0,.22)}",
+    ".audio-hold-link.is-youtube .audio-hold-dot{background:#FF0000}",
+    ".audio-hold-link:hover,.audio-hold-link:focus-visible{filter:brightness(.97);box-shadow:0 2px 6px rgba(120,86,55,.14)}",
     /* 목록 한 줄 전체가 버튼인 경우(.tr-btn/.track-btn)는 글자를 살리고 재생 아이콘만 흐리게 */
     "html.audio-hold-on .tr-btn,html.audio-hold-on .track-btn{cursor:default;pointer-events:none}",
     "html.audio-hold-on .tr-btn i,html.audio-hold-on .track-btn i{opacity:.28;filter:grayscale(1)}",
@@ -83,9 +103,10 @@
     "html.audio-hold-on [data-playall]{opacity:.5;cursor:default;pointer-events:none;filter:grayscale(.35)}",
     "html.audio-hold-on input[type=range]{opacity:.4;pointer-events:none}",
     "html.audio-hold-on .eq,html.audio-hold-on .is-playing .eq{display:none}",
-    "@media(max-width:480px){.audio-hold-in{padding:10px 14px;gap:8px}",
+    "@media(max-width:480px){.audio-hold-in{padding:10px 12px;gap:7px}",
     ".audio-hold-ico{width:24px;height:24px;font-size:12px}",
-    ".audio-hold-link{font-size:11.5px;padding:5px 11px}",
+    ".audio-hold-links{width:100%;gap:5px}",
+    ".audio-hold-link{font-size:11px;padding:5px 9px}",
     ".audio-hold-txt{font-size:12.5px}.audio-hold-sub{font-size:11.5px}}"
   ].join("");
 

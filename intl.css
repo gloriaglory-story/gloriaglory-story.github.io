@@ -376,3 +376,30 @@ html[lang="zh-Hans"] .rel-cta { font-family: var(--rl-sans); }
   html[lang="ja"] .reader-title { font-size: clamp(1.5rem, 6.8vw, 2rem); }
   html[lang="zh-Hans"] .reader-title { font-size: clamp(1.55rem, 7.2vw, 2.1rem); }
 }
+
+/* ============================================================
+   정식 음원 직통 링크 (다국어 리더 · 1화 끝)
+   Spotify · Apple Music · YouTube Music 세 버튼
+   ============================================================ */
+
+.rel-card .listen-row { margin-top: 13px; }
+
+.ep-listen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ep-actions .ep-listen { flex: 1 1 100%; }
+.ep-listen-label {
+  margin: 0;
+  font-family: var(--rl-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #9A5B3E;
+}
+.ep-listen .listen-row {
+  margin-top: 6px;
+  justify-content: center;
+}

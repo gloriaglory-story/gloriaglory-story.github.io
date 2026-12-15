@@ -1514,3 +1514,119 @@ a.btn-taste { text-decoration: none; }
   .release-read,
   .release-listen { flex: 1 1 100%; }
 }
+
+/* ============================================================
+   정식 음원 직통 링크 — Spotify · Apple Music · YouTube Music
+   (2026-12-16 DistroKid HyperFollow 사전 저장 버튼을 실제 공개
+    링크 3종으로 교체. 앨범: 《치즈도둑을 찾습니다》 정규 1집)
+   ============================================================ */
+
+.listen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.listen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 131, 96, 0.26);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.listen-btn .dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(60, 44, 34, 0.06);
+}
+.listen-btn .arr {
+  margin-left: 1px;
+  font-size: 0.88em;
+  opacity: 0.55;
+}
+.listen-btn:hover,
+.listen-btn:focus-visible { transform: translateY(-2px); }
+
+.listen-btn.is-spotify {
+  color: #0E6B3A;
+  background: #E9F8EF;
+  border-color: rgba(29, 185, 84, 0.38);
+  box-shadow: 0 6px 16px rgba(29, 185, 84, 0.13);
+}
+.listen-btn.is-spotify .dot { background: #1DB954; }
+.listen-btn.is-spotify:hover,
+.listen-btn.is-spotify:focus-visible { background: #DFF6E8; box-shadow: 0 11px 22px rgba(29, 185, 84, 0.2); }
+
+.listen-btn.is-apple {
+  color: #B3123A;
+  background: #FDEBEF;
+  border-color: rgba(250, 36, 60, 0.26);
+  box-shadow: 0 6px 16px rgba(250, 36, 60, 0.11);
+}
+.listen-btn.is-apple .dot { background: #FA243C; }
+.listen-btn.is-apple:hover,
+.listen-btn.is-apple:focus-visible { background: #FCE3E8; box-shadow: 0 11px 22px rgba(250, 36, 60, 0.18); }
+
+.listen-btn.is-youtube {
+  color: #B3261E;
+  background: #FDEDEC;
+  border-color: rgba(255, 0, 0, 0.22);
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.09);
+}
+.listen-btn.is-youtube .dot { background: #FF0000; }
+.listen-btn.is-youtube:hover,
+.listen-btn.is-youtube:focus-visible { background: #FCE4E2; box-shadow: 0 11px 22px rgba(255, 0, 0, 0.16); }
+
+.listen-row.is-wide { gap: 10px; }
+.listen-row.is-wide .listen-btn { padding: 12px 22px; font-size: 0.88rem; }
+
+.release-actions .listen-row {
+  flex: 1 1 100%;
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .release-actions .listen-row { justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  .listen-row,
+  .listen-row.is-wide { gap: 6px; }
+  .listen-btn,
+  .listen-row.is-wide .listen-btn { padding: 10px 13px; font-size: 0.78rem; gap: 5px; }
+}
+
+@media (max-width: 420px) {
+  .listen-row,
+  .listen-row.is-wide {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .listen-btn,
+  .listen-row.is-wide .listen-btn {
+    width: 100%;
+    padding: 10px 4px;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    gap: 4px;
+  }
+  .listen-btn .dot { width: 6px; height: 6px; }
+  .listen-btn .arr { display: none; }
+}

@@ -225,6 +225,27 @@ main{max-width:var(--maxw);margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px
   transition:transform .2s ease,box-shadow .2s ease}
 .hero-jump a:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(197,124,89,.22)}
 
+/* 정규 1집 정식 음원 직통 링크 (Spotify · Apple Music · YouTube Music) */
+.hero-release{margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero-release-label{margin:0;font-size:.78rem;font-weight:700;letter-spacing:-.01em;color:#7E4028}
+.listen-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.listen-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;
+  border-radius:999px;border:1px solid rgba(201,131,96,.26);font-size:.8rem;font-weight:700;line-height:1.2;
+  text-decoration:none;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.listen-btn .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%}
+.listen-btn:hover{transform:translateY(-2px)}
+.listen-btn.is-spotify{color:#0E6B3A;background:#E9F8EF;border-color:rgba(29,185,84,.38);box-shadow:0 5px 14px rgba(29,185,84,.13)}
+.listen-btn.is-spotify .dot{background:#1DB954}
+.listen-btn.is-apple{color:#B3123A;background:#FDEBEF;border-color:rgba(250,36,60,.26);box-shadow:0 5px 14px rgba(250,36,60,.11)}
+.listen-btn.is-apple .dot{background:#FA243C}
+.listen-btn.is-youtube{color:#B3261E;background:#FDEDEC;border-color:rgba(255,0,0,.22);box-shadow:0 5px 14px rgba(255,0,0,.09)}
+.listen-btn.is-youtube .dot{background:#FF0000}
+@media(max-width:420px){
+  .listen-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .listen-btn{width:100%;padding:9px 4px;font-size:.7rem;gap:4px}
+  .listen-btn .dot{width:6px;height:6px}
+}
+
 .spinoff{margin:0 0 clamp(26px,4.4vw,42px);scroll-margin-top:112px}
 .sp-sleeve{position:relative;overflow:hidden;border-radius:clamp(18px,2.4vw,26px);
   padding:clamp(22px,4.2vw,42px) clamp(16px,3.6vw,40px) clamp(18px,3vw,30px);
@@ -388,7 +409,15 @@ main{max-width:var(--maxw);margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px
   <h1>전 시리즈 OST 감상실</h1>
   <p class="hero-lead">일곱 편의 시리즈, <b>예순아홉 곡</b>의 공식 OST.<br>작품을 골라 들으셔도, 이어서 쭉 들으셔도 좋습니다.</p>
   <p class="hero-note">전곡 Suno AI로 만들었고, 기획·원작·가사는 글로리아글로리입니다.</p>
-  <p class="hero-jump"><a href="#spinoff">💘 조연 스핀오프 앨범 · 7곡 바로 듣기 →</a><a href="https://distrokid.com/hyperfollow/gloriaglory/-" target="_blank" rel="noopener">🧀 정규 1집 《치즈도둑을 찾습니다》 정식 발매 — 지금 듣기 ↗</a></p>
+  <p class="hero-jump"><a href="#spinoff">💘 조연 스핀오프 앨범 · 7곡 바로 듣기 →</a></p>
+  <div class="hero-release">
+    <p class="hero-release-label">🧀 정규 1집 《치즈도둑을 찾습니다》 정식 발매 — 지금 듣기</p>
+    <div class="listen-row" aria-label="정규 1집 《치즈도둑을 찾습니다》 정식 음원 바로 듣기">
+      <a class="listen-btn is-spotify" href="https://open.spotify.com/album/4rc7vZyZGjtYl3q9cOFrGh" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Spotify</a>
+      <a class="listen-btn is-apple" href="https://music.apple.com/kr/album/%EC%B9%98%EC%A6%88%EB%8F%84%EB%91%91%EC%9D%84-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4/6847511684" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Apple Music</a>
+      <a class="listen-btn is-youtube" href="https://music.youtube.com/playlist?list=OLAK5uy_ko9ufkk5opPuJcc432eeHNSFqglKBeToU" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>YouTube Music</a>
+    </div>
+  </div>
   <div class="hero-strip" aria-hidden="true">
 <a href="#series-1" tabindex="-1"><img src="../images/cover-veranda.jpg" alt=""></a>
 <a href="#series-2" tabindex="-1"><img src="../images/cover-chat.jpg" alt=""></a>
@@ -1122,6 +1151,6 @@ const SERIES = [{"sid":"1","no":"01","title":"옆집 남자는 물을 매일 준
   }
 })();
 </script>
-<script src="../audio-hold.js?v=3" defer></script>
+<script src="../audio-hold.js?v=4" defer></script>
 </body>
 </html>
