@@ -1382,6 +1382,112 @@ a.btn-taste { text-decoration: none; }
 .spinoff-banner .ost-banner-arrow { color: #A8556E; }
 
 /* ============================================================
+   LINE 스티커 — 1탄 《버터》 · 2탄 《까미와 만두》 나란히 두 장
+   ============================================================ */
+
+.sticker-banners {
+  padding: 0 clamp(20px, 5vw, 48px) clamp(56px, 9vw, 90px);
+  background: #FBF3E9;
+}
+.sticker-head { margin-bottom: clamp(24px, 4vw, 40px); }
+.sticker-grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 22px);
+}
+.sticker-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(16px, 2.6vw, 24px) clamp(14px, 2.8vw, 26px);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(251, 217, 190, 0.75), rgba(251, 217, 190, 0) 60%),
+    radial-gradient(circle at 88% 80%, rgba(226, 216, 232, 0.7), rgba(226, 216, 232, 0) 62%),
+    linear-gradient(135deg, #FFFCF8 0%, #FCEFE2 100%);
+  border: 1px solid rgba(71, 55, 46, 0.10);
+  box-shadow: 0 14px 34px rgba(120, 88, 62, 0.10);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sticker-card:hover,
+.sticker-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(120, 88, 62, 0.16);
+}
+.sticker-art {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 50%;
+  padding: 4px;
+  background: radial-gradient(circle at 34% 30%, #FFF8EF, #F8E4CF 70%, #F1D5B8);
+  box-shadow: 0 8px 20px rgba(180, 105, 74, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.sticker-text { display: block; min-width: 0; }
+.sticker-text small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--apricot-ink);
+}
+.sticker-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.02rem, 2.4vw, 1.2rem);
+  line-height: 1.45;
+  margin-top: 2px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.sticker-text em {
+  display: block;
+  font-style: normal;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin-top: 3px;
+  word-break: keep-all;
+}
+.sticker-arrow {
+  margin-top: auto;
+  font-size: 0.86rem;
+  color: var(--apricot-ink);
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .sticker-card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: clamp(14px, 2vw, 20px);
+  }
+  .sticker-art { width: 76px; height: 76px; }
+  .sticker-text { flex: 1; }
+  .sticker-arrow { margin-top: 0; }
+}
+
+@media (max-width: 600px) {
+  .sticker-head { margin-bottom: 22px; }
+  .sticker-grid { gap: 10px; }
+  .sticker-card { padding: 16px 10px 14px; border-radius: 18px; gap: 8px; }
+  .sticker-art { width: 54px; height: 54px; padding: 3px; }
+  .sticker-text small { font-size: 0.6rem; letter-spacing: 0.12em; }
+  .sticker-text strong { font-size: 0.94rem; line-height: 1.4; }
+  .sticker-text em { display: none; }
+  .sticker-arrow { font-size: 0.76rem; }
+}
+
+/* ============================================================
    정규 1집 《치즈도둑을 찾습니다》 정식 발매 쇼케이스 (히어로 아래)
    ============================================================ */
 

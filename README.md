@@ -88,6 +88,13 @@ favicon.svg  사이트 아이콘
 - 두 페이지 모두 `audio-hold.js`의 발매 띠와 GA4 스니펫이 들어 있고, `sitemap.xml`에 `hreflang` 대체 링크와 함께 등록했습니다.
 - 두 언어의 리더 타이포그래피와 언어 전환 스타일은 `intl.css` 하나로 관리합니다.
 
+## LINE 스티커 (2026-12-16)
+
+작가 홈 하단(LINE 스티커 섹션)에 글로리아글로리의 LINE 스티커 두 세트를 나란히 연결했습니다. 카드 디자인은 `.sticker-banners` / `.sticker-card`(styles.css, 영문은 en/en.css)이고, 스티커 대표 그림은 `images/sticker-butter.png`·`images/sticker-kkami.png`입니다.
+
+- 1탄 《크림 고양이 버터의 하루》 (Butter the Cream Kitten) — `https://line.me/S/sticker/38648066`
+- 2탄 《까미와 만두》 (Kkami and Mandu: Tough Guy and Chick) — `https://line.me/S/sticker/38785389`
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

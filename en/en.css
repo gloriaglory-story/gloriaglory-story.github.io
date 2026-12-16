@@ -1402,3 +1402,16 @@ body.en .release-listen {
   font-size: 0.85rem;
   letter-spacing: 0.02em;
 }
+
+/* ---------- LINE 스티커 카드 (영문) ---------- */
+
+body.en .sticker-text small { letter-spacing: 0.16em; }
+body.en .sticker-text strong {
+  font-family: var(--en-display);
+  font-weight: 600;
+  font-size: clamp(1.02rem, 2.3vw, 1.2rem);
+}
+@media (max-width: 600px) {
+  body.en .sticker-text small { letter-spacing: 0.08em; font-size: 0.56rem; }
+  body.en .sticker-text strong { font-size: 0.86rem; line-height: 1.35; }
+}
