@@ -77,6 +77,14 @@ favicon.svg  사이트 아이콘
 
 세 버튼은 `.listen-row` / `.listen-btn`(styles.css, ost는 자체 인라인 스타일) 하나로 그리고, 420px 이하에서는 3열 그리드로 한 줄에 들어갑니다. 홈 쇼케이스 · 영문 홈 · OST 감상실 · JP/中文 리더 상단과 1화 끝 · EN 리더 플레이어 · `audio-hold.js` 상단 띠배너가 모두 이 링크를 씁니다.
 
+## 글로벌 에디션 《The Cheese Thief (Global Edition)》 (2026-12-17)
+
+14트랙 글로벌 에디션(12개국어 13곡 + Club Instrumental)의 DistroKid HyperFollow Pre-save 링크를 국문·영문 홈 발매 쇼케이스에 추가했습니다.
+
+- HyperFollow (Spotify Pre-save) — `https://distrokid.com/hyperfollow/gloriaglory/the-cheese-thief-global-edition`
+- 앨범 자켓 — `images/album-global-edition.jpg` (시안 E2, 760×760)
+- 국문·영문 홈의 `.release-in.is-global` 카드(제목 `#release-global-title`, 버튼 `.release-listen.is-global`), 스타일은 `styles.css` 맨 끝
+
 ## 일본어 · 중국어 리더 (2026-12-16)
 
 《치즈도둑을 찾습니다》 1화를 일본어·중국어(간체)로 완역해 리더 페이지로 올렸습니다.

@@ -1780,3 +1780,37 @@ a.btn-taste { text-decoration: none; }
   .listen-btn .dot { width: 6px; height: 6px; }
   .listen-btn .arr { display: none; }
 }
+
+/* ============================================================
+   글로벌 에디션 《The Cheese Thief (Global Edition)》 쇼케이스
+   (2026-12-17 — DistroKid HyperFollow Pre-save 링크)
+   ============================================================ */
+
+.release-in.is-global {
+  margin-top: clamp(16px, 2.4vw, 24px);
+  background:
+    radial-gradient(ellipse 50% 118% at 5% 10%, rgba(198, 214, 240, 0.85), rgba(198, 214, 240, 0) 72%),
+    radial-gradient(ellipse 58% 128% at 97% 94%, rgba(222, 190, 208, 0.46), rgba(222, 190, 208, 0) 70%),
+    linear-gradient(118deg, #FAF9FD 0%, #EEF1FA 54%, #F5EAF0 100%);
+  border-color: rgba(110, 126, 180, 0.20);
+  box-shadow: 0 18px 46px rgba(76, 88, 132, 0.11);
+}
+
+.release-in.is-global .release-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  line-height: 1.7;
+}
+
+.release-listen.is-global {
+  background: linear-gradient(135deg, #92A0E6 0%, #7383D2 100%);
+  box-shadow: 0 10px 26px rgba(88, 104, 190, 0.28);
+}
+.release-listen.is-global:hover,
+.release-listen.is-global:focus-visible {
+  box-shadow: 0 14px 30px rgba(88, 104, 190, 0.34);
+}
+
+@media (max-width: 760px) {
+  .release-in.is-global .release-label { font-size: 0.6rem; letter-spacing: 0.13em; }
+}
