@@ -77,13 +77,15 @@ favicon.svg  사이트 아이콘
 
 세 버튼은 `.listen-row` / `.listen-btn`(styles.css, ost는 자체 인라인 스타일) 하나로 그리고, 420px 이하에서는 3열 그리드로 한 줄에 들어갑니다. 홈 쇼케이스 · 영문 홈 · OST 감상실 · JP/中文 리더 상단과 1화 끝 · EN 리더 플레이어 · `audio-hold.js` 상단 띠배너가 모두 이 링크를 씁니다.
 
-## 글로벌 에디션 《The Cheese Thief (Global Edition)》 (2026-12-17)
+## 글로벌 에디션 《The Cheese Thief (Global Edition)》 (2026-12-18 출시)
 
-14트랙 글로벌 에디션(12개국어 13곡 + Club Instrumental)의 DistroKid HyperFollow Pre-save 링크를 국문·영문 홈 발매 쇼케이스에 추가했습니다.
+14트랙 글로벌 에디션(12개국어 13곡 + Club Instrumental)이 2026-12-17 Spotify · Apple Music에 정식 출시됐습니다. 국문·영문 홈 발매 쇼케이스(`.release-in.is-global`)의 Pre-save 버튼을 실제 앨범 직통 링크로 바꾸고 `OUT NOW`로 표기했습니다.
 
-- HyperFollow (Spotify Pre-save) — `https://distrokid.com/hyperfollow/gloriaglory/the-cheese-thief-global-edition`
+- Spotify — `https://open.spotify.com/album/2YtZna6CdBEcjAvmbM5ktQ` (14 Tracks, 27분 54초)
+- Apple Music — 한국어 페이지는 `/kr/album/the-cheese-thief-global-edition/6848524533`, 그 밖의 언어 페이지는 `https://music.apple.com/album/6848524533`(스토어 자동 이동)
+- HyperFollow (출시 전 Pre-save용, 지금은 링크하지 않음) — `https://distrokid.com/hyperfollow/gloriaglory/the-cheese-thief-global-edition`
 - 앨범 자켓 — `images/album-global-edition.jpg` (시안 E2, 760×760)
-- 국문·영문 홈의 `.release-in.is-global` 카드(제목 `#release-global-title`, 버튼 `.release-listen.is-global`), 스타일은 `styles.css` 맨 끝
+- 국문·영문 홈의 `.release-in.is-global` 카드(제목 `#release-global-title`) 안에 `.listen-row.is-wide`(Spotify·Apple Music 2버튼), 스타일은 `styles.css` 맨 끝(420px 이하 2열)
 
 ## 일본어 · 중국어 리더 (2026-12-16)
 

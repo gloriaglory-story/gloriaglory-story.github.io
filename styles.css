@@ -1783,7 +1783,7 @@ a.btn-taste { text-decoration: none; }
 
 /* ============================================================
    글로벌 에디션 《The Cheese Thief (Global Edition)》 쇼케이스
-   (2026-12-17 — DistroKid HyperFollow Pre-save 링크)
+   (2026-12-18 — Spotify · Apple Music 정식 출시 반영)
    ============================================================ */
 
 .release-in.is-global {
@@ -1802,6 +1802,8 @@ a.btn-taste { text-decoration: none; }
   line-height: 1.7;
 }
 
+.release-in.is-global .listen-row { margin-top: 0; }
+
 .release-listen.is-global {
   background: linear-gradient(135deg, #92A0E6 0%, #7383D2 100%);
   box-shadow: 0 10px 26px rgba(88, 104, 190, 0.28);
@@ -1813,4 +1815,8 @@ a.btn-taste { text-decoration: none; }
 
 @media (max-width: 760px) {
   .release-in.is-global .release-label { font-size: 0.6rem; letter-spacing: 0.13em; }
+}
+
+@media (max-width: 420px) {
+  .release-in.is-global .listen-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
