@@ -1886,6 +1886,7 @@ a.btn-taste { text-decoration: none; }
   line-height: 1.42;
   letter-spacing: -0.01em;
   color: #452F27;
+  word-break: keep-all;
 }
 
 .full-video-go {
