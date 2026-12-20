@@ -77,6 +77,15 @@ favicon.svg  사이트 아이콘
 
 세 버튼은 `.listen-row` / `.listen-btn`(styles.css, ost는 자체 인라인 스타일) 하나로 그리고, 420px 이하에서는 3열 그리드로 한 줄에 들어갑니다. 홈 쇼케이스 · 영문 홈 · OST 감상실 · JP/中文 리더 상단과 1화 끝 · EN 리더 플레이어 · `audio-hold.js` 상단 띠배너가 모두 이 링크를 씁니다.
 
+## 정규 1집 1시간 풀 영상 — YouTube (2026-12-20)
+
+《치즈도둑을 찾습니다》 정규 1집 10곡을 이어 듣는 1시간(1:00:08) 풀 플레이리스트 영상을 유튜브에 공개해 작가 홈 곳곳에 연결했습니다.
+
+- 영상 — `https://youtu.be/i2YbD3NBjVQ` (채널 `@gloriaglory-story`, 제목 《치즈도둑을 찾습니다》 OST 전곡 1시간 듣기 | Finding the Cheese Thief 1 Hour Playlist | GloriaGlory)
+- 국문 홈 `index.html` · 영문 홈 `en/index.html` — 정규 1집 발매 쇼케이스(`.release-body`)의 3대 음원 버튼 아래에 `.full-video` 카드(빨간 재생 버튼 + `YOUTUBE FULL PLAYLIST · 1:00:08`), 스타일은 `styles.css` 맨 끝
+- OST 감상실 `ost/index.html` — 히어로의 `정규 1집 정식 발매` 박스(`.hero-release`) 안에 같은 `.full-video` 카드(인라인 스타일, `max-width:520px`)
+- 상단 띠배너 `audio-hold.js` — 스트림 링크 3개 옆에 `▶ 1시간 풀 영상` 빨간 알약 링크 추가(14개 페이지 공통, `audio-hold.js?v=6`)
+
 ## 글로벌 에디션 《The Cheese Thief (Global Edition)》 (2026-12-18 출시)
 
 14트랙 글로벌 에디션(12개국어 13곡 + Club Instrumental)이 2026-12-17 Spotify · Apple Music에 정식 출시됐습니다. 국문·영문 홈 발매 쇼케이스(`.release-in.is-global`)의 Pre-save 버튼을 실제 앨범 직통 링크로 바꾸고 `OUT NOW`로 표기했습니다.

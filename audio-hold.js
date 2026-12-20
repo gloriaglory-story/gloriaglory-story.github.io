@@ -48,6 +48,13 @@
       STREAM_LINKS[s].name + "</a>";
   }
 
+  /* 《치즈도둑을 찾습니다》 정규 1집 1시간 풀 영상 (YouTube · 2026-12-20 공개) */
+  var FULL_VIDEO_URL = "https://youtu.be/i2YbD3NBjVQ";
+  var FULL_VIDEO_HTML =
+    '<a class="audio-hold-link is-fullvideo" href="' + FULL_VIDEO_URL + '" target="_blank" rel="noopener">' +
+    '<span class="audio-hold-play" aria-hidden="true">▶</span>' +
+    tr("1시간 풀 영상", "1-Hour Full Video", "1時間フル動画", "1小时完整版") + "</a>";
+
   var BANNER_HTML =
     '<div class="audio-hold" role="status" aria-live="polite">' +
       '<div class="audio-hold-in">' +
@@ -66,7 +73,7 @@
               "可在三个平台立即收听") +
           "</span>" +
         "</p>" +
-        '<span class="audio-hold-links">' + STREAM_HTML + "</span>" +
+        '<span class="audio-hold-links">' + STREAM_HTML + FULL_VIDEO_HTML + "</span>" +
       "</div>" +
     "</div>";
 
@@ -92,7 +99,10 @@
     ".audio-hold-link.is-apple .audio-hold-dot{background:#FA243C}",
     ".audio-hold-link.is-youtube{color:#B3261E;background:#FDEDEC;border-color:rgba(255,0,0,.22)}",
     ".audio-hold-link.is-youtube .audio-hold-dot{background:#FF0000}",
+    ".audio-hold-link.is-fullvideo{color:#FFF;background:linear-gradient(135deg,#E5534B,#CF3A32);border-color:#BF3129;box-shadow:0 2px 8px rgba(198,40,40,.26)}",
+    ".audio-hold-play{font-size:8px;line-height:1}",
     ".audio-hold-link:hover,.audio-hold-link:focus-visible{filter:brightness(.97);box-shadow:0 2px 6px rgba(120,86,55,.14)}",
+    ".audio-hold-link.is-fullvideo:hover,.audio-hold-link.is-fullvideo:focus-visible{filter:brightness(1.05);box-shadow:0 3px 10px rgba(198,40,40,.32)}",
     /* 목록 한 줄 전체가 버튼인 경우(.tr-btn/.track-btn)는 글자를 살리고 재생 아이콘만 흐리게 */
     "html.audio-hold-on .tr-btn,html.audio-hold-on .track-btn{cursor:default;pointer-events:none}",
     "html.audio-hold-on .tr-btn i,html.audio-hold-on .track-btn i{opacity:.28;filter:grayscale(1)}",

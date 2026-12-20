@@ -1820,3 +1820,94 @@ a.btn-taste { text-decoration: none; }
 @media (max-width: 420px) {
   .release-in.is-global .listen-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ============================================================
+   정규 1집 1시간 풀 플레이리스트 (YouTube · 2026-12-20)
+   《치즈도둑을 찾습니다》 OST 전곡 1시간 풀 영상 직통 링크
+   — 발매 쇼케이스와 OST 감상실에서 가장 눈에 띄는 유튜브 버튼
+   ============================================================ */
+
+.full-video {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 15px 9px 11px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #FFF8F4 0%, #FDECE7 100%);
+  border: 1px solid rgba(255, 0, 0, 0.22);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.08);
+  color: #4A322A;
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.full-video:hover,
+.full-video:focus-visible {
+  transform: translateY(-2px);
+  background: linear-gradient(120deg, #FFF9F6 0%, #FCE3DC 100%);
+  box-shadow: 0 12px 26px rgba(255, 0, 0, 0.14);
+}
+
+.full-video-play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FF0000;
+  box-shadow: 0 5px 12px rgba(255, 0, 0, 0.28);
+}
+.full-video-play svg {
+  width: 17px;
+  height: 17px;
+  margin-left: 2px;
+  fill: #FFFFFF;
+}
+
+.full-video-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.full-video-kicker {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  color: #B3261E;
+}
+.full-video-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: #452F27;
+}
+
+.full-video-go {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #B3261E;
+  white-space: nowrap;
+}
+.full-video-go::after { content: " ↗"; opacity: 0.55; }
+
+.full-video:hover .full-video-go,
+.full-video:focus-visible .full-video-go { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .full-video { gap: 10px; padding: 9px 12px 9px 10px; border-radius: 14px; }
+  .full-video-play { width: 34px; height: 34px; }
+  .full-video-play svg { width: 14px; height: 14px; }
+  .full-video-kicker { font-size: 0.58rem; letter-spacing: 0.12em; }
+  .full-video-title { font-size: 0.8rem; }
+  .full-video-go { display: none; }
+}
