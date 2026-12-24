@@ -143,7 +143,7 @@
             "</span>" +
             '<span class="news-toggle" aria-hidden="true">+</span>' +
           "</button>" +
-          '<div class="news-detail" id="' + esc(detailId) + '"' + (hasDetail ? "" : " hidden") + ">" +
+          '<div class="news-detail" id="' + esc(detailId) + '" hidden>' +
             '<div class="news-detail-inner">' +
               '<p class="sr-only">' + esc(it.date) + " · " + esc(catLabel(it.category)) + "</p>" +
               bodyHTML(it.body) +
