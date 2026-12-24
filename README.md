@@ -114,6 +114,15 @@ favicon.svg  사이트 아이콘
 - 1탄 《크림 고양이 버터의 하루》 (Butter the Cream Kitten) — `https://line.me/S/sticker/38648066`
 - 2탄 《까미와 만두》 (Kkami and Mandu: Tough Guy and Chick) — `https://line.me/S/sticker/38785389`
 
+## 소식 게시판 `news.html` (2026-12-24)
+
+최신 소식은 대문의 **최근 소식**(최신 3건)에, 오래된 소식은 `news.html` 게시판에 날짜순으로 쌓입니다.
+
+- `news-data.js` — 소식 데이터(`window.GLORIA_NEWS`, `window.GLORIA_NEWS_META`). 새 소식은 배열 맨 위에 한 항목씩 추가합니다.
+- `news.js` — 날짜 최신순 정렬, 분류 필터(`전체`·`음원`·`웹소설·출판`·`비하인드·공지`), 아코디언 상세, 대문 최신 3건 렌더, `news.html#id` 해시로 바로 열기.
+- `news.css` — 소식 게시판·대문 미리보기 스타일. 상단 내비게이션(`.topbar`·`.topnav`) 스타일은 `styles.css` 맨 끝.
+- `index.html` — 상단 내비게이션에 `소식` 메뉴, `#news` 최근 소식 섹션과 `전체 소식 보기 →` 링크 추가. `styles.css?v=28`.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

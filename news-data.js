@@ -1,0 +1,289 @@
+/* ============================================================================
+   news-data.js — 글로리아글로리 작가 홈 소식 데이터
+   ----------------------------------------------------------------------------
+   새 소식은 배열 맨 위에 한 항목씩 추가하면 됩니다. (화면은 날짜 최신순 자동 정렬)
+   항목 형식:
+     {
+       id: "2026-12-31-example",          // 고유 id (URL 뒤 #id 로 바로 열기)
+       date: "2026-12-31",                // YYYY-MM-DD
+       category: "music" | "book" | "notice",
+       title: "제목",
+       summary: "한두 줄 요약",
+       body: ["첫 문단", "둘째 문단"],
+       links: [{ label: "보기", url: "https://..." }]   // 선택
+     }
+   카테고리: music = 음원 · book = 웹소설·출판 · notice = 비하인드·공지
+   ========================================================================== */
+window.GLORIA_NEWS_META = {
+  updated: "2026-12-24",
+  categories: [
+    { id: "all", label: "전체" },
+    { id: "music", label: "음원" },
+    { id: "book", label: "웹소설·출판" },
+    { id: "notice", label: "비하인드·공지" }
+  ]
+};
+
+window.GLORIA_NEWS = [
+  {
+    id: "2026-12-24-youtube-official-artist-channel",
+    date: "2026-12-24",
+    category: "music",
+    title: "YouTube 공식 아티스트 채널, GloriaGlory ♪ 배지가 붙었습니다",
+    summary: "유튜브 채널이 공식 아티스트 채널로 승인돼, 채널 이름 옆에 ♪ 배지와 ‘발표곡’ 탭이 열렸습니다.",
+    body: [
+      "12월 22일 밤 소유권을 신청한 지 이틀 만인 12월 24일 오후, @gloriaglory-story 유튜브 채널이 공식 아티스트 채널(Official Artist Channel)로 승인됐습니다. 채널 이름이 GloriaGlory ♪로 바뀌고 이름 옆에 음표 배지가 붙었습니다.",
+      "새로 열린 ‘발표곡’ 탭에는 《The Cheese Thief (Global Edition)》 14곡과 정규 1집 《치즈도둑을 찾습니다》가 한 채널에 모여 있습니다. 정규 1집 전곡 1시간 풀 영상도 이 채널에서 이어서 보실 수 있습니다.",
+      "공식 아티스트 채널 기능은 무료이며, 영상을 보는 계정과 따로 관리하면 됩니다."
+    ],
+    links: [
+      { label: "YouTube 채널 보기", url: "https://www.youtube.com/@gloriaglory-story" }
+    ]
+  },
+  {
+    id: "2026-12-23-apple-music-for-artists",
+    date: "2026-12-23",
+    category: "music",
+    title: "Apple Music for Artists, GloriaGlory 소유권 신청을 접수했습니다",
+    summary: "애플뮤직 아티스트 관리 도구에 GloriaGlory의 소유권을 신청하고 접수 확인 메일을 받았습니다.",
+    body: [
+      "12월 23일 Apple Music for Artists에서 아티스트 GloriaGlory의 소유권을 신청했습니다. 정규 1집 《치즈도둑을 찾습니다》를 기준 앨범으로 고르고, 공식 웹사이트와 SNS 채널 정보를 함께 넣었습니다.",
+      "접수 확인 메일을 받았고, 검토와 승인까지는 며칠에서 2주가량 걸린다고 안내돼 있습니다.",
+      "승인이 나면 아티스트 프로필 사진과 소개를 다듬어, 애플뮤직에서도 더 정돈된 아티스트 페이지를 보여 드릴 계획입니다."
+    ],
+    links: [
+      { label: "Apple Music 아티스트 페이지", url: "https://music.apple.com/kr/artist/gloriaglory/6847451644" }
+    ]
+  },
+  {
+    id: "2026-12-21-postype-chapter2-complete",
+    date: "2026-12-21",
+    category: "book",
+    title: "포스타입 Chapter 2, 일곱 작품 모두 완결",
+    summary: "《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》부터 7탄까지, Chapter 2의 일곱 작품이 모두 6화로 완결됐습니다.",
+    body: [
+      "12월 19일 《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》와 《택배가 바뀌었습니다》, 20일 《밤 열한 시, 동대표님의 은밀한 츄르》, 21일 《회의실 비는 시간은 십이 시 삼십 분입니다》·《액자집 사장님은 제 졸업작품을 팔지 않습니다》·《동아리 합주는 밤 열 시에 끝납니다》·《새벽 네 시, 삼각김밥은 두 개 남습니다》가 각각 6화로 완결됐습니다.",
+      "모든 작품이 1~3화 무료, 4~5화 200P, 스페셜 번외 3부작 800P 구성입니다.",
+      "4~7탄에는 16:9 파스텔 수채화 삽화를 작품마다 7장씩, 모두 28장과 작가의 말을 실었습니다."
+    ],
+    links: [
+      { label: "포스타입 채널", url: "https://www.postype.com/@gloriaglory-story" }
+    ]
+  },
+  {
+    id: "2026-12-20-one-hour-full-video",
+    date: "2026-12-20",
+    category: "music",
+    title: "정규 1집 《치즈도둑을 찾습니다》 1시간 풀 영상 공개",
+    summary: "10곡을 끊김 없이 이어 듣는 60분 08초 풀 플레이리스트 영상을 유튜브에 올렸습니다.",
+    body: [
+      "《치즈도둑을 찾습니다》 정규 1집 10곡을 한 번에 이어 듣는 1시간(60분 08초) 풀 플레이리스트 영상을 유튜브에 공개했습니다.",
+      "작가 홈 맨 위 발매 쇼케이스와 OST 감상실, 모든 페이지 위쪽의 발매 배너에서도 바로 갈 수 있습니다."
+    ],
+    links: [
+      { label: "유튜브에서 보기", url: "https://youtu.be/i2YbD3NBjVQ" }
+    ]
+  },
+  {
+    id: "2026-12-20-upaper-ebook-isbn",
+    date: "2026-12-20",
+    category: "book",
+    title: "유페이퍼 전자책, ISBN 979-11-444-6789-7 발급",
+    summary: "《치즈도둑을 찾습니다》 소장판(본편 5화·번외 3부·컬러 삽화 9장)이 ISBN을 받고 유페이퍼에 판매 신청을 마쳤습니다.",
+    body: [
+      "ISBN 979-11-444-6789-7이 발급돼 판권 정보를 저장하고 판매 신청을 제출했습니다. 지금은 승인을 기다리는 단계이며, 판매일은 2027년 1월 6일, 정가는 2,000원입니다.",
+      "본편 5화에 번외 3부, 컬러 삽화 9장을 담은 소장판입니다. 책소개에 단편임을 먼저 밝혔습니다.",
+      "예스24·알라딘·교보문고·리디북스 등 제휴 서점 11곳에도 무료 제휴를 요청해 두었습니다."
+    ],
+    links: [
+      { label: "유페이퍼 채널", url: "https://gloriaglorystory.upaper.kr" }
+    ]
+  },
+  {
+    id: "2026-12-20-naver-challenge-league",
+    date: "2026-12-20",
+    category: "book",
+    title: "네이버 웹소설 챌린지리그에 《치즈도둑을 찾습니다》 1~3화 등록",
+    summary: "네이버 검색에서도 만날 수 있도록 무료 연재 지면인 챌린지리그에 1~3화를 올렸습니다.",
+    body: [
+      "네이버 웹소설 챌린지리그는 심사 없이 무료로 연재할 수 있는 지면입니다. 《치즈도둑을 찾습니다》 1~3화를 등록했습니다.",
+      "챌린지리그에는 본문 삽화 없이 글로만, 표지도 네이버 기본 표지로 올라갑니다. 작가가 그린 표지와 삽화는 포스타입과 전자책에서 보실 수 있습니다.",
+      "필명은 글로리아글로리, 태그는 로맨틱코미디·현대물·달달물·이웃사촌·코믹·일상물·힐링물입니다."
+    ],
+    links: []
+  },
+  {
+    id: "2026-12-19-amazon-kdp-the-cheese-thief",
+    date: "2026-12-19",
+    category: "book",
+    title: "아마존 KDP 영어판 《The Cheese Thief》 출간",
+    summary: "아마존 킨들 스토어에 영어판이 2.99달러로 올라갔습니다. ASIN은 B0HWWV3BVB입니다.",
+    body: [
+      "아마존 KDP에 등록한 영어판 《The Cheese Thief》가 12월 19일 정식으로 공개됐습니다. ASIN은 B0HWWV3BVB, 가격은 2.99달러입니다.",
+      "영어 완역 1~5화에 새로 번역한 스페셜 외전 3부, 작가의 말, OST 안내를 담았고 삽화 9장이 들어갑니다.",
+      "12월 21일에는 떡볶이와 치즈볼이 담긴 글로벌 에디션 원본 표지로 바뀐 것이 스토어에 반영됐습니다."
+    ],
+    links: [
+      { label: "아마존에서 보기", url: "https://www.amazon.com/dp/B0HWWV3BVB" }
+    ]
+  },
+  {
+    id: "2026-12-18-global-edition-14-tracks",
+    date: "2026-12-18",
+    category: "music",
+    title: "《The Cheese Thief (Global Edition)》 14트랙 공개",
+    summary: "12개국어 13곡과 클럽 연주곡 1곡, 모두 14트랙의 글로벌 에디션이 Spotify와 Apple Music에 공개됐습니다.",
+    body: [
+      "《치즈도둑을 찾습니다》를 12개국어로 새로 만들고 클럽 연주곡을 더한 14트랙 글로벌 에디션입니다. 27분 54초 분량입니다.",
+      "다음 날 Spotify for Artists의 아티스트 픽에 고정돼 프로필 맨 위에 걸려 있습니다."
+    ],
+    links: [
+      { label: "Spotify · 14 Tracks", url: "https://open.spotify.com/album/2YtZna6CdBEcjAvmbM5ktQ" },
+      { label: "Apple Music", url: "https://music.apple.com/kr/album/the-cheese-thief-global-edition/6848524533" }
+    ]
+  },
+  {
+    id: "2026-12-16-cheese-thief-ja-zh",
+    date: "2026-12-16",
+    category: "book",
+    title: "《치즈도둑을 찾습니다》 1화, 일본어·중국어로도 읽습니다",
+    summary: "1화를 일본어 《チーズ泥棒を探しています》와 중국어 《寻找芝士小偷》로 번역해 작가 홈에 올렸습니다.",
+    body: [
+      "작가 홈의 일본어 페이지와 중국어(간체) 페이지에서 《치즈도둑을 찾습니다》 1화를 원어로 읽을 수 있습니다.",
+      "페이지 위쪽의 KR·EN·JP·中文 버튼으로 언어를 오갈 수 있고, 1화 끝에는 정식 발매 음원과 영어 완역판 링크도 있습니다."
+    ],
+    links: [
+      { label: "일본어 1화 試し読み", url: "ja/cheese-thief.html" },
+      { label: "중국어 1화 试读", url: "zh/cheese-thief.html" }
+    ]
+  },
+  {
+    id: "2026-12-16-line-sticker-kkami-mandu",
+    date: "2026-12-16",
+    category: "notice",
+    title: "LINE 스티커 2탄 《까미와 만두》 판매 시작",
+    summary: "맹수인 척하는 도베르만 까미와 병아리 후드 만두의 리액션 스티커 8종이 LINE 스토어에 올라갔습니다.",
+    body: [
+      "《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》의 까미와 만두를 8종 LINE 스티커로 만들었습니다. 12월 16일 저녁 판매를 시작했습니다.",
+      "1탄 《크림 고양이 버터의 하루》와 같은 크리에이터로 묶여 있습니다."
+    ],
+    links: [
+      { label: "LINE 스토어에서 보기", url: "https://line.me/S/sticker/38785389" }
+    ]
+  },
+  {
+    id: "2026-12-15-cheese-thief-album-release",
+    date: "2026-12-15",
+    category: "music",
+    title: "정규 1집 《치즈도둑을 찾습니다》 정식 발매",
+    summary: "10트랙 정규 1집이 Spotify·Apple Music·YouTube Music에 공개됐고, 중국어 싱글 3트랙도 함께 나왔습니다.",
+    body: [
+      "정규 1집 《치즈도둑을 찾습니다》 10트랙(24분 42초)이 전 세계 정식 발매됐습니다. 1번 트랙이 타이틀곡 《치즈도둑을 찾습니다》, 4번 《별 하나 드립니다》는 서브타이틀입니다.",
+      "9번에는 영어 버전, 10번에는 일본어 버전이 실려 있습니다.",
+      "중국어 싱글 《寻找芝士小偷》 3트랙(수록곡·Instrumental·EDM Remix)도 함께 공개됐습니다."
+    ],
+    links: [
+      { label: "Spotify", url: "https://open.spotify.com/album/4rc7vZyZGjtYl3q9cOFrGh" },
+      { label: "Apple Music", url: "https://music.apple.com/kr/album/%EC%B9%98%EC%A6%88%EB%8F%84%EB%91%91%EC%9D%84-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4/6847511684" },
+      { label: "YouTube Music", url: "https://music.youtube.com/playlist?list=OLAK5uy_ko9ufkk5opPuJcc432eeHNSFqglKBeToU" }
+    ]
+  },
+  {
+    id: "2026-12-14-leash-episode-1-home",
+    date: "2026-12-14",
+    category: "book",
+    title: "작가 홈에 《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》 1화 공개",
+    summary: "비숑 만두와 도베르만 까미의 산책 메이트 로맨스. 1화 맛보기와 남주 서도현과의 톡방이 열렸습니다.",
+    body: [
+      "엘리베이터에서 개 짖는 소리로 싸운 앙숙 이웃 한봄(비숑 만두)과 187cm 냉미남 건축가 서도현(도베르만 까미)의 산책 메이트 로맨스입니다.",
+      "작가 홈 첫 카드에서 1화 맛보기를 읽고, 남주 가상 톡방에서 서도현과 이야기할 수 있습니다."
+    ],
+    links: [
+      { label: "포스타입 1화 전체 읽기", url: "https://www.postype.com/@gloriaglory-story/post/23860401" },
+      { label: "시리즈 보기", url: "https://www.postype.com/@gloriaglory-story/series/1727921" },
+      { label: "서도현 톡방", url: "talk/chat.html?c=seodohyun" }
+    ]
+  },
+  {
+    id: "2026-12-14-weinovel-author",
+    date: "2026-12-14",
+    category: "book",
+    title: "웨이노벨 연재작가로 합류했습니다",
+    summary: "웨이노벨 연재작가 승급과 함께 세 작품이 등재됐습니다.",
+    body: [
+      "12월 14일 웨이노벨 연재작가로 승급해 포스타입과 함께 두 번째 연재처가 생겼습니다.",
+      "공모전 출품작 《옆집 남자는 물을 매일 준다》 1~10화 완결을 비롯해 《치즈도둑을 찾습니다》, 《계약서에는 사랑이 없습니다》가 웨이노벨에 올라가 있습니다. 두 작품은 1~3화 무료 맛보기로 열려 있습니다."
+    ],
+    links: [
+      { label: "웨이노벨", url: "https://weinovel.com" }
+    ]
+  },
+  {
+    id: "2026-12-11-spinoff-album",
+    date: "2026-12-11",
+    category: "music",
+    title: "조연 스핀오프 앨범 — 7대 로맨스 중매쟁이 & 관찰자 어벤져스",
+    summary: "일곱 작품의 조연이 자기 시점으로 부른 스핀오프 7곡, 13분 19초를 한 앨범으로 묶었습니다.",
+    body: [
+      "동네떡볶이 사장님부터 코인빨래방 20년 단골 할머니, 12층 막내 유진, 대공성의 마사와 알렉산더까지 — 일곱 작품의 조연이 각자 자기 시점으로 부릅니다.",
+      "OST 감상실의 ‘조연 스핀오프 앨범’ 구역에서 일곱 곡을 이어 들을 수 있습니다."
+    ],
+    links: [
+      { label: "스핀오프 앨범 듣기", url: "ost/#spinoff" }
+    ]
+  },
+  {
+    id: "2026-12-11-line-sticker-butter",
+    date: "2026-12-11",
+    category: "notice",
+    title: "LINE 스티커 1탄 《크림 고양이 버터의 하루》 출시",
+    summary: "말랑통통 크림 고양이 버터의 리액션 스티커 8종이 LINE 스토어에 올라갔습니다.",
+    body: [
+      "크림색 아기 고양이 버터가 하루의 표정을 담은 8종 스티커입니다. 12월 11일 판매를 시작했습니다.",
+      "작가 홈 아래쪽 LINE 스티커 코너에서 1·2탄을 나란히 볼 수 있습니다."
+    ],
+    links: [
+      { label: "LINE 스토어에서 보기", url: "https://line.me/S/sticker/38648066" }
+    ]
+  },
+  {
+    id: "2026-12-10-ost-listening-room",
+    date: "2026-12-10",
+    category: "music",
+    title: "전 시리즈 OST 감상실이 열렸습니다",
+    summary: "일곱 작품의 공식 OST 69곡을 작품별로 골라 듣거나 이어서 들을 수 있는 OST 감상실입니다.",
+    body: [
+      "일곱 편 시리즈의 공식 OST 69곡을 한 곳에 모았습니다. 작품을 골라 들어도, 연속으로 이어 들어도 좋습니다.",
+      "작품 카드의 1화 맛보기 창에서도 그 작품의 OST를 바로 들을 수 있습니다."
+    ],
+    links: [
+      { label: "OST 감상실 열기", url: "ost/" }
+    ]
+  },
+  {
+    id: "2026-12-08-male-lead-talk-rooms",
+    date: "2026-12-08",
+    category: "notice",
+    title: "남주 가상 톡방 7명 완전체 공개",
+    summary: "한도윤·강현우·도재현·강민호·차우진·권도현·카엘리온, 일곱 남주와 대화하는 가상 톡방입니다.",
+    body: [
+      "작품 속 남주 일곱 명과 선택지를 골라가며 이야기를 나누는 톡방입니다.",
+      "인물마다 7턴의 대화와 3개의 선택지, 4종의 엔딩이 준비돼 있습니다."
+    ],
+    links: [
+      { label: "톡방 가기", url: "talk/" }
+    ]
+  },
+  {
+    id: "2026-12-07-site-open",
+    date: "2026-12-07",
+    category: "notice",
+    title: "글로리아글로리 작가 홈이 문을 열었습니다",
+    summary: "작품 모음과 1화 맛보기, 공식 OST를 한 곳에서 볼 수 있는 작가 홈입니다.",
+    body: [
+      "로맨스 & 코믹 웹소설 작가 글로리아글로리의 작가 홈입니다. 작품 카드에서 1화 맛보기를 읽고, 공식 OST를 함께 들을 수 있습니다.",
+      "오늘까지의 새 소식은 이 게시판에 날짜순으로 쌓여 갑니다."
+    ],
+    links: []
+  }
+];

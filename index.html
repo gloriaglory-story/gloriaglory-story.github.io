@@ -25,13 +25,28 @@ gtag('config', 'G-0PP29PP5Z4');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 <link rel="stylesheet" href="intl.css?v=3">
+<link rel="stylesheet" href="news.css?v=1">
 <meta name="google-site-verification" content="x23O4DvewONmX_IhXlbQchdG3dXNG8AffjbSj58xdL4" />
 <meta name="naver-site-verification" content="673391ab41e1513c17ad00d971319e83aba46ed2" />
 </head>
 <body>
 <a class="skip-link" href="#works">작품 모음으로 건너뛰기</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="topbar-row">
+      <a class="brand" href="./">글로리아글로리 <span>GloriaGlory</span></a>
+      <nav class="topnav" aria-label="주요 메뉴">
+        <a href="#works">작품</a>
+        <a href="ost/">OST 감상실</a>
+        <a href="talk/">톡방</a>
+        <a href="news.html">소식</a>
+      </nav>
+    </div>
+  </div>
+</div>
 
 <header class="hero">
   <nav class="lang-switch" aria-label="언어 선택">
@@ -340,6 +355,19 @@ gtag('config', 'G-0PP29PP5Z4');
     </div>
   </section>
 
+  <section id="news" class="section news-home" aria-labelledby="news-home-title">
+    <div class="news-home-in">
+      <div class="section-head">
+        <p class="eyebrow">News</p>
+        <h2 id="news-home-title">최근 소식</h2>
+        <p class="section-lead">새 음원과 새 이야기, 작가 홈의 작은 변화까지.</p>
+      </div>
+      <ol class="news-list home-news-list" id="home-news-list"></ol>
+      <p class="news-more"><a class="news-more-link" href="news.html">전체 소식 보기 <span aria-hidden="true">→</span></a></p>
+      <noscript><p class="news-noscript"><a href="news.html">전체 소식 보기 →</a></p></noscript>
+    </div>
+  </section>
+
   <section id="about" class="section about">
     <div class="about-inner">
       <div class="about-text">
@@ -360,7 +388,7 @@ gtag('config', 'G-0PP29PP5Z4');
 
 <footer class="site-foot">
   <p class="foot-name">글로리아글로리 <span>GloriaGlory</span></p>
-  <p class="foot-note">로맨스 &amp; 코믹 웹소설 · <a href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입 연재 중</a> · <a href="https://www.youtube.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">유튜브 OST · 쇼츠</a> · <a href="https://www.instagram.com/gloriaglory.story/" target="_blank" rel="noopener noreferrer">인스타그램</a> · <a href="ost/">OST 감상실</a></p>
+  <p class="foot-note">로맨스 &amp; 코믹 웹소설 · <a href="https://www.postype.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">포스타입 연재 중</a> · <a href="https://www.youtube.com/@gloriaglory-story" target="_blank" rel="noopener noreferrer">유튜브 OST · 쇼츠</a> · <a href="https://www.instagram.com/gloriaglory.story/" target="_blank" rel="noopener noreferrer">인스타그램</a> · <a href="ost/">OST 감상실</a> · <a href="news.html">소식</a></p>
   <p class="foot-copy">© 2026 GloriaGlory. All rights reserved.</p>
 </footer>
 
@@ -617,6 +645,8 @@ gtag('config', 'G-0PP29PP5Z4');
 </template>
 
 <script src="script.js" defer></script>
+<script src="news-data.js?v=1" defer></script>
+<script src="news.js?v=1" defer></script>
 <script src="audio-hold.js?v=6" defer></script>
 </body>
 </html>
