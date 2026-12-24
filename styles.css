@@ -1994,3 +1994,183 @@ a.btn-taste { text-decoration: none; }
   .topbar .brand span { display: none; }
   .topnav a { padding: 6px 9px; font-size: 0.76rem; }
 }
+
+/* ============================================================
+   Chapter 2 — 그림 없는 글 전용 1화 맛보기
+   ============================================================ */
+
+.chapter-head {
+  max-width: var(--maxw);
+  margin: 0 auto clamp(18px, 2.6vw, 26px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  text-align: left;
+}
+.chapter-head + .grid,
+.chapter-head + .text-works { margin-top: 0; }
+.works > .grid + .chapter-head {
+  margin-top: clamp(46px, 6vw, 76px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.chapter-tag {
+  flex: none;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #FBECDD;
+  color: var(--apricot-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.chapter-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  line-height: 1.5;
+  color: #3F2F26;
+  word-break: keep-all;
+}
+.chapter-lead {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+
+.text-works {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.text-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 12px;
+  background: linear-gradient(160deg, #FFFDFA 0%, #FDF4EA 100%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.text-card:hover,
+.text-card:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(227, 156, 114, 0.5);
+  box-shadow: var(--shadow-sm);
+}
+
+.text-open {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.text-open:focus-visible {
+  outline: 2px solid var(--apricot-deep);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.text-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+}
+.text-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F3D3B7 0%, #ECC09C 100%);
+  color: #7A4A33;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.text-who {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #9C6B4F;
+  word-break: keep-all;
+}
+
+.text-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #3F2F26;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.text-desc {
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.text-go {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(227, 156, 114, 0.55);
+  color: var(--apricot-ink);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.text-go span { transition: transform 0.25s ease; }
+.text-open:hover .text-go,
+.text-open:focus-visible .text-go {
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  border-color: transparent;
+  color: #FFF9F4;
+}
+.text-open:hover .text-go span { transform: translateX(3px); }
+
+.text-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 13px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(71, 55, 46, 0.1);
+}
+.text-links .btn-more { font-size: 0.76rem; padding: 3px 0; }
+
+@media (max-width: 640px) {
+  .text-works { grid-template-columns: 1fr; gap: 12px; }
+  .text-card { padding: 16px 17px 11px; border-radius: 16px; }
+  .chapter-head { gap: 3px 9px; }
+}

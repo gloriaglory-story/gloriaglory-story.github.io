@@ -26,6 +26,22 @@ window.GLORIA_NEWS_META = {
 
 window.GLORIA_NEWS = [
   {
+    id: "2026-12-24-home-chapter2-first-episode-preview",
+    date: "2026-12-24",
+    category: "book",
+    title: "작가 홈에 Chapter 2 일곱 작품 1화 맛보기가 올라왔습니다",
+    summary: "《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》부터 《새벽 네 시, 삼각김밥은 두 개 남습니다》까지 — Chapter 2 일곱 작품을 표지·삽화 없이 글만으로 먼저 만나 보세요.",
+    body: [
+      "작가 홈 ‘작품 모음’에 Chapter 2 구역이 문을 열었습니다. 1탄 《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》부터 7탄 《새벽 네 시, 삼각김밥은 두 개 남습니다》까지 일곱 작품 모두 1화 전문을 1화 맛보기로 읽을 수 있습니다.",
+      "Chapter 2는 그림 없이 글만으로 담았습니다. 카드에서 ‘1화 맛보기’를 누르면 본문이 열리고, 아래 링크로 포스타입의 1화와 시리즈로 바로 이어집니다.",
+      "Chapter 1 일곱 편의 표지 카드와 공식 OST 맛보기는 그대로 남아 있습니다."
+    ],
+    links: [
+      { label: "Chapter 2 맛보기 보기", url: "https://gloriaglory-story.github.io/#chapter-2" },
+      { label: "포스타입 채널", url: "https://www.postype.com/@gloriaglory-story" }
+    ]
+  },
+  {
     id: "2026-12-24-youtube-official-artist-channel",
     date: "2026-12-24",
     category: "music",
