@@ -134,6 +134,22 @@ favicon.svg  사이트 아이콘
 - 원본 43장(처음 41장 + 치즈도둑 생쥐 2장) 백업과 1탄/2탄+ 배분표: 워크스페이스 `downloads/haedeun_stickers_41_backup/`(`originals/`, `manifest.md`). 보류분 중 `곰돌이는` 계열 3장(#22·#26·#37)은 `곰` 글자 패치 보정 뒤 공개.
 - `index.html` — LINE 스티커 아래 `.freebie-banner` 배너(`styles.css?v=30`)와 푸터 `무료 스티커` 링크, `news-data.js`의 `2026-12-27-sticker-room-open` 소식(`homeUrl: "stickers.html"`).
 
+## 오디오드라마 1화 — 한·중·일·영 4개국어 (2026-12-27)
+
+《치즈도둑을 찾습니다》 오디오드라마 1화를 유튜브 채널 GloriaGlory(`@gloriaglory-story`)에서 4개국어로 공개했습니다. 한국어 1화는 2026-12-20, 中文·日本語·English 1화는 2026-12-26 밤에 올라왔습니다. (한국어 2화 `DyM55rKNnXc`도 있음)
+
+| 언어 | 유튜브 제목 | URL | 길이 | 공개일 |
+|---|---|---|---|---|
+| 한국어 (KR) | 《치즈도둑을 찾습니다》 오디오드라마 1화 \| The Cheese Thief \| 글로리아글로리 | https://www.youtube.com/watch?v=octvTeRmjPo | 2:50 | 2026-12-20 |
+| 中文 (ZH) | 寻找奶酪小偷 \| 广播剧第1集 《치즈도둑을 찾습니다》 | https://www.youtube.com/watch?v=H88AXzFf6dY | 3:11 | 2026-12-26 |
+| 日本語 (JP) | チーズ泥棒を探しています \| オーディオドラマ第1話 《치즈도둑을 찾습니다》 | https://www.youtube.com/watch?v=6Yu7o8YiAK8 | 2:35 | 2026-12-26 |
+| English (EN) | Finding the Cheese Thief \| Audio Drama Episode 1 《치즈도둑을 찾습니다》 | https://www.youtube.com/watch?v=x1K0HUEo3ow | 3:59 | 2026-12-26 |
+
+- `index.html` — 정규 1집 쇼케이스(`.release`) 바로 아래 `#audio-drama` 섹션(4개 언어 `.ad-card`, `styles.css?v=31`), 푸터 `🎧 오디오드라마 1화` 링크. `styles.css` 끝에 `.audio-drama`·`.ad-grid`·`.ad-card`·`.ad-inline` 스타일 추가.
+- `en/index.html` — 같은 4개 언어 섹션(English 카드 먼저, `styles.css?v=28`).
+- `ja/cheese-thief.html` · `zh/cheese-thief.html` · `en/cheese-thief.html` — OST 플레이어 아래에 각 언어 1화 `.ad-inline` 링크, ja·zh는 1화 끝 `.ep-actions`에도 `ep-btn` 추가(`styles.css?v=24`). `intl.css`의 `@media (min-width: 620px) .ep-actions`에 `flex-wrap: wrap` 추가(`intl.css?v=4`) — 버튼 3개일 때 버튼이 좁게 찌그러지던 문제 수정.
+- `news-data.js` — 맨 위에 `2026-12-27-audio-drama-ep1-4-languages` 소식(`homeUrl: "#audio-drama"`, 4개 언어 링크).
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

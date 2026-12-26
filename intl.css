@@ -355,7 +355,7 @@ html[lang="zh-Hans"] .rel-cta { font-family: var(--rl-sans); }
 }
 
 @media (min-width: 620px) {
-  .ep-actions { flex-direction: row; align-items: stretch; }
+  .ep-actions { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
   .ep-btn { flex: 1 1 0; min-width: 0; }
 }
 

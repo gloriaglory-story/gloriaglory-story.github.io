@@ -27,6 +27,25 @@ window.GLORIA_NEWS_META = {
 
 window.GLORIA_NEWS = [
   {
+    id: "2026-12-27-audio-drama-ep1-4-languages",
+    date: "2026-12-27",
+    category: "notice",
+    title: "🎧 《치즈도둑을 찾습니다》 오디오드라마 1화 — 한국어·중국어·일본어·영어 4개국어 공개",
+    summary: "12월 26일 중국어·일본어·영어 1화가 유튜브에 올라와, 12월 20일 공개된 한국어 1화와 함께 4개국어 오디오드라마 1화가 모두 모였습니다. 작가 홈에도 바로 듣기 섹션을 열었습니다.",
+    homeUrl: "#audio-drama",
+    body: [
+      "《치즈도둑을 찾습니다》 오디오드라마 1화가 한국어·중국어·일본어·영어 네 가지 언어로 유튜브 채널 GloriaGlory에 공개됐습니다. 한국어 1화는 12월 20일에, 중국어 《寻找奶酪小偷》·일본어 《チーズ泥棒を探しています》·영어 《Finding the Cheese Thief》 1화는 12월 26일에 올라왔습니다.",
+      "작가 홈 상단 ‘🎧 오디오드라마 1화 듣기’ 섹션에서 네 언어 1화를 한 번에 고르고 바로 들으실 수 있습니다. 한국어 1화(2분 50초), 중국어 1화(3분 11초), 일본어 1화(2분 35초), 영어 1화(3분 59초).",
+      "한국어 오디오드라마 2화도 유튜브에 이어서 올라와 있습니다."
+    ],
+    links: [
+      { label: "🇰🇷 한국어 오디오드라마 1화", url: "https://www.youtube.com/watch?v=octvTeRmjPo" },
+      { label: "🇨🇳 中文 广播剧 第1集", url: "https://www.youtube.com/watch?v=H88AXzFf6dY" },
+      { label: "🇯🇵 日本語 オーディオドラマ第1話", url: "https://www.youtube.com/watch?v=6Yu7o8YiAk8" },
+      { label: "🇬🇧 English Audio Drama Episode 1", url: "https://www.youtube.com/watch?v=x1K0HUEo3ow" }
+    ]
+  },
+  {
     id: "2026-12-27-sticker-room-open",
     date: "2026-12-27",
     category: "notice",

@@ -2196,3 +2196,239 @@ a.btn-taste { text-decoration: none; }
 }
 .freebie-banner .ost-banner-text small { color: #6F825F; }
 .freebie-banner .ost-banner-arrow { color: #8A5A3C; font-weight: 700; }
+
+/* ============================================================
+   오디오드라마 1화 — 한·중·일·영 4개국어 (YouTube)
+   index.html · en/index.html (4언어 카드) / ja·zh·en cheese-thief.html (.ad-inline)
+   ============================================================ */
+
+.audio-drama {
+  padding: clamp(16px, 2.6vw, 30px) clamp(20px, 5vw, 48px) clamp(56px, 9vw, 90px);
+  background: var(--cream);
+}
+.audio-drama-in { max-width: var(--maxw); margin: 0 auto; }
+.audio-drama .section-head { margin-bottom: clamp(22px, 3.4vw, 34px); }
+.audio-drama .section-lead { word-break: keep-all; }
+
+.ad-h2-lang {
+  display: inline-block;
+  margin-left: 4px;
+  font-family: var(--sans);
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--apricot-ink);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ad-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 16px);
+}
+.ad-grid > li { display: flex; }
+@media (min-width: 900px) {
+  .ad-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ad-card {
+  --ad-tint: rgba(244, 199, 161, 0.7);
+  --ad-ink: #A3562F;
+  --ad-chip: #FBE6D4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 15px 16px 13px;
+  border-radius: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 100% 0%, var(--ad-tint), rgba(255, 255, 255, 0) 64%),
+    linear-gradient(150deg, #FFFCF8 0%, #FCF0E4 100%);
+  border: 1px solid rgba(180, 105, 74, 0.16);
+  box-shadow: 0 10px 24px rgba(120, 88, 62, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.ad-card.is-kr { --ad-tint: rgba(244, 199, 161, 0.78); --ad-ink: #A3562F; --ad-chip: #FBE6D4; }
+.ad-card.is-zh { --ad-tint: rgba(226, 168, 168, 0.66); --ad-ink: #A2506A; --ad-chip: #FAE1E3; }
+.ad-card.is-ja { --ad-tint: rgba(169, 188, 161, 0.66); --ad-ink: #5B7453; --ad-chip: #E5EDDD; }
+.ad-card.is-en { --ad-tint: rgba(190, 176, 214, 0.58); --ad-ink: #6A5280; --ad-chip: #ECE5F2; }
+
+.ad-card:hover,
+.ad-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(180, 105, 74, 0.42);
+  box-shadow: 0 16px 34px rgba(120, 88, 62, 0.16);
+}
+
+.ad-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ad-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ad-chip);
+  color: var(--ad-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.ad-lang small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; opacity: 0.72; }
+.ad-play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FF0000;
+  box-shadow: 0 5px 12px rgba(255, 0, 0, 0.24);
+  transition: transform 0.2s ease;
+}
+.ad-play svg { width: 14px; height: 14px; margin-left: 2px; fill: #FFFFFF; }
+.ad-card:hover .ad-play,
+.ad-card:focus-visible .ad-play { transform: scale(1.08); }
+
+.ad-title {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(0.96rem, 2.3vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: #3F2F26;
+  word-break: keep-all;
+}
+.ad-title:lang(ja),
+.ad-title:lang(zh-Hans) {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif SC", "Songti SC", "SimSun", "Gowun Batang", serif;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.ad-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.ad-sub:lang(ja),
+.ad-sub:lang(zh-Hans) { word-break: normal; overflow-wrap: anywhere; }
+.ad-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.ad-time {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(71, 55, 46, 0.1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ad-go { margin-left: auto; font-weight: 700; color: var(--ad-ink); white-space: nowrap; }
+.ad-go::after { content: " ↗"; opacity: 0.7; }
+
+.ad-note {
+  margin: clamp(14px, 2vw, 20px) 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.ad-note a { color: var(--apricot-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+body.en .ad-title { font-family: var(--en-serif); font-weight: 600; font-size: clamp(0.96rem, 2.3vw, 1.06rem); }
+body.en .ad-title:lang(ko) { font-family: "Gowun Batang", "Nanum Myeongjo", serif; }
+body.en .ad-title:lang(ja),
+body.en .ad-title:lang(zh-Hans) { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif SC", "Songti SC", "SimSun", serif; }
+
+@media (max-width: 480px) {
+  .ad-card { padding: 13px 13px 11px; border-radius: 16px; }
+  .ad-lang { padding: 2px 8px; font-size: 0.68rem; }
+  .ad-play { width: 30px; height: 30px; }
+  .ad-play svg { width: 12px; height: 12px; }
+  .ad-meta { flex-wrap: wrap; row-gap: 2px; }
+  .ad-go { margin-left: 0; }
+}
+
+/* ---------- 리더 페이지(ja · zh · en cheese-thief) 상단 링크 ---------- */
+
+.ad-inline {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+  padding: 10px 14px 10px 11px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #FFF8F4 0%, #FDECE7 100%);
+  border: 1px solid rgba(255, 0, 0, 0.22);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.08);
+  color: #4A322A;
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.ad-inline:hover,
+.ad-inline:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 0, 0, 0.14);
+}
+.ad-inline-play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FF0000;
+  box-shadow: 0 5px 12px rgba(255, 0, 0, 0.26);
+}
+.ad-inline-play svg { width: 15px; height: 15px; margin-left: 2px; fill: #FFFFFF; }
+.ad-inline-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ad-inline-body small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: #B3261E;
+}
+.ad-inline-body strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #452F27;
+  word-break: keep-all;
+}
+.ad-inline-go {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #B3261E;
+  white-space: nowrap;
+}
+.ad-inline-go::after { content: " ↗"; opacity: 0.55; }
+@media (max-width: 520px) {
+  .ad-inline { padding: 9px 12px 9px 10px; gap: 9px; }
+  .ad-inline-play { width: 32px; height: 32px; }
+  .ad-inline-go { display: none; }
+}
