@@ -77,9 +77,10 @@
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var p = dateParts(it.date);
+      var homeHref = it.homeUrl ? it.homeUrl : ("news.html#" + it.id);
       html +=
         '<li class="news-item is-compact">' +
-          '<a class="home-news-link" href="news.html#' + esc(it.id) + '">' +
+          '<a class="home-news-link" href="' + esc(homeHref) + '">' +
             '<span class="news-date" aria-hidden="true">' +
               '<span class="d-day">' + pad2(p.m) + "." + pad2(p.d) + "</span>" +
               '<span class="d-ym">' + p.y + " · " + p.dow + "</span>" +

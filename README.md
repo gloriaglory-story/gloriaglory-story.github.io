@@ -123,6 +123,16 @@ favicon.svg  사이트 아이콘
 - `news.css` — 소식 게시판·대문 미리보기 스타일. 상단 내비게이션(`.topbar`·`.topnav`) 스타일은 `styles.css` 맨 끝.
 - `index.html` — 상단 내비게이션에 `소식` 메뉴, `#news` 최근 소식 섹션과 `전체 소식 보기 →` 링크 추가. `styles.css?v=28`.
 
+## 해든마을 무료 스티커 다운로드실 `stickers.html` (2026-12-27)
+
+한지 위 수채화 타이틀·명대사 스티커를 무료로 배포하는 페이지입니다. 개인 소장·다꾸·굿노트·개인 인쇄 무료 / 상업적 재배포·재판매 금지 · `© GloriaGlory · 해든마을`.
+
+- 공개 방식: **아껴 풀기** — 1탄 17종 먼저 공개, 나머지 24종은 2탄·3탄으로 **매주 목요일** 순차 공개(Coming Soon + 41종 진행 바).
+- `stickers/vol1/` — 1탄 스티커 17장(가장자리 이웃 파편을 잘라낸 JPG). 파일명 `01`~`12` 타이틀, `13`~`16` 스핀오프 명대사, `17` 《치즈도둑을 찾습니다》 명대사.
+- `stickers/haedeun-stickers-vol1.zip` — 1탄 17장 + `README.txt` 묶음(약 2.2MB).
+- 원본 41장 백업과 1탄/2탄+ 배분표: 워크스페이스 `downloads/haedeun_stickers_41_backup/`(`originals/`, `manifest.md`). 보류분 중 `곰돌이는` 계열 3장(#22·#26·#37)은 `곰` 글자 패치 보정 뒤 공개.
+- `index.html` — LINE 스티커 아래 `.freebie-banner` 배너(`styles.css?v=30`)와 푸터 `무료 스티커` 링크, `news-data.js`의 `2026-12-27-sticker-room-open` 소식(`homeUrl: "stickers.html"`).
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

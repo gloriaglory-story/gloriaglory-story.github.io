@@ -2174,3 +2174,25 @@ a.btn-taste { text-decoration: none; }
   .text-card { padding: 16px 17px 11px; border-radius: 16px; }
   .chapter-head { gap: 3px 9px; }
 }
+
+/* ============================================================
+   해든마을 무료 스티커 다운로드실 배너 (stickers.html)
+   ============================================================ */
+
+.freebie-banner {
+  padding: 0 clamp(20px, 5vw, 48px) clamp(56px, 9vw, 90px);
+  background: #FBF3E9;
+}
+.freebie-banner .ost-banner-in {
+  background:
+    radial-gradient(circle at 10% 18%, rgba(169, 188, 161, 0.42), rgba(169, 188, 161, 0) 62%),
+    radial-gradient(circle at 90% 84%, rgba(244, 199, 161, 0.52), rgba(244, 199, 161, 0) 64%),
+    linear-gradient(135deg, #FFFCF8 0%, #F6EFE2 100%);
+  border-color: rgba(143, 166, 134, 0.28);
+}
+.freebie-banner .ost-banner-disc {
+  background: radial-gradient(circle at 34% 30%, #FFF8EE, #F3DCC2 62%, #E3BE9C);
+  box-shadow: 0 8px 20px rgba(180, 105, 74, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.freebie-banner .ost-banner-text small { color: #6F825F; }
+.freebie-banner .ost-banner-arrow { color: #8A5A3C; font-weight: 700; }
