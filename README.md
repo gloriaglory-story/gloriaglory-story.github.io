@@ -150,6 +150,13 @@ favicon.svg  사이트 아이콘
 - `ja/cheese-thief.html` · `zh/cheese-thief.html` · `en/cheese-thief.html` — OST 플레이어 아래에 각 언어 1화 `.ad-inline` 링크, ja·zh는 1화 끝 `.ep-actions`에도 `ep-btn` 추가(`styles.css?v=24`). `intl.css`의 `@media (min-width: 620px) .ep-actions`에 `flex-wrap: wrap` 추가(`intl.css?v=4`) — 버튼 3개일 때 버튼이 좁게 찌그러지던 문제 수정.
 - `news-data.js` — 맨 위에 `2026-12-27-audio-drama-ep1-4-languages` 소식(`homeUrl: "#audio-drama"`, 4개 언어 링크).
 
+## 첫 유튜브 음악 라이브 《해든마을 음악 라디오》 소식 (2026-12-27)
+
+2026-12-27 일요일 밤 8시 2분, 공식 아티스트 채널 GloriaGlory ♪(`@gloriaglory-story`)에서 첫 음악 라이브 《해든마을 음악 라디오》가 시작됩니다. 《치즈도둑을 찾습니다》 정규 1집 10트랙을 1시간 전곡으로 틀어 두는 라디오형 방송입니다. (라이브 전이라 watch URL 없이 채널 URL로 연결)
+
+- `news-data.js` — 맨 위에 `2026-12-27-first-youtube-music-live` 소식(`category: "music"`, 링크 `https://www.youtube.com/@gloriaglory-story`). `homeUrl` 없음 → 대문 카드는 `news.html#2026-12-27-first-youtube-music-live`로 연결.
+- `index.html` · `news.html` — `news-data.js?v=3`으로 올려 새 소식이 바로 보이게 함.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

@@ -27,6 +27,21 @@ window.GLORIA_NEWS_META = {
 
 window.GLORIA_NEWS = [
   {
+    id: "2026-12-27-first-youtube-music-live",
+    date: "2026-12-27",
+    category: "music",
+    title: "🔴 오늘 밤 8시 2분, 첫 유튜브 음악 라디오 《해든마을 음악 라디오》 LIVE 오픈!",
+    summary: "12월 27일 일요일 밤 8시 2분, 공식 아티스트 채널 GloriaGlory ♪(@gloriaglory-story)에서 첫 음악 라이브 《해든마을 음악 라디오》가 시작됩니다. 《치즈도둑을 찾습니다》 정규 OST 1시간 전곡을 편안하게 틀어 두는 라디오형 방송입니다.",
+    body: [
+      "12월 27일 일요일 밤 8시 2분, 유튜브 공식 아티스트 채널 GloriaGlory ♪(@gloriaglory-story)에서 첫 음악 라이브 《해든마을 음악 라디오》가 시작됩니다. 정규 1집 《치즈도둑을 찾습니다》 10트랙을 1시간 전곡으로 편안하게 틀어 두는 라디오형 방송입니다.",
+      "얼굴도, 말도 부담 없이 음악과 함께하는 일요일 밤이에요. 라디오를 틀어 두듯 《치즈도둑을 찾습니다》 정규 OST를 한 시간 내내 들으실 수 있습니다.",
+      "라이브는 아래 GloriaGlory ♪ 유튜브 채널에서 만나실 수 있습니다. 일요일 밤, 편안한 음악과 함께해 주세요."
+    ],
+    links: [
+      { label: "🔴 YouTube 채널에서 보기", url: "https://www.youtube.com/@gloriaglory-story" }
+    ]
+  },
+  {
     id: "2026-12-27-audio-drama-ep1-4-languages",
     date: "2026-12-27",
     category: "notice",
