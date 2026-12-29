@@ -11,12 +11,15 @@
        summary: "한두 줄 요약",
        body: ["첫 문단", "둘째 문단"],
        links: [{ label: "보기", url: "https://..." }],  // 선택
+       image: "images/cover.jpg",          // 선택 — 카드 썸네일 + 상세 대표 이미지
+       imageAlt: "이미지 설명",             // 선택 — image 를 넣으면 함께 적기
+       imageCaption: "표지",               // 선택 — 상세 이미지 아래 짧은 설명
        homeUrl: "stickers.html"            // 선택 — 있으면 작가 홈 '최근 소식' 카드가 이 주소로 바로 연결
      }
    카테고리: music = 음원 · book = 웹소설·출판 · notice = 비하인드·공지
    ========================================================================== */
 window.GLORIA_NEWS_META = {
-  updated: "2026-12-27",
+  updated: "2026-12-29",
   categories: [
     { id: "all", label: "전체" },
     { id: "music", label: "음원" },
@@ -26,6 +29,26 @@ window.GLORIA_NEWS_META = {
 };
 
 window.GLORIA_NEWS = [
+  {
+    id: "2026-12-29-haedeun-coloring-book-kdp",
+    date: "2026-12-29",
+    category: "book",
+    title: "📕 첫 실물 종이책 《Haedeun Village Chapter 1 Coloring Book》 아마존 정식 출간! 🎉",
+    summary: "Chapter 1 일곱 작품의 명장면 35장을 담은 첫 실물 종이책이 아마존 KDP 종이책(Paperback)으로 정식 출간됐습니다. 포스타입에도 작품별 미니 컬러링북 7종이 함께 열렸습니다.",
+    image: "images/coloring-book-ch1-cover.jpg",
+    imageAlt: "《Haedeun Village Chapter 1 Coloring Book》 앞표지 — 《옆집 남자는 물을 매일 준다》 베란다 정원 장면의 컬러 원화와 선화",
+    imageCaption: "《Haedeun Village Chapter 1 Coloring Book》 앞표지",
+    body: [
+      "12월 29일, 글로리아글로리의 첫 실물 종이책 《Haedeun Village Chapter 1 Coloring Book》이 아마존 KDP 종이책(Paperback)으로 정식 출간됐습니다. 정식 제목은 《Haedeun Village Chapter 1 Coloring Book: 35 Single-Sided Coloring Pages of 7 Cozy Korean Romance Stories (8.5 × 11 in)》, 저자는 GloriaGlory, ISBN은 9798158477706, 정가는 11.99달러입니다.",
+      "8.5 × 11인치 76쪽 구성으로, Chapter 1 일곱 작품의 명장면 35장을 수채화 원화 그대로 선화로 옮겨 한 면에 한 장씩 단면으로 실었습니다. 뒷면에는 옅은 장식선과 장면 캡션이 들어가 색칠한 면이 다음 도안으로 비치지 않습니다.",
+      "앞표지는 《옆집 남자는 물을 매일 준다》의 베란다 정원 장면을 컬러 원화와 선화로 나란히 담았습니다. 책 앞쪽에는 표제지와 저작권·AI 표기·사용법, 일곱 작품의 차례를 두었고, 맨 뒤에는 감사 인사와 시리즈 목록을 실었습니다.",
+      "포스타입에는 작품별 미니 컬러링북 7종도 함께 열렸습니다. 《옆집 남자는 물을 매일 준다》부터 《계약서에는 사랑이 없습니다》까지, 작품마다 A4 도안 5장을 담은 PDF를 1,500P에 선보이며 작품마다 무료 샘플 1장을 먼저 보실 수 있습니다.",
+      "아마존 상품 페이지는 재고 연결과 함께(최대 3일 안) 열리며, 주소가 확인되는 대로 이 소식에 링크를 더하겠습니다."
+    ],
+    links: [
+      { label: "포스타입 미니 컬러링북 7종 보기", url: "https://www.postype.com/@gloriaglory-story/series/1738309" }
+    ]
+  },
   {
     id: "2026-12-27-first-youtube-music-live",
     date: "2026-12-27",

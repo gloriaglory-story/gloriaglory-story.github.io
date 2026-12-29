@@ -157,6 +157,17 @@ favicon.svg  사이트 아이콘
 - `news-data.js` — 맨 위에 `2026-12-27-first-youtube-music-live` 소식(`category: "music"`, 링크 `https://www.youtube.com/@gloriaglory-story`). `homeUrl` 없음 → 대문 카드는 `news.html#2026-12-27-first-youtube-music-live`로 연결.
 - `index.html` · `news.html` — `news-data.js?v=3`으로 올려 새 소식이 바로 보이게 함.
 
+## 첫 종이책 컬러링북 아마존 출간 소식 (2026-12-29)
+
+《Haedeun Village Chapter 1 Coloring Book》이 2026-12-29 아마존 KDP 종이책(Paperback)으로 정식 출간(Live)됐습니다. ISBN `9798158477706`, 정가 `$11.99 USD`, 76쪽 · 8.5×11 in · 단면 35장. 포스타입 미니 컬러링북 7종(`1,500P`, 무료 샘플 1장)도 같은 날 열렸습니다. 아마존 상품 페이지(ASIN) URL은 아직 확인되지 않아 넣지 않았습니다.
+
+- `news-data.js` — 맨 위에 `2026-12-29-haedeun-coloring-book-kdp` 소식(`category: "book"`). `homeUrl` 없음 → 대문 카드는 `news.html#2026-12-29-haedeun-coloring-book-kdp`로 연결. 링크는 포스타입 시리즈 `https://www.postype.com/@gloriaglory-story/series/1738309` 하나만.
+- `news-data.js` — 소식 항목에 선택 필드 `image`(카드 썸네일 + 상세 대표 이미지), `imageAlt`, `imageCaption` 추가. `META.updated`를 `2026-12-29`로 갱신.
+- `news.js` — `coverHTML()`(제목 옆 썸네일) · `detailCoverHTML()`(상세 대표 이미지), 항목에 `image`가 있을 때만 렌더.
+- `news.css` — `.news-item-main.has-cover`·`.news-item-text`·`.news-cover`·`.news-detail-cover` 추가(좁은 화면에서 썸네일 44×57).
+- `images/coloring-book-ch1-cover.jpg` — `downloads/coloring_book_haedeun/KDP_Coloring_Book_Ch1_FrontCover_Preview.jpg`를 520×673으로 줄인 웹용 앞표지(약 77KB).
+- `index.html` · `news.html` — `news.css?v=3` · `news-data.js?v=4` · `news.js?v=4`로 올림.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

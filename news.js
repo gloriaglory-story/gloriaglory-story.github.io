@@ -69,6 +69,20 @@
     return out;
   }
 
+  function coverHTML(it) {
+    if (!it.image) return "";
+    return '<span class="news-cover"><img src="' + esc(it.image) + '" alt="' +
+      esc(it.imageAlt || "") + '" width="56" height="72" loading="lazy"></span>';
+  }
+
+  function detailCoverHTML(it) {
+    if (!it.image) return "";
+    return '<figure class="news-detail-cover"><img src="' + esc(it.image) + '" alt="' +
+      esc(it.imageAlt || "") + '" width="520" height="673" loading="lazy">' +
+      (it.imageCaption ? '<figcaption>' + esc(it.imageCaption) + "</figcaption>" : "") +
+      "</figure>";
+  }
+
   /* ---------------- 작가 홈: 최신 3건 미리보기 ---------------- */
 
   function renderHome(listEl) {
@@ -85,10 +99,13 @@
               '<span class="d-day">' + pad2(p.m) + "." + pad2(p.d) + "</span>" +
               '<span class="d-ym">' + p.y + " · " + p.dow + "</span>" +
             "</span>" +
-            '<span class="news-item-main">' +
-              '<span class="news-cat is-' + esc(it.category) + '">' + esc(catLabel(it.category)) + "</span>" +
-              '<span class="news-title">' + esc(it.title) + "</span>" +
-              '<span class="news-summary">' + esc(it.summary) + "</span>" +
+            '<span class="news-item-main' + (it.image ? " has-cover" : "") + '">' +
+              coverHTML(it) +
+              '<span class="news-item-text">' +
+                '<span class="news-cat is-' + esc(it.category) + '">' + esc(catLabel(it.category)) + "</span>" +
+                '<span class="news-title">' + esc(it.title) + "</span>" +
+                '<span class="news-summary">' + esc(it.summary) + "</span>" +
+              "</span>" +
             "</span>" +
             '<span class="home-news-arrow" aria-hidden="true">→</span>' +
           "</a>" +
@@ -137,16 +154,20 @@
               '<span class="d-day">' + pad2(p.m) + "." + pad2(p.d) + "</span>" +
               '<span class="d-ym">' + p.y + " · " + p.dow + "</span>" +
             "</span>" +
-            '<span class="news-item-main">' +
-              '<span class="news-cat is-' + esc(it.category) + '">' + esc(catLabel(it.category)) + "</span>" +
-              '<span class="news-title" role="heading" aria-level="2">' + esc(it.title) + "</span>" +
-              '<span class="news-summary">' + esc(it.summary) + "</span>" +
+            '<span class="news-item-main' + (it.image ? " has-cover" : "") + '">' +
+              coverHTML(it) +
+              '<span class="news-item-text">' +
+                '<span class="news-cat is-' + esc(it.category) + '">' + esc(catLabel(it.category)) + "</span>" +
+                '<span class="news-title" role="heading" aria-level="2">' + esc(it.title) + "</span>" +
+                '<span class="news-summary">' + esc(it.summary) + "</span>" +
+              "</span>" +
             "</span>" +
             '<span class="news-toggle" aria-hidden="true">+</span>' +
           "</button>" +
           '<div class="news-detail" id="' + esc(detailId) + '" hidden>' +
             '<div class="news-detail-inner">' +
               '<p class="sr-only">' + esc(it.date) + " · " + esc(catLabel(it.category)) + "</p>" +
+              detailCoverHTML(it) +
               bodyHTML(it.body) +
               linksHTML(it.links) +
             "</div>" +
