@@ -69,18 +69,37 @@
     return out;
   }
 
+  function galleryList(it) {
+    if (it.images && it.images.length) return it.images;
+    if (it.image) return [{ src: it.image, alt: it.imageAlt || "", caption: it.imageCaption || "" }];
+    return [];
+  }
+
   function coverHTML(it) {
-    if (!it.image) return "";
+    var g = galleryList(it);
+    if (!g.length) return "";
+    if (g.length > 1) {
+      var out = '<span class="news-cover is-duo">';
+      for (var i = 0; i < 2; i++) {
+        out += '<img src="' + esc(g[i].src) + '" alt="' + esc(g[i].alt || "") + '" loading="lazy">';
+      }
+      return out + "</span>";
+    }
     return '<span class="news-cover"><img src="' + esc(it.image) + '" alt="' +
       esc(it.imageAlt || "") + '" width="56" height="72" loading="lazy"></span>';
   }
 
   function detailCoverHTML(it) {
-    if (!it.image) return "";
-    return '<figure class="news-detail-cover"><img src="' + esc(it.image) + '" alt="' +
-      esc(it.imageAlt || "") + '" width="520" height="673" loading="lazy">' +
-      (it.imageCaption ? '<figcaption>' + esc(it.imageCaption) + "</figcaption>" : "") +
-      "</figure>";
+    var g = galleryList(it);
+    if (!g.length) return "";
+    var out = '<div class="news-detail-gallery' + (g.length > 1 ? " is-multi" : "") + '">';
+    for (var i = 0; i < g.length; i++) {
+      out += '<figure class="news-detail-cover"><img src="' + esc(g[i].src) + '" alt="' +
+        esc(g[i].alt || "") + '" width="520" height="673" loading="lazy">' +
+        (g[i].caption ? '<figcaption>' + esc(g[i].caption) + "</figcaption>" : "") +
+        "</figure>";
+    }
+    return out + "</div>";
   }
 
   /* ---------------- 작가 홈: 최신 3건 미리보기 ---------------- */
@@ -99,7 +118,7 @@
               '<span class="d-day">' + pad2(p.m) + "." + pad2(p.d) + "</span>" +
               '<span class="d-ym">' + p.y + " · " + p.dow + "</span>" +
             "</span>" +
-            '<span class="news-item-main' + (it.image ? " has-cover" : "") + '">' +
+            '<span class="news-item-main' + (it.image ? " has-cover" : "") + (galleryList(it).length > 1 ? " has-duo" : "") + '">' +
               coverHTML(it) +
               '<span class="news-item-text">' +
                 '<span class="news-cat is-' + esc(it.category) + '">' + esc(catLabel(it.category)) + "</span>" +
@@ -154,7 +173,7 @@
               '<span class="d-day">' + pad2(p.m) + "." + pad2(p.d) + "</span>" +
               '<span class="d-ym">' + p.y + " · " + p.dow + "</span>" +
             "</span>" +
-            '<span class="news-item-main' + (it.image ? " has-cover" : "") + '">' +
+            '<span class="news-item-main' + (it.image ? " has-cover" : "") + (galleryList(it).length > 1 ? " has-duo" : "") + '">' +
               coverHTML(it) +
               '<span class="news-item-text">' +
                 '<span class="news-cat is-' + esc(it.category) + '">' + esc(catLabel(it.category)) + "</span>" +

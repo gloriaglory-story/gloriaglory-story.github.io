@@ -14,12 +14,16 @@
        image: "images/cover.jpg",          // 선택 — 카드 썸네일 + 상세 대표 이미지
        imageAlt: "이미지 설명",             // 선택 — image 를 넣으면 함께 적기
        imageCaption: "표지",               // 선택 — 상세 이미지 아래 짧은 설명
+       images: [                           // 선택 — 상세에 여러 장을 나란히 (카드에는 image 두 장이 나란히)
+         { src: "images/a.jpg", alt: "설명", caption: "첫째 표지" },
+         { src: "images/b.jpg", alt: "설명", caption: "둘째 표지" }
+       ],
        homeUrl: "stickers.html"            // 선택 — 있으면 작가 홈 '최근 소식' 카드가 이 주소로 바로 연결
      }
    카테고리: music = 음원 · book = 웹소설·출판 · notice = 비하인드·공지
    ========================================================================== */
 window.GLORIA_NEWS_META = {
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   categories: [
     { id: "all", label: "전체" },
     { id: "music", label: "음원" },
@@ -29,6 +33,33 @@ window.GLORIA_NEWS_META = {
 };
 
 window.GLORIA_NEWS = [
+  {
+    id: "2026-12-30-tangleash-tanglish-youtube",
+    date: "2026-12-30",
+    category: "music",
+    title: "🎵 《Tangleash》 영어 EP 6곡 · 《탱글리시》 한국어 싱글 3곡, 유튜브 뮤직에 공개!",
+    summary: "12월 30일, 《목줄》 세계관의 영어 EP 《Tangleash》 6곡과 한국어 싱글 《탱글리시》 3곡이 GloriaGlory 명의로 유튜브·유튜브 뮤직에 나란히 공개됐습니다.",
+    image: "images/album-tangleash.jpg",
+    imageAlt: "《Tangleash》 앨범 표지 — 하늘색 리드줄로 이어진 두 사람과 배를 드러내 누운 도베르만 까미, 노란 병아리 후드의 비숑 만두",
+    images: [
+      { src: "images/album-tangleash.jpg", alt: "《Tangleash》 앨범 표지 — 하늘색 리드줄로 이어진 두 사람과 배를 드러내 누운 도베르만 까미, 노란 병아리 후드의 비숑 만두", caption: "《Tangleash》 영어 EP 6곡 표지" },
+      { src: "images/album-tanglish.jpg", alt: "《탱글리시》 앨범 표지 — 같은 그림에 붕어빵·군고구마 봉지와 빨개진 귀, 손글씨 제목 탱글리시", caption: "《탱글리시》 한국어 싱글 3곡 표지" }
+    ],
+    body: [
+      "12월 30일, 글로리아글로리(GloriaGlory)의 영어 EP 《Tangleash》 6곡과 한국어 싱글 《탱글리시》 3곡이 유튜브·유튜브 뮤직에 공개됐습니다. 공식 아티스트 채널 GloriaGlory ♪(@gloriaglory-story)의 발표곡 탭에서 두 앨범을 모두 만나실 수 있습니다.",
+      "《Tangleash》는 01 Walking Together · 02 Why Am I Trembling · 03 Red Ears · 04 Kkami and Mandu · 05 Doberman Kkami · 06 Bichon Mandu까지 6곡입니다. 《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》의 도베르만 까미와 비숑 만두 이야기를 영어 노래로 담았고, UPC는 722264647400입니다.",
+      "《탱글리시》는 01 만두 · 02 까미와 만두 · 03 Red Ears (군고구마 ver.)까지 3곡입니다. 《Tangleash》의 곡들을 한국어로 다시 부른 싱글로, 군고구마와 붕어빵이 들어간 《Red Ears (군고구마 ver.)》가 3번 트랙입니다.",
+      "《Tangleash》 표지는 하늘색 리드줄로 이어진 두 사람 곁에 성견이 된 자연귀 까미가 배를 드러내 누워 있고, 노란 병아리 후드의 만두가 그 위에 올라앉은 수채화입니다. 《탱글리시》 표지는 같은 그림에 붕어빵·군고구마 봉지와 빨개진 남주의 귀를 더하고, 손글씨 제목 '탱글리시'를 얹었습니다.",
+      "작사·기획: 글로리아글로리(GloriaGlory) · 오디오 및 아트워크: AI 도구 활용"
+    ],
+    links: [
+      { label: "▶ 《Tangleash》 YouTube Music에서 듣기", url: "https://music.youtube.com/playlist?list=OLAK5uy_nYRIqSmruHXREKxDqRrNfwOi_aDUFZsNQ" },
+      { label: "▶ 《탱글리시》 YouTube Music에서 듣기", url: "https://music.youtube.com/playlist?list=OLAK5uy_mKU28tskHIi85eN_pealjkPxTV6B3kMx0" },
+      { label: "《Tangleash》 YouTube 재생목록", url: "https://www.youtube.com/playlist?list=OLAK5uy_nYRIqSmruHXREKxDqRrNfwOi_aDUFZsNQ" },
+      { label: "《탱글리시》 YouTube 재생목록", url: "https://www.youtube.com/playlist?list=OLAK5uy_mKU28tskHIi85eN_pealjkPxTV6B3kMx0" },
+      { label: "GloriaGlory ♪ 공식 유튜브 채널", url: "https://www.youtube.com/@gloriaglory-story" }
+    ]
+  },
   {
     id: "2026-12-29-haedeun-coloring-book-kdp",
     date: "2026-12-29",
