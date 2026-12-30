@@ -23,7 +23,7 @@
    카테고리: music = 음원 · book = 웹소설·출판 · notice = 비하인드·공지
    ========================================================================== */
 window.GLORIA_NEWS_META = {
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   categories: [
     { id: "all", label: "전체" },
     { id: "music", label: "음원" },
@@ -33,6 +33,34 @@ window.GLORIA_NEWS_META = {
 };
 
 window.GLORIA_NEWS = [
+  {
+    id: "2026-12-31-tangleash-3-platforms",
+    date: "2026-12-31",
+    category: "music",
+    title: "🌍 《Tangleash》 Spotify · Apple Music · YouTube Music, 전 세계 3대 플랫폼 동시 출시!",
+    summary: "글로리아글로리(GloriaGlory)의 영어 EP 《Tangleash》 6곡이 전 세계 3대 음원 플랫폼 Spotify · Apple Music · YouTube Music에 나란히 공개됐습니다. 작사 Eunhye Lim · 프로듀서 / 총괄 프로듀서(EP) GloriaGlory.",
+    image: "images/tangleash-billboard.jpg",
+    imageAlt: "《Tangleash》 3대 플랫폼 출시 전광판 — 수채화 표지와 Spotify · Apple Music · YouTube 로고, NEW RELEASE · NOW AVAILABLE 문구",
+    imageCaption: "《Tangleash》 Spotify · Apple Music · YouTube Music 출시 전광판",
+    body: [
+      "글로리아글로리(GloriaGlory)의 영어 EP 《Tangleash》 6곡이 이제 전 세계 3대 음원 플랫폼 — Spotify · Apple Music · YouTube Music에서 모두 들을 수 있습니다. 12월 29일 정식 발매와 함께 세 플랫폼에 나란히 공개됐고, 어느 나라에서든 같은 앨범을 만나실 수 있습니다.",
+      "《Tangleash》는 01 Walking Together · 02 Why Am I Trembling · 03 Red Ears · 04 Kkami and Mandu · 05 Doberman Kkami · 06 Bichon Mandu까지 6곡(약 14분 45초)입니다. 《목줄 잡힌 건 강아지인데 왜 내가 떨리죠》의 도베르만 까미와 비숑 만두 이야기를 영어 노래로 담았고, UPC는 722264647400입니다.",
+      "크레딧 — 작사: Eunhye Lim · 프로듀서 / 총괄 프로듀서(EP): GloriaGlory. YouTube에는 작사·프로듀서 크레딧 칸이 따로 표시되지 않아, 작가 홈 소식에 크레딧을 분명히 남겨 둡니다.",
+      "한국어 싱글 《탱글리시》 3곡(01 만두 · 02 까미와 만두 · 03 Red Ears (군고구마 ver.))도 Spotify와 Apple Music에서 함께 만나실 수 있습니다.",
+      "기획·원작: 글로리아 / 음악(Suno AI)·삽화·영상은 AI 도구의 도움을 받아 제작했습니다.",
+      "Music generated with Suno AI / Lyrics & Concept by 글로리아"
+    ],
+    links: [
+      { label: "🎧 Spotify — 《Tangleash》 듣기", url: "https://open.spotify.com/album/3U0PqDA5D8ULVUDJ0d9qcZ" },
+      { label: "🎵 Apple Music — 《Tangleash》 듣기", url: "https://music.apple.com/kr/album/tangleash-ep/6853844086" },
+      { label: "▶ YouTube Music — 《Tangleash》 듣기", url: "https://music.youtube.com/playlist?list=OLAK5uy_nYRIqSmruHXREKxDqRrNfwOi_aDUFZsNQ" },
+      { label: "《Tangleash》 YouTube 재생목록", url: "https://www.youtube.com/playlist?list=OLAK5uy_nYRIqSmruHXREKxDqRrNfwOi_aDUFZsNQ" },
+      { label: "🎧 Spotify — 《탱글리시》 듣기", url: "https://open.spotify.com/album/2ZX4bhYr33A3zhXdVdOcof" },
+      { label: "🎵 Apple Music — 《탱글리시》 듣기", url: "https://music.apple.com/kr/album/%ED%83%B1%EA%B8%80%EB%A6%AC%EC%8B%9C-single/6853912688" },
+      { label: "▶ YouTube Music — 《탱글리시》 듣기", url: "https://music.youtube.com/playlist?list=OLAK5uy_mKU28tskHIi85eN_pealjkPxTV6B3kMx0" },
+      { label: "GloriaGlory ♪ 공식 유튜브 채널", url: "https://www.youtube.com/@gloriaglory-story" }
+    ]
+  },
   {
     id: "2026-12-30-tangleash-tanglish-youtube",
     date: "2026-12-30",

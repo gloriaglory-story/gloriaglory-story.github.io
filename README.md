@@ -168,6 +168,15 @@ favicon.svg  사이트 아이콘
 - `images/coloring-book-ch1-cover.jpg` — `downloads/coloring_book_haedeun/KDP_Coloring_Book_Ch1_FrontCover_Preview.jpg`를 520×673으로 줄인 웹용 앞표지(약 77KB).
 - `index.html` · `news.html` — `news.css?v=3` · `news-data.js?v=4` · `news.js?v=4`로 올림.
 
+## 《Tangleash》 3대 플랫폼 출시 소식 (2026-12-31)
+
+《Tangleash》(6곡 영어 EP)가 **Spotify · Apple Music · YouTube Music** 전 세계 3대 플랫폼에 공개됐습니다. 한국어 싱글 《탱글리시》(3곡)도 Spotify·Apple Music에 함께 올라왔습니다. 실제 페이지에서 아티스트·곡수·트랙 목록을 확인한 링크만 넣었습니다.
+
+- `news-data.js` — 맨 위에 `2026-12-31-tangleash-3-platforms` 소식(`category: "music"`). `META.updated`를 `2026-12-31`로 갱신. 기존 `2026-12-30-tangleash-tanglish-youtube`는 그대로 유지.
+- 검증된 앨범 링크 — Spotify 《Tangleash》 `https://open.spotify.com/album/3U0PqDA5D8ULVUDJ0d9qcZ` · Apple Music 《Tangleash》 `https://music.apple.com/kr/album/tangleash-ep/6853844086` · YouTube Music 《Tangleash》 `https://music.youtube.com/playlist?list=OLAK5uy_nYRIqSmruHXREKxDqRrNfwOi_aDUFZsNQ` · Spotify 《탱글리시》 `https://open.spotify.com/album/2ZX4bhYr33A3zhXdVdOcof` · Apple Music 《탱글리시》 `https://music.apple.com/kr/album/%ED%83%B1%EA%B8%80%EB%A6%AC%EC%8B%9C-single/6853912688`
+- `images/tangleash-billboard.jpg` — `downloads/ig_tangleash_billboard_1080x1350.jpg`(4:5 전광판)을 720×900 웹용으로 줄여 저장(약 114KB). 카드 썸네일 비율(56×72)에 맞춰 앨범 표지(정사각) 대신 사용.
+- `index.html` · `news.html` — `news-data.js?v=6`으로 올림. `news.css`·`news.js`는 변경 없음.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
