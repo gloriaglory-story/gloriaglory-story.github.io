@@ -133,6 +133,9 @@ favicon.svg  사이트 아이콘
 - `stickers/haedeun-stickers-vol1.zip` — 1탄 19장 + `README.txt` 묶음(약 3.0MB).
 - 원본 43장(처음 41장 + 치즈도둑 생쥐 2장) 백업과 1탄/2탄+ 배분표: 워크스페이스 `downloads/haedeun_stickers_41_backup/`(`originals/`, `manifest.md`). 보류분 중 `곰돌이는` 계열 3장(#22·#26·#37)은 `곰` 글자 패치 보정 뒤 공개.
 - `index.html` — LINE 스티커 아래 `.freebie-banner` 배너(`styles.css?v=30`)와 푸터 `무료 스티커` 링크, `news-data.js`의 `2026-12-27-sticker-room-open` 소식(`homeUrl: "stickers.html"`).
+- **2026-12-31 첫 목요방출(2탄, `#vol2`)** — 《저기, 그 곰돌이는 제 오른쪽 발입니다》 명대사 4종 + 《목줄》·《동대표》 한 줄 2종 = 6종. `stickers/vol2/` `20-laundry-together`(1600×1600) · `21-right-foot` · `22-branch2-sentence` · `23-right-foot-branch2`(가로) · `24-leash-long-ago` · `25-night-eleven-hobak`, 묶음 `stickers/haedeun-stickers-vol2.zip`(약 1.4MB, 6장 + `README.txt`).
+  - 보정: `#22`(흐려진 `돌` 획 복원 + 글자 아래 잔상 제거) · `#26`(`곰` 아래 남은 ㅡ 조각 제거 + 사각 틴트 정리 + 왼쪽 가장자리 이웃 스티커 조각 20px 트리밍) · `#37`(노란 형광펜 사각 패치 자국 복원). AI 신규 생성 없이 주변 픽셀·한지 질감만 사용(원본 `originals/` 그대로 보존). 비교 시트 `downloads/stickers_vol2_patch_compare.png`.
+  - `stickers.html`: 2탄 섹션·2탄 ZIP 버튼 추가, 상단 카운트 `1·2탄 25종 공개`, Coming Soon `남은 18종`(43종 중 25종 = 58.1%), 푸터에 AI 삽화 표기 추가. `news-data.js` `2026-12-31-sticker-vol2-thursday` 소식 추가 + `index.html`·`news.html` `news-data.js?v=9`.
 
 ## 오디오드라마 1화 — 한·중·일·영 4개국어 (2026-12-27)
 
