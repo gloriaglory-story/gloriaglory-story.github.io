@@ -187,6 +187,7 @@ favicon.svg  사이트 아이콘
 - `styles.css` 맨 끝 — `.quiz-banner` 계열 추가, `index.html`은 `styles.css?v=32`.
 - `news-data.js` 맨 위에 `2026-12-31-haedeun-ai-quiz` 소식(`category: "notice"`, `homeUrl` 없음 → 대문 카드는 `news.html#2026-12-31-haedeun-ai-quiz`) 추가, `index.html`·`news.html`은 `news-data.js?v=7`.
 - 영문 홈(`en/index.html`)에는 넣지 않았습니다.
+- 2026-12-31 추가 — 영문 홈 `en/index.html`에도 같은 카드(`#haedeun-quiz`)를 LINE 스티커 구역 아래·About 위에 넣음 (문구 영문화 · `Take the Quiz ↗` · `../styles.css?v=32` · `en.css?v=10`에 영문 타이포 보정 추가).
 
 ## 배포
 
