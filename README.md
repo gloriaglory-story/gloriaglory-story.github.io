@@ -177,6 +177,17 @@ favicon.svg  사이트 아이콘
 - `images/tangleash-billboard.jpg` — `downloads/ig_tangleash_billboard_1080x1350.jpg`(4:5 전광판)을 720×900 웹용으로 줄여 저장(약 114KB). 카드 썸네일 비율(56×72)에 맞춰 앨범 표지(정사각) 대신 사용.
 - `index.html` · `news.html` — `news-data.js?v=6`으로 올림. `news.css`·`news.js`는 변경 없음.
 
+## 《해든마을 AI 퀴즈》 직통 카드 (2026-12-31)
+
+대문의 놀이·체험 구역 — 해든마을 무료 스티커 다운로드실 배너 바로 아래, 최근 소식 위 — 에 **《해든마을 AI 퀴즈》** 배너 카드(`#haedeun-quiz`, `.quiz-banner`)를 넣었습니다.
+
+- 링크 — `https://muse.ai/s/websoseol-kwijeu-munje-xxz6xjxmfoxixrhj/wxW2fbZ4NzKd4FqQVEMZ-Bj5OgMqhJ56NP32tq-yGww` (버튼 `퀴즈 풀러 가기 ↗`, `target="_blank" rel="noopener noreferrer"`)
+- Muse가 `CSP frame-ancestors`로 `<iframe>` 임베드를 막으므로 **iframe 없이 새 탭 직통 링크로만** 연결합니다.
+- 카드 구성 — 🧩 아이콘 원 · `Haedeun Village · AI Quiz` · 제목 `해든마을 AI 퀴즈` · 설명 `해든마을 작품 설정·클리셰·장르 탐험까지, 고르기만 하면 AI가 그 자리에서 새 문제를 만들어 드려요. (Muse 새 탭에서 열림)` · 안내 `AI 도구(Muse)를 활용해 실시간으로 문제를 생성하는 퀴즈예요.` · 버튼 `퀴즈 풀러 가기 ↗`. 이미지는 쓰지 않고 CSS 장식(연보라·살구 수채화 그라데이션)으로 처리.
+- `styles.css` 맨 끝 — `.quiz-banner` 계열 추가, `index.html`은 `styles.css?v=32`.
+- `news-data.js` 맨 위에 `2026-12-31-haedeun-ai-quiz` 소식(`category: "notice"`, `homeUrl` 없음 → 대문 카드는 `news.html#2026-12-31-haedeun-ai-quiz`) 추가, `index.html`·`news.html`은 `news-data.js?v=7`.
+- 영문 홈(`en/index.html`)에는 넣지 않았습니다.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
