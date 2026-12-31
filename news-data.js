@@ -34,6 +34,22 @@ window.GLORIA_NEWS_META = {
 
 window.GLORIA_NEWS = [
   {
+    id: "2026-12-31-haedeun-ai-quiz",
+    date: "2026-12-31",
+    category: "notice",
+    title: "🧩 해든마을 AI 퀴즈 오픈 — 고르기만 하면 AI가 그 자리에서 새 문제를 만들어 드려요",
+    summary: "작가 홈 놀이·체험 구역에 《해든마을 AI 퀴즈》 직통 카드가 문을 열었습니다. 해든마을 작품 설정·클리셰·장르 탐험까지, 고르기만 하면 AI가 새 문제를 만들어 드려요. (Muse 새 탭에서 열림)",
+    body: [
+      "작가 홈 놀이·체험 구역에 《해든마을 AI 퀴즈》 카드가 문을 열었습니다. 카드의 ‘퀴즈 풀러 가기 ↗’ 버튼을 누르면 Muse 새 탭에서 퀴즈가 열립니다.",
+      "해든마을 작품 설정·클리셰·장르 탐험까지, 고르기만 하면 AI가 그 자리에서 새 문제를 만들어 드려요. 한 문제씩 골라 풀며 해든마을 이야기 속으로 들어가 보세요.",
+      "AI 도구(Muse)를 활용해 실시간으로 문제를 생성하는 퀴즈예요.",
+      "기획·원작: 글로리아글로리 (GloriaGlory)"
+    ],
+    links: [
+      { label: "🧩 퀴즈 풀러 가기 (Muse)", url: "https://muse.ai/s/websoseol-kwijeu-munje-xxz6xjxmfoxixrhj/wxW2fbZ4NzKd4FqQVEMZ-Bj5OgMqhJ56NP32tq-yGww" }
+    ]
+  },
+  {
     id: "2026-12-31-tangleash-3-platforms",
     date: "2026-12-31",
     category: "music",

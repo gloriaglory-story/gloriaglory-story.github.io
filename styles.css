@@ -2432,3 +2432,99 @@ body.en .ad-title:lang(zh-Hans) { font-family: "Noto Serif JP", "Hiragino Mincho
   .ad-inline-play { width: 32px; height: 32px; }
   .ad-inline-go { display: none; }
 }
+
+/* ============================================================
+   해든마을 AI 퀴즈 배너 — Muse 새 탭 직통 (iframe 임베드 없음)
+   index.html 놀이·체험 구역 (무료 스티커 다운로드실 아래)
+   ============================================================ */
+
+.quiz-banner {
+  padding: 0 clamp(20px, 5vw, 48px) clamp(56px, 9vw, 90px);
+  background: #FBF3E9;
+}
+.quiz-banner-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(14px, 2.6vw, 22px);
+  padding: clamp(18px, 3vw, 26px) clamp(18px, 3.4vw, 30px);
+  border-radius: 20px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(226, 216, 232, 0.78), rgba(226, 216, 232, 0) 60%),
+    radial-gradient(circle at 88% 80%, rgba(244, 199, 161, 0.55), rgba(244, 199, 161, 0) 62%),
+    linear-gradient(135deg, #FFFCF8 0%, #F8EFE6 100%);
+  border: 1px solid rgba(122, 96, 128, 0.16);
+  box-shadow: 0 14px 34px rgba(120, 88, 62, 0.10);
+}
+.quiz-banner-disc {
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  background: radial-gradient(circle at 34% 30%, #FBF4FA, #E6D5E7 62%, #D2B8D4);
+  box-shadow: 0 8px 20px rgba(122, 96, 128, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.quiz-banner-text { display: block; min-width: 0; }
+.quiz-banner-text small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #7A6080;
+}
+.quiz-banner-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.02rem, 2.6vw, 1.24rem);
+  line-height: 1.45;
+  margin-top: 2px;
+  word-break: keep-all;
+}
+.quiz-banner-text em {
+  display: block;
+  font-style: normal;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin-top: 3px;
+  word-break: keep-all;
+}
+.quiz-banner-note {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #7A6080;
+  margin-top: 5px;
+  word-break: keep-all;
+}
+.quiz-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FFF9F4;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #E9A97F 0%, #DD8B67 100%);
+  box-shadow: 0 10px 26px rgba(197, 124, 89, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.quiz-banner-btn:hover,
+.quiz-banner-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(197, 124, 89, 0.34);
+}
+
+@media (max-width: 700px) {
+  .quiz-banner-in { grid-template-columns: auto 1fr; gap: 12px 14px; }
+  .quiz-banner-disc { width: 44px; height: 44px; font-size: 1.2rem; }
+  .quiz-banner-btn { grid-column: 1 / -1; width: 100%; }
+}
