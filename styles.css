@@ -2528,3 +2528,38 @@ body.en .ad-title:lang(zh-Hans) { font-family: "Noto Serif JP", "Hiragino Mincho
   .quiz-banner-disc { width: 44px; height: 44px; font-size: 1.2rem; }
   .quiz-banner-btn { grid-column: 1 / -1; width: 100%; }
 }
+
+/* ============================================================
+   2027 해든마을 달력 무료 PDF 배너 — index.html (AI 퀴즈 아래)
+   .quiz-banner 골격을 그대로 쓰고 색·표지 썸네일만 바꿈
+   ============================================================ */
+
+.calendar-banner .quiz-banner-in {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(244, 214, 170, 0.72), rgba(244, 214, 170, 0) 60%),
+    radial-gradient(circle at 88% 80%, rgba(214, 226, 200, 0.55), rgba(214, 226, 200, 0) 62%),
+    linear-gradient(135deg, #FFFCF8 0%, #F8EFE6 100%);
+  border-color: rgba(150, 112, 64, 0.18);
+}
+.calendar-banner .quiz-banner-text small { color: #8A6A45; }
+.calendar-banner .quiz-banner-note { color: #7B6548; }
+.calendar-cover {
+  display: block;
+  width: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+  background: #FBF6EA;
+  box-shadow: 0 8px 20px rgba(120, 88, 62, 0.22), 0 0 0 1px rgba(150, 112, 64, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.calendar-cover:hover,
+.calendar-cover:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(120, 88, 62, 0.28), 0 0 0 1px rgba(150, 112, 64, 0.2);
+}
+.calendar-cover img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 700px) {
+  .calendar-cover { width: 64px; }
+}

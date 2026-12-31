@@ -189,6 +189,18 @@ favicon.svg  사이트 아이콘
 - 영문 홈(`en/index.html`)에는 넣지 않았습니다.
 - 2026-12-31 추가 — 영문 홈 `en/index.html`에도 같은 카드(`#haedeun-quiz`)를 LINE 스티커 구역 아래·About 위에 넣음 (문구 영문화 · `Take the Quiz ↗` · `../styles.css?v=32` · `en.css?v=10`에 영문 타이포 보정 추가).
 
+## 《2027 해든마을 달력》 무료 PDF 나눔 (2026-12-31)
+
+2027년 달력(14쪽, A4)을 무료 PDF로 배포합니다. 대문 놀이·체험 구역 — 《해든마을 AI 퀴즈》 배너 바로 아래, 최근 소식 위 — 에 배너 카드(`#haedeun-calendar`, `.calendar-banner`)를 넣었습니다.
+
+- `downloads/2027-haedeun-calendar.pdf` — 무료 배포본(14쪽, 약 4.8MB). 워크스페이스 `downloads/2027_해든마을_달력_무료배포.pdf`와 같은 파일.
+- 원본 `attachments/2026-12-31/haedeun-calendar-sales-*.pdf`는 손대지 않음 — 그림·크롭·문구는 그대로 두고 공휴일 오류만 고침: 5월 1일 노동절 · 5월 13일 부처님오신날 · 7월 17일 제헌절 · 9월 추석 연휴를 14~16일로 하루씩 앞당기고 17일은 평일(검정)로 복구. 6·8·10쪽만 패치, 나머지 11쪽은 원본과 픽셀 동일.
+- `images/calendar-2027-cover.jpg` — 달력 1쪽(표지)을 480×679로 줄인 웹용 썸네일(약 44KB).
+- `index.html` — 배너 카드(표지 썸네일 · `Haedeun Village · 2027 Calendar` · 제목 `2027 해든마을 달력 — 무료 PDF 나눔` · 안내 `개인 소장·인쇄용 무료 나눔 · 무단 재배포·상업적 이용 금지 · 삽화는 AI 도구의 도움을 받아 제작했습니다.` · 버튼 `달력 PDF 받기 ↓` → `downloads/2027-haedeun-calendar.pdf`, 새 탭). 푸터에 `2027 무료 달력` 링크 추가. `styles.css?v=33` · `news-data.js?v=8`.
+- `styles.css` 맨 끝 — `.calendar-banner`(퀴즈 배너 골격을 그대로 쓰고 색·표지 썸네일만 다름) · `.calendar-cover` 추가.
+- `news-data.js` 맨 위에 `2026-12-31-haedeun-calendar-2027` 소식(`category: "notice"`, `homeUrl: "#haedeun-calendar"`). `news.html`은 `news-data.js?v=8`.
+- 영문 홈(`en/index.html`)에는 넣지 않았습니다.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.

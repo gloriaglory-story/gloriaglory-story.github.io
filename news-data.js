@@ -34,6 +34,26 @@ window.GLORIA_NEWS_META = {
 
 window.GLORIA_NEWS = [
   {
+    id: "2026-12-31-haedeun-calendar-2027",
+    date: "2026-12-31",
+    category: "notice",
+    title: "📅 2027 해든마을 달력, 무료 PDF 나눔 — 열네 작품의 주인공과 보내는 열두 달",
+    summary: "표지·열두 달·뒷면까지 14쪽의 《2027 해든마을 달력》을 PDF로 무료 배포합니다. 달마다 해든마을 작품의 주인공이 한 편씩. (개인 소장·인쇄용 무료 / 무단 재배포·상업적 이용 금지)",
+    image: "images/calendar-2027-cover.jpg",
+    imageAlt: "《2027 해든마을 달력》 표지 — ‘해든마을 달력 2027’ 문구와 수채화 세 장",
+    imageCaption: "《2027 해든마을 달력》 표지",
+    homeUrl: "#haedeun-calendar",
+    body: [
+      "작가 홈 놀이·체험 구역에 《2027 해든마을 달력》 무료 PDF 배너가 걸렸습니다. ‘달력 PDF 받기 ↓’ 버튼을 누르면 새 탭에서 PDF가 열립니다.",
+      "1월 《옆집 남자는 물을 매일 준다》부터 12월 《계약서에는 사랑이 없습니다》까지, 달마다 다른 작품의 수채화 한 장과 그 달의 문장을 담았습니다. 뒷면에는 열네 작품의 주인공들을 한눈에 볼 수 있는 차례가 있습니다. 십이월 십팔일은 해든마을의 기념일입니다.",
+      "개인 소장·인쇄용으로는 자유롭게 쓰실 수 있습니다. 그림과 글의 무단 복제·재배포·상업적 이용은 금지합니다. 삽화는 AI 도구의 도움을 받아 제작했습니다.",
+      "기획·원작: 글로리아글로리 (GloriaGlory) · gloriaglory-story.github.io"
+    ],
+    links: [
+      { label: "📅 2027 해든마을 달력 PDF 받기", url: "https://gloriaglory-story.github.io/downloads/2027-haedeun-calendar.pdf" }
+    ]
+  },
+  {
     id: "2026-12-31-haedeun-ai-quiz",
     date: "2026-12-31",
     category: "notice",
