@@ -2563,3 +2563,38 @@ body.en .ad-title:lang(zh-Hans) { font-family: "Noto Serif JP", "Hiragino Mincho
 @media (max-width: 700px) {
   .calendar-cover { width: 64px; }
 }
+
+/* ============================================================
+   작품 카드 — 유페이퍼 전자책 직통 링크 (《치즈도둑을 찾습니다》)
+   .card-lang / .btn-lang(언어 바로가기)과 같은 알약 톤
+   ============================================================ */
+
+.card-ebook {
+  margin: 10px 0 0;
+}
+
+.btn-ebook {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 105, 74, 0.26);
+  background: rgba(255, 252, 248, 0.9);
+  color: #9A5B3E;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-ebook:hover,
+.btn-ebook:focus-visible {
+  background: #FFF7EF;
+  border-color: rgba(180, 105, 74, 0.6);
+  color: #8A4C31;
+  transform: translateY(-1px);
+}

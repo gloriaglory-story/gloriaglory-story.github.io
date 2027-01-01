@@ -204,6 +204,18 @@ favicon.svg  사이트 아이콘
 - `news-data.js` 맨 위에 `2026-12-31-haedeun-calendar-2027` 소식(`category: "notice"`, `homeUrl: "#haedeun-calendar"`). `news.html`은 `news-data.js?v=8`.
 - 영문 홈(`en/index.html`)에는 넣지 않았습니다.
 
+## 유페이퍼 《치즈도둑을 찾습니다》 판매 개시 (2027-01-01)
+
+《치즈도둑을 찾습니다》 소장판 전자책이 유페이퍼에서 정식 판매를 시작했습니다. 판매 페이지에서 실제로 확인한 값만 넣었습니다.
+
+- 판매 페이지 — `https://gloriaglorystory.upaper.kr/content/1236017` (제목 `치즈도둑을 찾습니다` · 저자명 `글로리아글로리(GloriaGlory)` · 출판사 `유페이퍼` · ISBN `9791144467897`(표기 979-11-444-6789-7) · 출판일 2027-01-06 · **2,000원 구매** · EPUB 스트리밍 1.5MB · 미리보기/목차 13개)
+- 작가 페이퍼 — `https://gloriaglorystory.upaper.kr` (채널명 `gloriaglorystory 페이퍼` · 새로운 콘텐츠에 《치즈도둑을 찾습니다》 2,000원 등록)
+- `news-data.js` 맨 위에 `2027-01-01-upaper-cheese-thief-sale` 소식(`category: "book"`) 추가, `META.updated`를 `2027-01-01`로 갱신. `index.html`·`news.html`은 `news-data.js?v=10`.
+- `images/upaper-cheese-thief-cover.jpg` — 유페이퍼 판매 페이지의 실제 표지(`https://upaper.kr/cover/1236017/Cover_W600.jpg`, 600×857, 약 123KB).
+- `index.html` — 《치즈 도둑을 찾습니다》 작품 카드에 유페이퍼 전자책 직통 링크(`.card-ebook` / `.btn-ebook`, `2,000원`) 추가, `styles.css?v=34`.
+- `styles.css` 맨 끝 — `.card-ebook` · `.btn-ebook`(기존 `.btn-lang` 알약 톤) 추가.
+- 미확인 유통처(교보·예스24 등)는 넣지 않았습니다.
+
 ## 배포
 
 GitHub Pages — `main` 브랜치 루트(`/`)에서 게시합니다.
